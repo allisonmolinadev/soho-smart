@@ -5,6 +5,11 @@
    ========================================================================= */
 
 export const config = {
+  // Quando true (ou com ?dev=1 na URL), mostra avisos de pendência:
+  // placeholders [FALTA: ...], notas "aguardando imagem definitiva" etc.
+  // Em produção fica false — esses elementos somem do público.
+  MODO_DESENVOLVIMENTO: false,
+
   // URL do endpoint que vai receber o formulário de cadastro (POST JSON).
   // Deixe string vazia enquanto não tiver backend — o form simula o envio
   // e exibe a mensagem de sucesso, registrando os dados no console.

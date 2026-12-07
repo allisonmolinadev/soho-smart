@@ -41,15 +41,23 @@
   --fs-display-m: clamp(2.25rem, 3vw + 1rem, 3.5rem);         /* 36→56 */
   --fs-display-l: clamp(3rem,    4vw + 1.5rem, 5rem);         /* 48→80 */
 
+  /* Palavra-manchete — decorativa, cortada pela borda ou sobre imagem.
+     Chega em 220px no desktop grande. Space Grotesk Bold,
+     tracking negativo, line-height 0.95. Sempre com aria-hidden,
+     pareada ao título real em display-m ou display-l. */
+  --fs-display-xl: clamp(3.75rem, 12vw + 2rem, 13.75rem);     /* 60→220 */
+
   /* Dados em destaque (metragens, tempos, unidades) */
   --fs-dado-numero: clamp(2.5rem, 4vw + 1rem, 4.5rem);        /* 40→72 */
   --fs-dado-rotulo: 0.9375rem;
 
   --lh-titulo:  1.15;
+  --lh-manchete: 0.95;
   --lh-corpo:   1.6;
 
-  --ls-tight:   -0.01em;
-  --ls-wide:     0.08em;
+  --ls-tight:    -0.01em;
+  --ls-manchete: -0.03em;
+  --ls-wide:      0.08em;
 
   /* ---------- Espaçamento ---------- */
   --sp-4:   0.25rem;
@@ -83,8 +91,11 @@
   --linha-forte: 1px solid var(--c-line-forte);
 
   /* ---------- Transições ---------- */
-  --t-rapida: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  --t-media:  320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-rapida:   180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-media:    320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-lenta:    520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-reveal:   900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-contagem: 1400ms;
 
   /* ---------- Camadas (z-index) ---------- */
   --z-fixo:    50;
@@ -95,7 +106,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --t-rapida: 0ms;
-    --t-media:  0ms;
+    --t-rapida:   0ms;
+    --t-media:    0ms;
+    --t-lenta:    0ms;
+    --t-reveal:   0ms;
+    --t-contagem: 0ms;
   }
 }

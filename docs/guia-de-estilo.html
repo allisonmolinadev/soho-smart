@@ -266,6 +266,76 @@
     .logo-palco--escuro { background: var(--c-black-hole); }
     .logo-palco img { max-width: 70%; max-height: 72px; width: auto; height: auto; }
 
+    /* ---- Animações ---- */
+    .animacoes-grade {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-64);
+    }
+    @media (min-width: 768px) {
+      .animacoes-grade { grid-template-columns: 1fr 1fr; gap: var(--sp-48); }
+    }
+
+    /* ---- Faixa escura ---- */
+    .faixa-escura-demo {
+      background: var(--c-black-hole);
+      color: var(--c-white);
+      padding: var(--sp-64) var(--sp-48);
+      border-radius: var(--radius-card);
+      display: grid;
+      gap: var(--sp-32);
+    }
+    .faixa-escura-demo__topo {
+      display: grid;
+      gap: var(--sp-32);
+      align-items: start;
+    }
+    @media (min-width: 768px) {
+      .faixa-escura-demo__topo { grid-template-columns: auto 1fr; gap: var(--sp-96); }
+    }
+    .faixa-escura-demo__numero {
+      font-family: var(--font-texto);
+      font-weight: var(--fw-bold);
+      font-size: var(--fs-display-m);
+      line-height: var(--lh-manchete);
+      letter-spacing: var(--ls-manchete);
+      color: var(--c-white);
+    }
+    .faixa-escura-demo__titulo {
+      font-family: var(--font-texto);
+      font-weight: var(--fw-medium);
+      font-size: var(--fs-display-s);
+      line-height: var(--lh-titulo);
+      letter-spacing: var(--ls-tight);
+      color: var(--c-white);
+      margin-bottom: var(--sp-16);
+      max-width: 22ch;
+    }
+    .faixa-escura-demo__texto {
+      font-size: var(--fs-body);
+      line-height: var(--lh-corpo);
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 48ch;
+    }
+    .faixa-escura-demo__linha {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .faixa-escura-demo__lista {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--sp-16) var(--sp-32);
+      font-size: var(--fs-body);
+      color: var(--c-white);
+    }
+    .faixa-escura-demo__lista li {
+      padding-block: var(--sp-8);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
     @media (max-width: 767px) {
       .secao__cabecalho {
         grid-template-columns: 1fr;
@@ -279,9 +349,12 @@
   <main class="container guia" id="conteudo">
 
     <header class="guia__topo">
-      <div class="guia__numero">SoHo Smart · Design system v1.0</div>
+      <div class="guia__numero">SoHo Smart · Design system v2.0 · redesign editorial</div>
       <h1 class="guia__titulo">Guia de estilo</h1>
-      <p class="guia__sub">A marca em uso, para aprovar antes de entrar em cada seção do site.</p>
+      <p class="guia__sub">Direção editorial e arquitetônica. Fotografia em primeiro plano, tipografia como elemento de design, movimento discreto e com propósito.</p>
+      <p style="max-width: 72ch; font-size: var(--fs-body); line-height: var(--lh-corpo); color: var(--c-light-black); margin-top: var(--sp-16);">
+        Monocromático e quente — base <strong>Wild Sand</strong> e <strong>branco</strong>, texto em <strong>Black Hole</strong> e <strong>Light Black</strong>. A cor vem só das fotografias. A página respira em ritmo: seções densas de texto alternam com imagens em tela cheia, uma única faixa escura de contraste e um bloco de números com contagem rápida no reveal. Legibilidade sempre primeiro: corpo 17–18px, entrelinha 1.6, no máximo 70 caracteres por linha, nada importante no hover.
+      </p>
     </header>
 
     <!-- 01 · CORES -->
@@ -354,6 +427,15 @@
 
       <div class="tipo">
         <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Bold · <strong>Manchete decorativa</strong> · --fs-display-xl · 60→220px</div>
+          <div class="tipo__amostra" style="overflow: hidden;">
+            <span class="manchete" aria-hidden="true">SMART</span>
+          </div>
+          <p style="font-size: var(--fs-pequeno); color: var(--c-neutral-grey); max-width: 60ch; margin-top: var(--sp-8);">
+            Palavra de impacto, sempre com <code>aria-hidden="true"</code> e pareada ao título real em Space Grotesk Medium ao lado — para leitura, SEO e acessibilidade. Só use palavras que já estão na copy aprovada ("SMART", "Catanduva", "Lazer", "Plantas"). Pode ser cortada pela borda ou sobreposta a imagens, nunca atrás de texto que precise ser lido.
+          </p>
+        </div>
+        <div class="tipo__exemplo">
           <div class="tipo__meta">Space Grotesk Medium · display L · --fs-display-l</div>
           <div class="tipo__amostra tipo-sg-display-l">SoHo Smart</div>
         </div>
@@ -409,15 +491,24 @@
         <div class="secao__numero">03</div>
         <h2 class="secao__titulo">Botões</h2>
         <p class="secao__descricao">
-          Altura mínima 52px no desktop e 48px no celular. Texto claro, sem depender de ícone. Botão principal aparece sempre que o cadastro estiver a uma ação.
+          Altura mínima 52px no desktop e 48px no celular. Hover elegante, sem glow nem brilho: o botão principal ganha <strong>preenchimento que desliza</strong> da esquerda; o link de descoberta tem <strong>seta que avança</strong>. Botão de cadastro sempre visível e a um toque.
         </p>
       </header>
 
       <div class="linha-exemplos">
-        <button type="button" class="btn btn--principal">Quero me cadastrar</button>
+        <button type="button" class="btn btn--principal btn--slide">Quero me cadastrar</button>
         <button type="button" class="btn btn--secundario">Ver no Google Maps</button>
-        <button type="button" class="btn btn--principal" disabled style="opacity: .5; cursor: not-allowed;">Enviando...</button>
+        <a href="#plantas" class="btn btn--secundario btn--seta">
+          <span>Ver plantas</span>
+          <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <button type="button" class="btn btn--principal" disabled style="opacity: .5; cursor: not-allowed;">Enviando…</button>
       </div>
+      <p style="font-size: var(--fs-pequeno); color: var(--c-neutral-grey); margin-top: var(--sp-16); max-width: 60ch;">
+        Passe o mouse sobre o <em>Quero me cadastrar</em> para ver o preenchimento que desliza; passe sobre <em>Ver plantas</em> para a seta avançar. Com <code>prefers-reduced-motion: reduce</code> as duas transições têm duração 0 e o hover ocorre de uma vez.
+      </p>
     </section>
 
     <!-- 04 · CAMPOS -->
@@ -620,6 +711,120 @@
       </div>
     </section>
 
+    <!-- 10 · ANIMAÇÕES -->
+    <section class="secao" id="animacoes">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">10</div>
+        <h2 class="secao__titulo">Animações</h2>
+        <p class="secao__descricao">
+          Movimento com propósito. Imagens grandes entram por revelação em <code>clip-path</code>, uma vez só. Números do bloco de dados contam para o valor final ao aparecer (valor final já presente no HTML, para SEO e <em>no-script</em>). Parallax de 10–15% em 2 ou 3 fotos de tela cheia, só no desktop. <strong>Com <code>prefers-reduced-motion: reduce</code>, nada se move.</strong>
+        </p>
+      </header>
+
+      <div class="animacoes-grade">
+        <div>
+          <p class="tipo__meta" style="margin-bottom: var(--sp-16);">Revelação por clip-path · .revelar</p>
+          <span class="recorte recorte--a revelar" data-revelar>
+            <img src="assets/img/render-fachada.jpeg" alt="Render da fachada do SoHo Smart" style="aspect-ratio: 4 / 5; object-fit: cover; width: 100%;">
+          </span>
+          <p style="font-size: var(--fs-pequeno); color: var(--c-neutral-grey); margin-top: var(--sp-12);">
+            Role até ver a imagem aparecer. A revelação ocorre uma vez ao entrar no viewport (threshold 0,2), varre 900ms da esquerda para a direita.
+          </p>
+        </div>
+
+        <div>
+          <p class="tipo__meta" style="margin-bottom: var(--sp-16);">Contagem de números · data-contar</p>
+          <div class="dados-faixa" style="padding: 0; border: 0; grid-template-columns: repeat(2, 1fr); gap: var(--sp-32);">
+            <div class="dado">
+              <div class="dado__numero" data-contar="418">418</div>
+              <div class="dado__rotulo">unidades</div>
+            </div>
+            <div class="dado">
+              <div class="dado__numero" data-contar="19">19</div>
+              <div class="dado__rotulo">pavimentos tipo</div>
+            </div>
+          </div>
+          <p style="font-size: var(--fs-pequeno); color: var(--c-neutral-grey); margin-top: var(--sp-12);">
+            O valor final já está no HTML — a animação sobrepõe a contagem só quando o número entra na tela. Sem JS, o valor correto já aparece.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · FAIXA ESCURA -->
+    <section class="secao" id="faixa-escura">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">11</div>
+        <h2 class="secao__titulo">Faixa escura</h2>
+        <p class="secao__descricao">
+          Uma única faixa escura por página (além do rodapé), reservada para a seção <em>Lazer e Facilities</em> ou para o bloco de números, como contraste dramático. Texto em branco sobre <strong>Black Hole</strong>, linhas finas em branco a 18% de opacidade.
+        </p>
+      </header>
+
+      <div class="faixa-escura-demo">
+        <div class="faixa-escura-demo__topo">
+          <div class="faixa-escura-demo__numero">LAZER</div>
+          <div>
+            <h3 class="faixa-escura-demo__titulo">14 experiências no rooftop e no térreo</h3>
+            <p class="faixa-escura-demo__texto">Piscina, academia, coworking, espaço gourmet, espaço beleza, lavanderia compartilhada e mais. Tudo pensado para que o dia renda — do estudo ao descanso.</p>
+          </div>
+        </div>
+        <div class="faixa-escura-demo__linha" aria-hidden="true"></div>
+        <ul class="faixa-escura-demo__lista">
+          <li>Piscina</li>
+          <li>Academia</li>
+          <li>Coworking</li>
+          <li>Espaço gourmet</li>
+          <li>Espaço beleza</li>
+          <li>Lavanderia</li>
+        </ul>
+      </div>
+    </section>
+
   </main>
+
+  <script>
+    // Revelação por clip-path quando o elemento entra na tela — uma vez só.
+    (function () {
+      const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduz) {
+        document.querySelectorAll("[data-revelar]").forEach(el => el.classList.add("revelado"));
+      } else {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("revelado");
+            obs.unobserve(e.target);
+          });
+        }, { threshold: 0.2 });
+        document.querySelectorAll("[data-revelar]").forEach(el => obs.observe(el));
+      }
+    })();
+
+    // Contagem de números — o valor final já está no HTML; a animação sobrepõe.
+    (function () {
+      const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduz) return;
+      const nf = new Intl.NumberFormat("pt-BR");
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const alvo = parseInt(el.dataset.contar, 10);
+          if (!Number.isFinite(alvo)) { obs.unobserve(el); return; }
+          const inicio = performance.now();
+          const dur = 1400;
+          (function frame(t) {
+            const p = Math.min((t - inicio) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = nf.format(Math.round(eased * alvo));
+            if (p < 1) requestAnimationFrame(frame);
+          })(inicio);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll("[data-contar]").forEach(el => obs.observe(el));
+    })();
+  </script>
 </body>
 </html>

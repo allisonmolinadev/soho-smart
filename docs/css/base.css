@@ -45,6 +45,17 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
+/* Garante que o atributo hidden vença qualquer display: grid/flex/block
+   definido em componentes (ex.: .plantas__painel). Sem isso, três
+   plantas apareciam empilhadas em vez de uma por aba. */
+[hidden] { display: none !important; }
+
+/* Elementos que só aparecem em modo de desenvolvimento (?dev=1 ou
+   MODO_DESENVOLVIMENTO=true em js/config.js). No modo de produção
+   padrão, somem — nenhum [FALTA: ...] ou nota "aguardando imagem
+   definitiva" vaza para o público. */
+html:not(.modo-dev) [data-dev-apenas] { display: none !important; }
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -174,6 +185,38 @@ h1, h2, h3, h4 {
   color: var(--c-white);
 }
 
+/* Variação com preenchimento que desliza da esquerda no hover.
+   A cor base continua Black Hole; o slide traz Light Black por cima,
+   dando uma sensação editorial sem brilho nem glow. */
+.btn--slide {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn--slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c-light-black);
+  transform: translateX(-101%);
+  transition: transform var(--t-media);
+  z-index: -1;
+}
+.btn--slide:hover::before,
+.btn--slide:focus-visible::before { transform: translateX(0); }
+
+/* Variação com seta que avança no hover.
+   Use no lugar de "→" decorativo em links de descoberta ("Ver plantas"),
+   nunca em CTA primário. A seta é um SVG filho com .btn__seta. */
+.btn--seta .btn__seta {
+  transition: transform var(--t-rapida);
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+.btn--seta:hover .btn__seta,
+.btn--seta:focus-visible .btn__seta { transform: translateX(4px); }
+
 @media (max-width: 767px) {
   .btn { min-height: 48px; }
 }
@@ -266,11 +309,44 @@ h1, h2, h3, h4 {
   max-width: 24ch;
 }
 
+/* ---------- Palavra-manchete decorativa (display XL) ----------
+   Grande, bold, tracking negativo. Usar com aria-hidden="true" e sempre
+   pareada ao título real (--fs-display-m/l) para leitura e SEO. Só use
+   palavras que já estão na copy. */
+.manchete {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-manchete);
+  letter-spacing: var(--ls-manchete);
+  color: var(--c-black-hole);
+}
+.manchete--contorno {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--c-black-hole);
+}
+
 /* ---------- Recortes de imagem (cantos assimétricos) ---------- */
 .recorte { overflow: hidden; display: block; }
 .recorte--a { border-radius: var(--recorte-a); }
 .recorte--b { border-radius: var(--recorte-b); }
 .recorte--c { border-radius: var(--recorte-c); }
+
+/* ---------- Revelação por clip-path ao entrar na tela ---------- */
+.revelar {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--t-reveal);
+  will-change: clip-path;
+}
+.revelar.revelado { clip-path: inset(0 0 0 0); }
+.revelar--cima {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--t-reveal), transform var(--t-reveal);
+}
+.revelar--cima.revelado { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  .revelar, .revelar--cima { clip-path: none; transition: none; }
+}
 
 /* ---------- Padrão de pontos (halftone) ---------- */
 .padrao-pontos {

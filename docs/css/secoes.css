@@ -4,17 +4,33 @@
    ========================================================================= */
 
 /* ---------- O empreendimento ---------- */
+/* Composição assimétrica: a manchete "SMART" entra como elemento gráfico
+   ao fundo (aria-hidden), texto curto em coluna estreita à esquerda e a
+   foto avança até a borda direita da tela no desktop. */
 .empreendimento {
   position: relative;
   overflow: hidden;
 }
+.empreendimento__manchete {
+  position: absolute;
+  top: 8%;
+  left: -2%;
+  z-index: 0;
+  color: var(--c-black-hole);
+  opacity: 0.045;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
 .empreendimento__grade {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: var(--sp-48);
   align-items: center;
   grid-template-columns: 1fr;
 }
-.empreendimento__texto { display: grid; gap: var(--sp-24); }
+.empreendimento__texto { display: grid; gap: var(--sp-24); max-width: 44ch; }
 .empreendimento__titulo {
   font-family: var(--font-texto);
   font-weight: var(--fw-medium);
@@ -29,67 +45,158 @@
   color: var(--c-light-black);
 }
 .empreendimento__midia { margin: 0; }
+.empreendimento__recorte { display: block; }
 .empreendimento__imagem {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
 @media (min-width: 768px) {
   .empreendimento__grade {
-    grid-template-columns: 5fr 6fr;
-    gap: var(--sp-96);
+    grid-template-columns: minmax(0, 480px) 1fr;
+    gap: var(--sp-64);
+    align-items: center;
+  }
+  .empreendimento__imagem { aspect-ratio: 4 / 5; }
+  /* Foto avança até a borda direita da viewport (fora do container). */
+  .empreendimento__midia {
+    margin-right: calc(var(--container-pad) * -1);
+  }
+}
+@media (min-width: 1280px) {
+  .empreendimento__midia {
+    margin-right: calc((100vw - var(--container-max)) / -2 - var(--container-pad));
   }
 }
 
 /* ---------- Por que investir ---------- */
+/* Grade de cards virou lista editorial numerada 01–04 com linhas finas,
+   pareada a uma foto vertical sticky que acompanha a rolagem no desktop. */
 .por-que {
   background: var(--c-wild-sand);
   border-top: var(--linha-fina);
 }
-.por-que__cards {
+.por-que__grade {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--sp-24);
+  gap: var(--sp-48);
 }
-@media (min-width: 768px) {
-  .por-que__cards {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-32);
+.por-que__midia { order: -1; margin: 0; }
+.por-que__foto {
+  display: block;
+  margin: 0;
+  width: 100%;
+}
+.por-que__foto img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+@media (min-width: 1024px) {
+  .por-que__grade {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--sp-96);
+    align-items: start;
   }
+  .por-que__midia { order: 0; }
+  .por-que__foto {
+    position: sticky;
+    top: var(--sp-96);
+  }
+  .por-que__foto img { aspect-ratio: 3 / 4; }
 }
 
-.card-investir {
-  background: var(--c-white);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-card);
-  padding: var(--sp-48) var(--sp-32) var(--sp-32);
+.por-que__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--c-line-forte);
+}
+.motivo {
   display: grid;
+  grid-template-columns: 56px 1fr;
   gap: var(--sp-16);
-  transition: transform var(--t-media), border-color var(--t-media);
+  padding: var(--sp-32) 0;
+  border-bottom: var(--linha-fina);
 }
-.card-investir:hover {
-  border-color: var(--c-light-black);
-  transform: translateY(-2px);
-}
-.card-investir__icone {
-  width: 40px;
-  height: 40px;
-  color: var(--c-black-hole);
-  margin-bottom: var(--sp-16);
-}
-.card-investir__titulo {
+.motivo:last-child { border-bottom: 1px solid var(--c-line-forte); }
+.motivo__numero {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
   font-size: var(--fs-h3);
+  color: var(--c-neutral-grey);
+  letter-spacing: var(--ls-wide);
+  line-height: 1;
+  padding-top: 0.4em;
+}
+.motivo__corpo { display: grid; gap: var(--sp-12); }
+.motivo__titulo {
+  font-family: var(--font-texto);
+  font-size: var(--fs-display-s);
   font-weight: var(--fw-medium);
   line-height: var(--lh-titulo);
-  color: var(--c-black-hole);
   letter-spacing: var(--ls-tight);
+  color: var(--c-black-hole);
+  max-width: 24ch;
 }
-.card-investir__texto {
+.motivo__corpo p {
   font-size: var(--fs-body);
   line-height: var(--lh-corpo);
   color: var(--c-light-black);
-  max-width: none;
+  max-width: 54ch;
+}
+@media (min-width: 768px) {
+  .motivo { grid-template-columns: 80px 1fr; gap: var(--sp-24); padding: var(--sp-48) 0; }
+}
+
+/* ---------- Imagem de transição ---------- */
+/* Faixa full-bleed com parallax leve (via data-parallax em JS) e a
+   palavra "Catanduva" como manchete decorativa — só palavras que já
+   estão na copy. Marcada como aria-hidden="true" porque é visual. */
+.transicao {
+  position: relative;
+  height: 60vh;
+  min-height: 420px;
+  overflow: hidden;
+  background: var(--c-black-hole);
+}
+.transicao__foto {
+  position: absolute;
+  inset: -10% 0;
+  z-index: 0;
+  will-change: transform;
+}
+.transicao__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+.transicao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.18) 0%,
+    rgba(5, 5, 5, 0)    30%,
+    rgba(5, 5, 5, 0)    65%,
+    rgba(5, 5, 5, 0.35) 100%
+  );
+  pointer-events: none;
+}
+.transicao__manchete {
+  position: absolute;
+  z-index: 2;
+  left: var(--container-pad);
+  bottom: 6%;
+  color: var(--c-white);
+  mix-blend-mode: difference;
+  max-width: 90vw;
+  line-height: 0.9;
 }
 
 /* ---------- Localização ---------- */
@@ -123,17 +230,18 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: var(--linha-fina);
+  border-top: 1px solid var(--c-line-forte);
 }
 .pontos-lista .ponto {
   display: grid;
-  grid-template-columns: 32px 1fr auto;
+  grid-template-columns: 36px 1fr auto;
   align-items: center;
   gap: var(--sp-16);
-  padding: var(--sp-16) 0;
+  padding: var(--sp-24) 0;
   border-bottom: var(--linha-fina);
   transition: background var(--t-rapida);
 }
+.pontos-lista .ponto:last-child { border-bottom: 1px solid var(--c-line-forte); }
 .pontos-lista .ponto.destacado {
   background: linear-gradient(90deg, rgba(5, 5, 5, 0.05), transparent 70%);
 }
@@ -141,8 +249,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border: 1.5px solid var(--c-black-hole);
   border-radius: 50%;
   font-size: var(--fs-caption);
@@ -158,16 +266,23 @@
 }
 .ponto__nome {
   font-weight: var(--fw-medium);
-  font-size: var(--fs-body);
+  font-size: var(--fs-h4);
   color: var(--c-black-hole);
   max-width: none;
+  line-height: 1.2;
 }
+/* Tempo em destaque tipográfico: grande, peso forte, tabular-nums
+   pra alinhar na coluna direita. Minuto em menor pra hierarquia. */
 .ponto__tempo {
+  font-family: var(--font-texto);
   font-weight: var(--fw-semibold);
-  font-size: var(--fs-caption);
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
   color: var(--c-black-hole);
   white-space: nowrap;
   padding-left: var(--sp-16);
+  line-height: 1;
+  letter-spacing: var(--ls-tight);
+  font-variant-numeric: tabular-nums;
 }
 
 .localizacao__cta {
@@ -175,10 +290,14 @@
   margin-top: var(--sp-24);
 }
 
-/* ---------- Lazer e Facilities ---------- */
+/* ---------- Lazer e Facilities (faixa escura) ---------- */
+.lazer {
+  padding-bottom: 0; /* a faixa de galeria assume o fim da seção */
+}
 .lazer__wrapper {
   margin-bottom: var(--sp-96);
 }
+/* Lista de 14 itens em colunas, linhas finas em branco. */
 .lazer__lista {
   list-style: none;
   padding: 0;
@@ -191,21 +310,112 @@
 
 .lazer__item {
   padding: var(--sp-16) 0;
-  border-top: var(--linha-fina);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   font-size: var(--fs-h4);
   font-weight: var(--fw-medium);
-  color: var(--c-black-hole);
+  color: var(--c-white);
   letter-spacing: var(--ls-tight);
   break-inside: avoid;
 }
 .lazer__item:first-child { border-top: 0; }
 
-.lazer__galeria-titulo {
+/* Faixa horizontal com scroll-snap — brief pedia uma imagem grande por
+   snap, com setas Prev/Next visíveis. Mantém o lightbox existente: cada
+   item carrega data-galeria-item e abre em tela cheia ao clicar. */
+.galeria-faixa {
+  background: var(--c-black-hole);
+  padding-block: var(--sp-96) var(--sp-128);
+}
+.galeria-faixa__titulo {
   font-size: var(--fs-caption);
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
-  color: var(--c-neutral-grey);
+  color: rgba(255, 255, 255, 0.6);
   margin-bottom: var(--sp-24);
+}
+.galeria-faixa__viewport {
+  display: flex;
+  gap: var(--sp-16);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: var(--container-pad);
+  padding-block: var(--sp-16);
+}
+.galeria-faixa__viewport::-webkit-scrollbar { display: none; }
+.galeria-faixa__item {
+  position: relative;
+  flex: 0 0 85vw;
+  min-width: 0;
+  scroll-snap-align: start;
+  aspect-ratio: 16 / 10;
+  background: var(--c-light-black);
+  border: 0;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--t-media);
+}
+.galeria-faixa__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-lenta);
+}
+.galeria-faixa__item:hover img,
+.galeria-faixa__item:focus-visible img { transform: scale(1.02); }
+.galeria-faixa__legenda {
+  position: absolute;
+  left: var(--sp-24);
+  bottom: var(--sp-24);
+  padding: var(--sp-8) var(--sp-16);
+  background: rgba(5, 5, 5, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--c-white);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  border-radius: 999px;
+}
+@media (min-width: 640px) {
+  .galeria-faixa__item { flex-basis: 62vw; }
+}
+@media (min-width: 1024px) {
+  .galeria-faixa__viewport { gap: var(--sp-24); }
+  .galeria-faixa__item { flex-basis: 54vw; max-width: 900px; }
+}
+
+.galeria-faixa__controles {
+  display: flex;
+  gap: var(--sp-16);
+  justify-content: flex-end;
+  margin-top: var(--sp-32);
+}
+.galeria-faixa__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-12) var(--sp-24);
+  background: transparent;
+  color: var(--c-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--t-rapida), border-color var(--t-rapida);
+}
+.galeria-faixa__botao:hover,
+.galeria-faixa__botao:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--c-white);
+}
+.galeria-faixa__botao svg { width: 18px; height: 18px; }
+.galeria-faixa__botao[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 /* ---------- Plantas (abas + imagem grande) ---------- */
@@ -285,16 +495,64 @@
 
 .plantas__painel {
   display: grid;
-  gap: var(--sp-24);
+  gap: var(--sp-32);
+  grid-template-columns: 1fr;
+  align-items: start;
 }
-.plantas__imagem {
-  width: 100%;
+@media (min-width: 1024px) {
+  .plantas__painel {
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--sp-48);
+  }
+}
+.plantas__card {
+  margin: 0;
   background: var(--c-white);
   border: 1px solid var(--c-line);
   border-radius: var(--radius-card);
-  padding: var(--sp-24);
+  padding: var(--sp-32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plantas__imagem {
+  width: 100%;
   height: auto;
   display: block;
+  max-width: 560px;
+}
+.plantas__dados {
+  display: grid;
+  gap: var(--sp-32);
+  align-content: start;
+}
+.plantas__ficha {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--c-line-forte);
+}
+.plantas__ficha > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 2fr;
+  gap: var(--sp-16);
+  padding: var(--sp-16) 0;
+  border-bottom: var(--linha-fina);
+  align-items: baseline;
+}
+.plantas__ficha dt {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--c-neutral-grey);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+}
+.plantas__ficha dd {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--c-black-hole);
+  line-height: 1.4;
 }
 .plantas__cta { justify-self: start; }
 
@@ -308,104 +566,211 @@
 }
 
 /* ---------- Acabamentos ---------- */
+/* Sem imagem de interior disponível na pasta, a seção ganha presença
+   combinando a citação em tipografia grande com o padrão de pontos
+   como textura e uma forma arredondada do manual como ancoragem. */
 .acabamentos {
   background: var(--c-white);
   border-top: var(--linha-fina);
   border-bottom: var(--linha-fina);
+  overflow: hidden;
 }
-.acabamentos__texto {
-  max-width: 60ch;
-  font-size: var(--fs-h3);
-  line-height: 1.45;
-  font-weight: var(--fw-light);
-  color: var(--c-black-hole);
-  letter-spacing: var(--ls-tight);
-  margin-top: var(--sp-32);
+.acabamentos__composicao {
+  position: relative;
+  padding-block: var(--sp-32) var(--sp-64);
 }
-
-/* ---------- Ficha técnica ---------- */
-.ficha {
-  display: block;
+.acabamentos__pontos {
+  position: absolute;
+  z-index: 0;
+  top: -10%;
+  right: -12%;
+  width: 60%;
+  height: 120%;
+  color: var(--c-neutral-grey);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.acabamentos__bloco {
+  position: absolute;
+  z-index: 0;
+  bottom: -8%;
+  left: -6%;
+  width: 46%;
+  height: 72%;
+  background: var(--c-wild-sand);
+  border: 1px solid var(--c-line);
+  pointer-events: none;
+}
+.acabamentos__citacao {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  border-top: var(--linha-forte);
-  border-bottom: var(--linha-forte);
+  max-width: 60ch;
+  padding-left: var(--sp-32);
+  border-left: 2px solid var(--c-black-hole);
 }
-.ficha__linha {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-4);
-  padding: var(--sp-24) 0;
-  border-top: var(--linha-fina);
+.acabamentos__citacao p {
+  font-family: var(--font-texto);
+  font-size: var(--fs-h2-texto);
+  font-weight: var(--fw-light);
+  line-height: 1.3;
+  letter-spacing: var(--ls-tight);
+  color: var(--c-black-hole);
+  max-width: none;
 }
-.ficha__linha:first-child { border-top: 0; }
-.ficha__linha[data-pendente] { display: none; }
-
-@media (min-width: 640px) {
-  .ficha__linha {
-    grid-template-columns: minmax(200px, 1fr) 2fr;
-    gap: var(--sp-32);
-    align-items: baseline;
-  }
-}
-
-.ficha__rotulo {
+.acabamentos__nota {
+  margin-top: var(--sp-24);
   font-size: var(--fs-caption);
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
   color: var(--c-neutral-grey);
+  font-style: normal;
+}
+@media (min-width: 768px) {
+  .acabamentos__citacao { padding-left: var(--sp-48); }
+  .acabamentos__citacao p { font-size: var(--fs-display-s); }
+}
+
+/* ---------- Ficha técnica ----------
+   Grade de duas colunas no desktop para dar respiro, rótulos em
+   cinza escuro legível (não em caixa alta pequena) e valores em peso
+   médio. "418 unidades" e "19 Pavimentos tipo" aparecem em display
+   grande como pontos de ancoragem visual. */
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--sp-64);
+  margin: 0;
+  border-top: 1px solid var(--c-line-forte);
+}
+@media (min-width: 900px) {
+  .ficha { grid-template-columns: 1fr 1fr; }
+}
+
+.ficha__linha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  padding: var(--sp-32) 0;
+  border-bottom: var(--linha-fina);
+}
+.ficha__linha[data-pendente] { display: none; }
+
+.ficha__rotulo {
+  font-family: var(--font-texto);
+  font-size: var(--fs-caption);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-light-black);
   font-weight: var(--fw-medium);
+  line-height: 1.3;
 }
 .ficha__valor {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-h4);
   color: var(--c-black-hole);
   font-weight: var(--fw-medium);
   display: grid;
   gap: var(--sp-4);
   max-width: none;
+  line-height: 1.35;
+  letter-spacing: var(--ls-tight);
 }
 .ficha__valor span { display: block; }
 
+/* Linha de destaque — "418 unidades" */
+.ficha__linha--destaque {
+  grid-column: 1 / -1;
+  padding: var(--sp-48) 0;
+}
+.ficha__valor--destaque {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-semibold);
+  font-size: clamp(2rem, 4vw + 1rem, 3.75rem);
+  line-height: 1;
+  letter-spacing: var(--ls-tight);
+  color: var(--c-black-hole);
+}
+.ficha__linha--destaque .ficha__rotulo {
+  font-size: var(--fs-body);
+  color: var(--c-light-black);
+}
+
+/* Item em destaque dentro da lista de pavimentos — "19 Pavimentos tipo" */
+.ficha__item--destaque {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-display-s);
+  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
+  color: var(--c-black-hole);
+  padding-block: var(--sp-8);
+}
+
 /* ---------- Pré-venda ---------- */
+/* Composição forte: imagem grande sangrando até a borda esquerda da
+   viewport no desktop + form num card branco limpo à direita. Título
+   fica no cabeçalho de seção (grande, atravessando a largura). */
 .pre-venda {
   background: var(--c-wild-sand);
   border-top: var(--linha-fina);
+  overflow: hidden;
 }
-.pre-venda__grade {
-  display: grid;
-  gap: var(--sp-48);
-  grid-template-columns: 1fr;
-  align-items: start;
-}
-@media (min-width: 900px) {
-  .pre-venda__grade {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--sp-96);
-  }
-}
-.pre-venda__intro { display: grid; gap: var(--sp-24); }
 .pre-venda__titulo {
   font-family: var(--font-texto);
   font-weight: var(--fw-medium);
-  font-size: var(--fs-h2-texto);
+  font-size: var(--fs-display-m);
   line-height: var(--lh-titulo);
   letter-spacing: var(--ls-tight);
   color: var(--c-black-hole);
-  max-width: 16ch;
+  max-width: 18ch;
 }
 .pre-venda__sub {
   font-size: var(--fs-h3);
   font-weight: var(--fw-light);
   color: var(--c-light-black);
-  max-width: 24ch;
-  margin-top: var(--sp-8);
+  max-width: 28ch;
+}
+.pre-venda__grade {
+  display: grid;
+  gap: var(--sp-48);
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .pre-venda__grade {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-64);
+  }
+}
+.pre-venda__intro { display: grid; align-items: stretch; }
+.pre-venda__midia {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
 }
 .pre-venda__imagem {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 340px;
   object-fit: cover;
-  margin-top: var(--sp-24);
-  border-radius: var(--radius-card);
+  object-position: center;
+  display: block;
+}
+/* Desktop: imagem sangra até a borda esquerda da viewport. */
+@media (min-width: 900px) {
+  .pre-venda__midia {
+    margin-left: calc(var(--container-pad) * -1);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .pre-venda__imagem { min-height: 560px; }
+}
+@media (min-width: 1280px) {
+  .pre-venda__midia {
+    margin-left: calc((100vw - var(--container-max)) / -2 - var(--container-pad));
+  }
 }
 
 .pre-venda__form {
@@ -415,6 +780,7 @@
   padding: var(--sp-32);
   display: grid;
   gap: var(--sp-16);
+  align-self: center;
 }
 @media (min-width: 640px) {
   .pre-venda__form { padding: var(--sp-48); gap: var(--sp-24); }
@@ -422,6 +788,8 @@
 .pre-venda__form button[type="submit"] {
   width: 100%;
   margin-top: var(--sp-8);
+  min-height: 56px;
+  font-size: var(--fs-h4);
 }
 
 .pre-venda__mensagem {
@@ -464,6 +832,8 @@
 }
 
 /* ---------- Equipe ---------- */
+/* Mais respiro entre os dois blocos e nomes maiores — display-s em
+   Space Grotesk Medium. Linha forte superior em cada bloco. */
 .equipe {
   background: var(--c-white);
   border-top: var(--linha-fina);
@@ -471,20 +841,20 @@
 }
 .equipe__grade {
   display: grid;
-  gap: var(--sp-48);
+  gap: var(--sp-64);
   grid-template-columns: 1fr;
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .equipe__grade {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-64);
+    gap: var(--sp-96);
   }
 }
 .equipe__bloco {
   display: grid;
-  gap: var(--sp-24);
-  padding-top: var(--sp-32);
-  border-top: var(--linha-forte);
+  gap: var(--sp-32);
+  padding-top: var(--sp-48);
+  border-top: 1px solid var(--c-line-forte);
 }
 .equipe__rotulo {
   font-size: var(--fs-caption);
@@ -495,22 +865,27 @@
   max-width: none;
 }
 .equipe__valor {
-  font-size: var(--fs-h3);
+  font-family: var(--font-texto);
+  font-size: var(--fs-display-s);
   font-weight: var(--fw-medium);
   color: var(--c-black-hole);
   letter-spacing: var(--ls-tight);
+  line-height: var(--lh-titulo);
   max-width: none;
 }
 .equipe__logo {
-  height: 44px;
+  height: 56px;
   width: auto;
+  align-self: start;
 }
 
 /* ---------- Rodapé ---------- */
 .rodape {
+  position: relative;
   background: var(--c-black-hole);
   color: var(--c-white);
-  padding-block: var(--sp-96) var(--sp-48);
+  padding-block: var(--sp-96) 0;
+  overflow: hidden;
 }
 .rodape__logos {
   display: flex;
@@ -518,7 +893,7 @@
   align-items: center;
   gap: var(--sp-48);
   padding-bottom: var(--sp-48);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   margin-bottom: var(--sp-48);
 }
 .rodape__logo { height: 36px; width: auto; }
@@ -529,21 +904,23 @@
   gap: var(--sp-32);
   margin-bottom: var(--sp-32);
 }
+/* Textos legais em tamanho legível (brief: "em tamanho legível"). */
 .rodape__legais {
   display: grid;
-  gap: var(--sp-8);
-  font-size: var(--fs-caption);
-  color: rgba(255, 255, 255, 0.72);
+  gap: var(--sp-12);
+  font-size: var(--fs-body);
+  line-height: var(--lh-corpo);
+  color: rgba(255, 255, 255, 0.78);
 }
 .rodape__legais p { max-width: none; }
 
 .rodape__barra {
   display: grid;
   gap: var(--sp-16);
-  padding-top: var(--sp-32);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: var(--fs-pequeno);
-  color: rgba(255, 255, 255, 0.6);
+  padding-block: var(--sp-32);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: var(--fs-caption);
+  color: rgba(255, 255, 255, 0.72);
 }
 @media (min-width: 640px) {
   .rodape__barra {
@@ -561,6 +938,26 @@
 .rodape__link:focus-visible {
   color: var(--c-white);
   opacity: 0.75;
+}
+
+/* Manchete final "SoHo Smart" — elemento decorativo que fecha a
+   página. Preto-sobre-preto com stroke fino (outline) pra ancorar
+   o rodapé sem competir com o conteúdo legível. */
+.rodape__fundo {
+  position: relative;
+  padding-block: var(--sp-32) var(--sp-24);
+  margin-top: var(--sp-32);
+  overflow: hidden;
+  text-align: center;
+  pointer-events: none;
+}
+.rodape__manchete {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  line-height: 0.9;
+  white-space: nowrap;
+  letter-spacing: var(--ls-manchete);
 }
 
 /* ---------- Placeholders de seções futuras ---------- */

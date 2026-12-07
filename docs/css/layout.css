@@ -12,6 +12,17 @@
 
 .secao--claro  { background: var(--c-wild-sand); }
 .secao--branco { background: var(--c-white); }
+/* Única faixa escura por página (reservada ao Lazer) — ancora texto em branco,
+   linhas em branco a 18% de opacidade, cabeçalho e título ganham cor clara. */
+.secao--escuro {
+  background: var(--c-black-hole);
+  color: var(--c-white);
+}
+.secao--escuro .secao__titulo,
+.secao--escuro .secao__titulo--texto { color: var(--c-white); }
+.secao--escuro .secao__numero { color: rgba(255, 255, 255, 0.55); }
+.secao--escuro .secao__subtitulo { color: rgba(255, 255, 255, 0.72); }
+.secao--escuro .secao__cabecalho { border-bottom-color: rgba(255, 255, 255, 0.18); }
 
 /* ---------- Cabeçalho de seção (número + título + subtítulo) ---------- */
 .secao__cabecalho {

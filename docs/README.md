@@ -46,30 +46,36 @@ docs/
 │   └── secoes.css               ← estilos específicos de cada seção
 │
 ├── js/
-│   ├── main.js                  ← entrada, importa tudo
-│   ├── config.js                ← ÚNICA fonte de configuração técnica
+│   ├── main.js                  ← entrada, importa tudo + ativa .modo-dev
+│   ├── config.js                ← ÚNICA fonte de configuração técnica (+ MODO_DESENVOLVIMENTO)
 │   └── modulos/
-│       ├── cabecalho.js         ← header transparente/sólido + aria-current
+│       ├── cabecalho.js         ← header com backdrop-filter blur + aria-current
 │       ├── menu.js              ← menu mobile em tela cheia
 │       ├── mapa.js              ← marcadores sobre a imagem do mapa
 │       ├── plantas.js           ← ARIA tabs das plantas
-│       ├── galeria.js           ← lightbox com grupos
+│       ├── galeria.js           ← lightbox com grupos + iniciarFaixaHorizontal
 │       ├── formulario.js        ← validação, máscara, UTMs, envio real/simulado
 │       ├── cookies.js           ← banner + carregamento condicional de GTM/Pixel
-│       └── whatsapp.js          ← botão flutuante
+│       ├── whatsapp.js          ← botão flutuante
+│       └── animacoes.js         ← reveal clip-path + contagem + parallax leve
 │
 ├── assets/
-│   ├── fonts/                   ← Space Grotesk (.woff, 5 pesos)
+│   ├── fonts/                   ← Space Grotesk (.woff, 5 pesos: Light→Bold)
 │   ├── logos/                   ← SoHo Smart, FAJ Empreendimentos, FAJ Invest
-│   ├── img/                     ← renders e placeholders
-│   │   ├── render-*.jpeg
+│   ├── img/                     ← renders comprimidos + placeholders
+│   │   ├── fachada-*.jpg        ← 14 renders novos do arquiteto (compactos, max 2560px q82)
+│   │   ├── acesso-*.jpg
+│   │   ├── piscina-*.jpg
+│   │   ├── render-*.jpeg        ← renders antigos (coexistem até substituição completa)
 │   │   ├── mapa-placeholder.svg
 │   │   ├── planta-placeholder.svg
-│   │   └── webp/                ← gerada por `npm run imagens`
+│   │   ├── renders-novos/       ← JPG brutos do arquiteto (arquivo intacto, 94MB)
+│   │   └── webp/                ← 640/1280/1920 — gerada por `npm run imagens`
 │   └── padrao-pontos.svg
 │
 └── scripts/
-    └── gerar-imagens.mjs        ← WebP responsivo com sharp
+    ├── gerar-imagens.mjs        ← WebP responsivo com sharp (640/1280/1920)
+    └── importar-renders-novos.mjs ← comprime renders-novos/ → assets/img/ (max 2560 q82)
 ```
 
 Os PDFs e imagens originais ficam na raiz de `docs/` **intactos**. Os arquivos em `assets/` são cópias organizadas.
@@ -108,27 +114,41 @@ E atualize o rótulo da aba (`<span class="aba__label">`).
 
 ---
 
-## 4. Script de imagens responsivas (opcional)
+## 4. Scripts de imagem
 
-Gera versões WebP em 640/1280/1920 px a partir dos JPEGs/PNGs em `assets/img/`, salvando em `assets/img/webp/<largura>/`. Melhora bastante o Lighthouse mobile.
+### 4.1 WebP responsivo — `npm run imagens`
+Gera 640/1280/1920 px em `assets/img/webp/<largura>/` a partir dos JPEGs em `assets/img/`. Já aplicado em todas as 11 imagens grandes do site via `<picture>` + `<source type="image/webp">` + fallback JPEG.
 
 ```bash
 npm install          # só na 1ª vez, para instalar o sharp
 npm run imagens
 ```
 
-Depois, troque os `<img>` por `<picture>` no HTML (exemplo está no cabeçalho do script `scripts/gerar-imagens.mjs`).
+Rodar **sempre que trocar ou adicionar imagens** em `assets/img/`.
 
-O site **funciona normalmente sem rodar o script** — ele só otimiza.
+### 4.2 Importar renders novos do arquiteto — `node scripts/importar-renders-novos.mjs`
+Comprime os JPG brutos de `assets/img/renders-novos/` (94 MB) para `assets/img/` (8 MB) com nomes padronizados. Max 2560 px, qualidade 82, mozjpeg progressivo. O mapeamento de nomes está no topo do script (`const MAPA = {...}`).
+
+Fluxo completo após receber renders novos:
+1. Colocar os brutos em `assets/img/renders-novos/`
+2. Ajustar `MAPA` em `scripts/importar-renders-novos.mjs` se os nomes dos arquivos forem diferentes
+3. `node scripts/importar-renders-novos.mjs`
+4. `npm run imagens` (gera WebP responsivo)
 
 ---
 
 ## 5. Checklist antes de publicar
 
-- [ ] Preencher `FORM_ENDPOINT` em `js/config.js` (ou deixar vazio para continuar simulando).
-- [ ] Preencher `WHATSAPP` em `js/config.js` (vazio = sem botão).
+### 5.1 Modo de produção
+- [ ] **`MODO_DESENVOLVIMENTO: false`** em `js/config.js` (esconde `[FALTA: ...]` e avisos marcados `data-dev-apenas`).
+
+### 5.2 Dados técnicos (`js/config.js`)
+- [ ] Preencher `FORM_ENDPOINT` (vazio = simula envio no console).
+- [ ] Preencher `WHATSAPP` com DDI (vazio = sem botão flutuante).
 - [ ] Preencher `GTM_ID` e `META_PIXEL_ID` (opcionais; só carregam após "Aceitar" nos cookies).
 - [ ] Substituir `MAPA.IMG` e ajustar `MAPA.PONTOS` quando a imagem real do mapa chegar.
+
+### 5.3 Conteúdo
 - [ ] Trocar as imagens placeholder das plantas pelas definitivas.
 - [ ] Preencher o **número de registro de incorporação** no rodapé (`[FALTA: número do registro]`).
 - [ ] Atualizar o `href` do link "Política de Privacidade" no rodapé.
@@ -136,9 +156,25 @@ O site **funciona normalmente sem rodar o script** — ele só otimiza.
   - `<link rel="canonical">` e `<meta property="og:url">` em `index.html`
   - `robots.txt` (URL do sitemap)
   - `sitemap.xml` (URL de `<loc>`)
-- [ ] Rodar `npm run imagens` e trocar os `<img>` principais por `<picture>` com WebP.
+
+### 5.4 Performance / testes
+- [x] WebP responsivo gerado (`npm run imagens`) — 60 arquivos em `assets/img/webp/`.
+- [x] `<picture>` + `<source type="image/webp">` nas 11 imagens grandes.
+- [x] Preload do hero com `imagesrcset`/`imagesizes="100vw"` apontando WebP.
 - [ ] Testar no celular real (iPhone e Android).
 - [ ] Rodar Lighthouse mobile — meta é >90 nas 4 categorias.
+- [ ] Testar nas larguras: 360 / 390 / 768 / 1024 / 1280 / 1920.
+
+### 5.5 Publicação (GitHub Pages)
+O repositório está em `https://github.com/allisonmolinadev/soho-smart`. GitHub Pages serve o conteúdo da pasta `/docs` do branch `main`.
+
+Primeira vez:
+1. github.com/allisonmolinadev/soho-smart/settings/pages
+2. **Source**: Deploy from a branch
+3. **Branch**: `main` / **Folder**: `/docs`
+4. Save. Minutos depois está no ar em `https://allisonmolinadev.github.io/soho-smart/`.
+
+Depois, qualquer `git push` para `main` redeploya automático.
 
 ---
 

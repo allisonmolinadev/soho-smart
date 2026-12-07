@@ -2,6 +2,8 @@
 
 Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo novo. Marque `✅` ao resolver (sem apagar, ajuda o histórico).
 
+> **Modo desenvolvimento:** avisos de pendência marcados com `data-dev-apenas` no HTML (nota do mapa, nota das plantas, linha do registro de incorporação no rodapé) só aparecem com `MODO_DESENVOLVIMENTO: true` em `js/config.js` ou com `?dev=1` na URL. Em produção somem — nenhum `[FALTA: ...]` vaza para o público. Isso **não** resolve a pendência, só esconde o aviso. A tarefa continua aqui até ter o dado real.
+
 ---
 
 ## 1. Assets ausentes
@@ -9,6 +11,8 @@ Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo 
 - [ ] **Imagens das 3 plantas** — Opção 01 (27,49 m²), Opção 02 e Opção 03 (ambas 26,82 m²). Placeholder SVG em uso. _Impacta: seção Plantas._
 - [ ] **Imagem definitiva do mapa** / foto aérea da região Sudeste de Catanduva. Placeholder SVG em uso; marcadores já posicionados por % em `js/config.js`.
 - [ ] **Fotos individuais** dos 14 itens de Lazer e Facilities (só há 6 renders gerais). Site funciona com a lista textual completa + galeria com o que existe.
+- ✅ **Renders novos do arquiteto** (14 arquivos, dezembro/2026): comprimidos de 94 MB → 8.2 MB (JPEG progressivo, max 2560px, qualidade 82) em `assets/img/`. Originais em `assets/img/renders-novos/` intactos. Hero passou a usar `fachada-01-v2-sem-pessoas.jpg` (pôr do sol). Renders antigos (`render-*.jpeg`) continuam no lugar até a Etapa 4 decidir substituições na galeria, cards e seções.
+- ✅ **WebP responsivo (640/1280/1920)**: gerado em `assets/img/webp/` via `npm run imagens`. 60 arquivos, hero 1920px=275KB / 640px=41KB (bem abaixo dos 400KB mobile do brief). Imagens grandes do site (hero, empreendimento, por que investir, transição, pré-venda, 6 da galeria) usam `<picture>` + `<source type="image/webp">` com fallback JPEG.
 - [ ] **Referência de layout da seção Plantas do SoHo Square** (o PDF diz "Igual square, mas com essas metragens"). Opcional — ajustar quando chegar.
 - ✅ **Padrão de pontos (halftone)** — recriado em SVG, `assets/padrao-pontos.svg`.
 
@@ -81,12 +85,16 @@ Todos os textos abaixo foram **propostos** e precisam ser aprovados (ou corrigid
 
 ## 5. Decisões de design minhas (confirmar)
 
-- [ ] **Hero**: usei `SMART-RENDER ÂNGULO (7)` (base ao pôr do sol, em `_originais/`). Alternativa: `(4)` fachada frontal clássica. Trocar em 1 linha no `index.html`.
+- ✅ **Hero**: redesign (dez/2026) substituiu o render antigo pelo novo `fachada-01-v2-sem-pessoas.jpg` (fachada ao pôr do sol, sem pessoas). WebP responsivo com preload.
 - [ ] **Render ambíguo (3)** entra na galeria com legenda "Área comum coberta".
 - [ ] **Formato das fontes**: `.woff` (não convertido para `.woff2`). Posso converter se quiser ganhar ~30 % de tamanho.
 - [ ] **Teaser Housi**: está fora da home (menu já preparado para receber item quando a página separada existir).
 - [ ] **Hero H1**: para SEO, o H1 agora é o logo do SoHo Smart (com texto acessível oculto "— Studios Residenciais em Catanduva-SP, em frente à FAMECA"). A frase "Seu novo investimento onde tudo acontece." virou tagline em `<p>`. Visualmente igual, semanticamente melhor.
 - [ ] **Neutral Grey em labels pequenos**: brief permite em "detalhes". Lighthouse pode flaggar contrast 3.65:1 em labels 15 px (abaixo de AA 4.5:1). Em uso conforme orientação do manual. Trocar para Light Black se quiser subir o Lighthouse a11y a 100.
+- [x] **Direção editorial (dez/2026)**: manchete XL `--fs-display-xl` (60→220px) em Space Grotesk Bold para pontos de impacto (hero, rodapé decorativo, nome "Catanduva" na transição com `mix-blend-mode: difference`). Aplicado conforme brief REDESIGN.
+- [x] **Rephen permanece removida** mesmo com briefs novos pedindo de volta. Space Grotesk Bold cobre todo display XL. Reintroduzir só com pedido explícito do cliente.
+- [x] **Faixa escura única** em Lazer (`.secao--escuro`). Rodapé continua sendo a outra única exceção.
+- [x] **Galeria horizontal** scroll-snap com itens 85/62/54vw (mobile/tablet/desktop).
 
 ## 6. Decisões técnicas já tomadas (documentadas para não re-perguntar)
 

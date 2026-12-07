@@ -3,3 +3,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Renders brutos do arquiteto (94 MB): ficam apenas na máquina de origem.
+# As versões comprimidas estão em docs/assets/img/ e são versionadas.
+docs/assets/img/renders-novos/

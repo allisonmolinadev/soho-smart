@@ -20,14 +20,14 @@
   <meta property="og:url" content="https://www.sohosmart.com.br/">
   <meta property="og:title" content="SoHo Smart · Studios Residenciais em Catanduva-SP">
   <meta property="og:description" content="Studios em frente à FAMECA. 418 unidades, rooftop com coworking, academia e lazer completo. Lançamento FAJ Invest.">
-  <meta property="og:image" content="https://www.sohosmart.com.br/assets/img/render-fachada.jpeg">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
+  <meta property="og:image" content="https://www.sohosmart.com.br/assets/img/fachada-01-v2-sem-pessoas.jpg">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="1434">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SoHo Smart · Studios Residenciais em Catanduva-SP">
   <meta name="twitter:description" content="Studios em frente à FAMECA. 418 unidades, rooftop com coworking e academia.">
-  <meta name="twitter:image" content="https://www.sohosmart.com.br/assets/img/render-fachada.jpeg">
+  <meta name="twitter:image" content="https://www.sohosmart.com.br/assets/img/fachada-01-v2-sem-pessoas.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/logos/soho-smart-preto.png">
@@ -36,7 +36,15 @@
   <!-- Preload: fonte crítica e imagem do hero -->
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/SpaceGrotesk-Regular.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/SpaceGrotesk-Medium.woff" crossorigin>
-  <link rel="preload" as="image" href="assets/img/render-entrada.jpeg" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/SpaceGrotesk-Bold.woff" crossorigin>
+  <link rel="preload" as="image"
+        type="image/webp"
+        imagesrcset="assets/img/webp/640/fachada-01-v2-sem-pessoas.webp 640w,
+                     assets/img/webp/1280/fachada-01-v2-sem-pessoas.webp 1280w,
+                     assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
+        imagesizes="100vw"
+        href="assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp"
+        fetchpriority="high">
 
   <!-- Estilos -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -54,9 +62,9 @@
     "url": "https://www.sohosmart.com.br/",
     "description": "Studios residenciais em Catanduva-SP, em frente à FAMECA. Lançamento da FAJ Invest, da linha SoHo.",
     "image": [
-      "https://www.sohosmart.com.br/assets/img/render-fachada.jpeg",
-      "https://www.sohosmart.com.br/assets/img/render-entrada.jpeg",
-      "https://www.sohosmart.com.br/assets/img/render-contexto.jpeg"
+      "https://www.sohosmart.com.br/assets/img/fachada-01-v2-sem-pessoas.jpg",
+      "https://www.sohosmart.com.br/assets/img/acesso-02-sem-pessoas.jpg",
+      "https://www.sohosmart.com.br/assets/img/piscina-op3.jpg"
     ],
     "numberOfAccommodationUnits": 418,
     "address": {
@@ -154,9 +162,14 @@
     <!-- ============================ SUPER BANNER (HERO) ============================ -->
     <section class="hero" aria-labelledby="hero-titulo">
       <picture class="hero__foto">
-        <img src="assets/img/render-entrada.jpeg"
-             alt="Entrada do SoHo Smart ao pôr do sol, em Catanduva-SP"
-             width="1920" height="1080"
+        <source type="image/webp"
+                srcset="assets/img/webp/640/fachada-01-v2-sem-pessoas.webp 640w,
+                        assets/img/webp/1280/fachada-01-v2-sem-pessoas.webp 1280w,
+                        assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
+                sizes="100vw">
+        <img src="assets/img/fachada-01-v2-sem-pessoas.jpg"
+             alt="Torre do SoHo Smart em Catanduva-SP ao pôr do sol, com fachada iluminada e céu dramático"
+             width="2560" height="1434"
              fetchpriority="high">
       </picture>
       <div class="hero__overlay"></div>
@@ -171,8 +184,8 @@
         </h1>
 
         <p class="hero__frase">
-          <span>Seu novo investimento</span>
-          <span>onde tudo <strong>acontece.</strong></span>
+          <span class="hero__frase-sobre">Seu novo investimento</span>
+          <span class="hero__frase-impacto">onde tudo <strong>acontece.</strong></span>
         </p>
 
         <div class="hero__assinatura">
@@ -184,24 +197,29 @@
           </span>
         </div>
 
-        <a href="#pre-venda" class="btn btn--sobre-foto hero__cta">Quero me cadastrar</a>
+        <a href="#pre-venda" class="btn btn--sobre-foto btn--slide hero__cta">Quero me cadastrar</a>
       </div>
+
+      <a href="#empreendimento" class="hero__rolar" aria-label="Rolar para o conteúdo">
+        <span class="hero__rolar-texto">Role</span>
+        <span class="hero__rolar-traco" aria-hidden="true"></span>
+      </a>
     </section>
 
-    <!-- ============================ FAIXA DE DADOS ============================ -->
+    <!-- ============================ FAIXA DE DADOS (sobrepõe a base do hero) ============================ -->
     <section class="dados-faixa" aria-label="Números do empreendimento">
       <div class="container">
-        <div class="dados-faixa__grade">
+        <div class="dados-faixa__cartao">
           <div class="dado">
-            <div class="dado__numero">418</div>
+            <div class="dado__numero" data-contar="418">418</div>
             <div class="dado__rotulo">unidades</div>
           </div>
           <div class="dado">
-            <div class="dado__numero dado__numero--duplo">26,82 a 27,49 m²</div>
+            <div class="dado__numero dado__numero--duplo">26,82&ndash;27,49&nbsp;m²</div>
             <div class="dado__rotulo">studios</div>
           </div>
           <div class="dado">
-            <div class="dado__numero">1 min</div>
+            <div class="dado__numero">1&nbsp;min</div>
             <div class="dado__rotulo">da FAMECA</div>
           </div>
           <div class="dado">
@@ -214,6 +232,7 @@
 
     <!-- ============================ O EMPREENDIMENTO ============================ -->
     <section id="empreendimento" class="secao empreendimento">
+      <span class="empreendimento__manchete manchete" aria-hidden="true">SMART</span>
       <div class="container empreendimento__grade">
         <div class="empreendimento__texto">
           <h2 class="empreendimento__titulo">SoHo Smart</h2>
@@ -221,10 +240,19 @@
           <p>Ao lado da FAMECA, o projeto reúne studios funcionais com sacada e cozinha integrada, em uma localização estratégica para investir. Com lazer completo no térreo e rooftop com coworking, academia, espaço gourmet, espaço beleza e lavanderia compartilhada, o SoHo Smart apresenta um novo jeito de morar e investir em Catanduva.</p>
         </div>
         <figure class="empreendimento__midia">
-          <img class="empreendimento__imagem recorte recorte--a"
-               src="assets/img/render-fachada.jpeg"
-               alt="Fachada frontal do SoHo Smart em Catanduva"
-               loading="lazy" width="800" height="1000">
+          <span class="recorte recorte--a empreendimento__recorte revelar" data-revelar>
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/fachada-02-v2-sem-carros.webp 640w,
+                              assets/img/webp/1280/fachada-02-v2-sem-carros.webp 1280w,
+                              assets/img/webp/1920/fachada-02-v2-sem-carros.webp 1920w"
+                      sizes="(min-width: 768px) 55vw, 100vw">
+              <img class="empreendimento__imagem"
+                   src="assets/img/fachada-02-v2-sem-carros.jpg"
+                   alt="Torre do SoHo Smart em Catanduva, vista lateral ao pôr do sol"
+                   loading="lazy" width="2560" height="1434">
+            </picture>
+          </span>
         </figure>
       </div>
     </section>
@@ -238,47 +266,71 @@
           <p class="secao__subtitulo">Uma localização estratégica, um público com potencial de demanda por locação e soluções pensadas para tornar o investimento imobiliário mais prático.</p>
         </header>
 
-        <div class="por-que__cards">
+        <div class="por-que__grade">
+          <aside class="por-que__midia">
+            <figure class="por-que__foto recorte recorte--c revelar" data-revelar>
+              <picture>
+                <source type="image/webp"
+                        srcset="assets/img/webp/640/acesso-02-sem-pessoas.webp 640w,
+                                assets/img/webp/1280/acesso-02-sem-pessoas.webp 1280w,
+                                assets/img/webp/1920/acesso-02-sem-pessoas.webp 1920w"
+                        sizes="(min-width: 1024px) 40vw, 100vw">
+                <img src="assets/img/acesso-02-sem-pessoas.jpg"
+                     alt="Entrada do SoHo Smart em Catanduva, com hortensias e vegetação"
+                     loading="lazy" width="2560" height="1434">
+              </picture>
+            </figure>
+          </aside>
 
-          <article class="card-investir">
-            <svg class="card-investir__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/>
-              <circle cx="12" cy="9" r="2.5"/>
-            </svg>
-            <h3 class="card-investir__titulo">Localização estratégica</h3>
-            <p class="card-investir__texto">Em frente à FAMECA, Faculdade de Medicina de Catanduva, o SoHo Smart está em uma região conectada à rotina de estudantes e profissionais da saúde.</p>
-          </article>
-
-          <article class="card-investir">
-            <svg class="card-investir__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M3 17l6-6 4 4 8-8"/>
-              <path d="M15 7h6v6"/>
-            </svg>
-            <h3 class="card-investir__titulo">Potencial de demanda por locação</h3>
-            <p class="card-investir__texto">A proximidade com a faculdade cria oportunidades para atender estudantes, residentes e profissionais da saúde que buscam praticidade e conveniência no dia a dia.</p>
-          </article>
-
-          <article class="card-investir">
-            <svg class="card-investir__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="8" cy="15" r="4"/>
-              <path d="M11 12l9-9"/>
-              <path d="M16 7l3 3"/>
-            </svg>
-            <h3 class="card-investir__titulo">Praticidade com a Housi</h3>
-            <p class="card-investir__texto">A parceria com a Housi oferece soluções para facilitar a gestão da locação, trazendo mais conveniência para quem deseja investir em imóveis.</p>
-          </article>
-
-          <article class="card-investir">
-            <svg class="card-investir__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="1"/>
-              <path d="M3 10h8M11 3v18"/>
-            </svg>
-            <h3 class="card-investir__titulo">Studios inteligentes e lazer completo</h3>
-            <p class="card-investir__texto">Plantas compactas e funcionais, com sacada e cozinha integrada, além de espaços compartilhados que acompanham um estilo de vida moderno e dinâmico.</p>
-          </article>
-
+          <ol class="por-que__lista" aria-label="Motivos para investir no SoHo Smart">
+            <li class="motivo">
+              <div class="motivo__numero" aria-hidden="true">01</div>
+              <div class="motivo__corpo">
+                <h3 class="motivo__titulo">Localização estratégica</h3>
+                <p>Em frente à FAMECA, Faculdade de Medicina de Catanduva, o SoHo Smart está em uma região conectada à rotina de estudantes e profissionais da saúde.</p>
+              </div>
+            </li>
+            <li class="motivo">
+              <div class="motivo__numero" aria-hidden="true">02</div>
+              <div class="motivo__corpo">
+                <h3 class="motivo__titulo">Potencial de demanda por locação</h3>
+                <p>A proximidade com a faculdade cria oportunidades para atender estudantes, residentes e profissionais da saúde que buscam praticidade e conveniência no dia a dia.</p>
+              </div>
+            </li>
+            <li class="motivo">
+              <div class="motivo__numero" aria-hidden="true">03</div>
+              <div class="motivo__corpo">
+                <h3 class="motivo__titulo">Praticidade com a Housi</h3>
+                <p>A parceria com a Housi oferece soluções para facilitar a gestão da locação, trazendo mais conveniência para quem deseja investir em imóveis.</p>
+              </div>
+            </li>
+            <li class="motivo">
+              <div class="motivo__numero" aria-hidden="true">04</div>
+              <div class="motivo__corpo">
+                <h3 class="motivo__titulo">Studios inteligentes e lazer completo</h3>
+                <p>Plantas compactas e funcionais, com sacada e cozinha integrada, além de espaços compartilhados que acompanham um estilo de vida moderno e dinâmico.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
+    </section>
+
+    <!-- ============================ IMAGEM DE TRANSIÇÃO ============================ -->
+    <section class="transicao" aria-hidden="true">
+      <div class="transicao__foto" data-parallax>
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/webp/640/render-contexto.webp 640w,
+                          assets/img/webp/1280/render-contexto.webp 1280w,
+                          assets/img/webp/1920/render-contexto.webp 1920w"
+                  sizes="100vw">
+          <img src="assets/img/render-contexto.jpeg"
+               alt=""
+               loading="lazy" width="2560" height="1434">
+        </picture>
+      </div>
+      <span class="transicao__manchete manchete">Catanduva</span>
     </section>
 
     <!-- ============================ Seções em desenvolvimento ============================ -->
@@ -306,7 +358,7 @@
               </div>
               <!-- Marcadores numerados são inseridos por js/modulos/mapa.js -->
             </div>
-            <figcaption class="mapa__legenda-nota">Mapa ilustrativo — aguardando imagem definitiva da região.</figcaption>
+            <figcaption class="mapa__legenda-nota" data-dev-apenas>Mapa ilustrativo — aguardando imagem definitiva da região.</figcaption>
           </figure>
 
           <div class="localizacao__painel">
@@ -360,12 +412,13 @@
       </div>
     </section>
 
-    <!-- ============================ LAZER E FACILITIES ============================ -->
-    <section id="lazer" class="secao lazer secao--claro">
+    <!-- ============================ LAZER E FACILITIES (única faixa escura) ============================ -->
+    <section id="lazer" class="secao lazer secao--escuro">
       <div class="container">
         <header class="secao__cabecalho">
           <div class="secao__numero">03</div>
           <h2 class="secao__titulo">Lazer e Facilities</h2>
+          <p class="secao__subtitulo">14 experiências entre o térreo e o rooftop. Lazer completo para quem vive e para quem investe.</p>
         </header>
 
         <div class="lazer__wrapper">
@@ -386,70 +439,98 @@
             <li class="lazer__item">Market</li>
           </ul>
         </div>
+      </div>
 
-        <p class="lazer__galeria-titulo">Perspectivas</p>
-        <div class="galeria">
-
-          <button type="button" class="galeria__item"
-                  data-galeria-item
-                  data-src="assets/img/render-piscina.jpeg"
-                  data-legenda="Piscina">
-            <img src="assets/img/render-piscina.jpeg"
-                 alt="Perspectiva da piscina do SoHo Smart"
-                 loading="lazy" width="800" height="600">
-            <span class="galeria__legenda">Piscina</span>
+      <div class="galeria-faixa" data-galeria-faixa>
+        <p class="galeria-faixa__titulo container">Perspectivas</p>
+        <div class="galeria-faixa__viewport" data-galeria-faixa-viewport
+             aria-label="Perspectivas do SoHo Smart — arraste para o lado para ver mais">
+          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
+                  data-src="assets/img/piscina-op3.jpg" data-legenda="Piscina">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/piscina-op3.webp 640w,
+                              assets/img/webp/1280/piscina-op3.webp 1280w,
+                              assets/img/webp/1920/piscina-op3.webp 1920w"
+                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
+              <img src="assets/img/piscina-op3.jpg" alt="Perspectiva da piscina do SoHo Smart" loading="lazy" width="2560" height="1434">
+            </picture>
+            <span class="galeria-faixa__legenda">Piscina</span>
           </button>
-
-          <button type="button" class="galeria__item"
-                  data-galeria-item
-                  data-src="assets/img/render-lobby.jpeg"
-                  data-legenda="Lobby">
-            <img src="assets/img/render-lobby.jpeg"
-                 alt="Perspectiva do lobby e entrada do SoHo Smart"
-                 loading="lazy" width="800" height="600">
-            <span class="galeria__legenda">Lobby</span>
+          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
+                  data-src="assets/img/acesso-01-humanizado.jpg" data-legenda="Entrada residencial">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/acesso-01-humanizado.webp 640w,
+                              assets/img/webp/1280/acesso-01-humanizado.webp 1280w,
+                              assets/img/webp/1920/acesso-01-humanizado.webp 1920w"
+                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
+              <img src="assets/img/acesso-01-humanizado.jpg" alt="Entrada residencial do SoHo Smart" loading="lazy" width="2560" height="1434">
+            </picture>
+            <span class="galeria-faixa__legenda">Entrada residencial</span>
           </button>
-
-          <button type="button" class="galeria__item"
-                  data-galeria-item
-                  data-src="assets/img/render-area-coberta.jpeg"
-                  data-legenda="Área comum coberta">
-            <img src="assets/img/render-area-coberta.jpeg"
-                 alt="Perspectiva da área comum coberta do SoHo Smart"
-                 loading="lazy" width="800" height="600">
-            <span class="galeria__legenda">Área comum coberta</span>
+          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
+                  data-src="assets/img/acesso-comercial-01.jpg" data-legenda="Acesso comercial">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/acesso-comercial-01.webp 640w,
+                              assets/img/webp/1280/acesso-comercial-01.webp 1280w,
+                              assets/img/webp/1920/acesso-comercial-01.webp 1920w"
+                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
+              <img src="assets/img/acesso-comercial-01.jpg" alt="Acesso comercial do SoHo Smart" loading="lazy" width="2560" height="1434">
+            </picture>
+            <span class="galeria-faixa__legenda">Acesso comercial</span>
           </button>
-
-          <button type="button" class="galeria__item"
-                  data-galeria-item
-                  data-src="assets/img/render-entrada.jpeg"
-                  data-legenda="Vista da entrada">
-            <img src="assets/img/render-entrada.jpeg"
-                 alt="Perspectiva da entrada ao pôr do sol"
-                 loading="lazy" width="800" height="600">
-            <span class="galeria__legenda">Vista da entrada</span>
+          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
+                  data-src="assets/img/fachada-01-v2-sem-pessoas.jpg" data-legenda="Fachada ao pôr do sol">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/fachada-01-v2-sem-pessoas.webp 640w,
+                              assets/img/webp/1280/fachada-01-v2-sem-pessoas.webp 1280w,
+                              assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
+                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
+              <img src="assets/img/fachada-01-v2-sem-pessoas.jpg" alt="Fachada principal do SoHo Smart ao pôr do sol" loading="lazy" width="2560" height="1434">
+            </picture>
+            <span class="galeria-faixa__legenda">Fachada ao pôr do sol</span>
           </button>
-
-          <button type="button" class="galeria__item"
-                  data-galeria-item
-                  data-src="assets/img/render-fachada.jpeg"
-                  data-legenda="Fachada">
-            <img src="assets/img/render-fachada.jpeg"
-                 alt="Fachada frontal do SoHo Smart"
-                 loading="lazy" width="800" height="600">
-            <span class="galeria__legenda">Fachada</span>
+          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
+                  data-src="assets/img/fachada-02-v2-sem-carros.jpg" data-legenda="Torre em contexto">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/fachada-02-v2-sem-carros.webp 640w,
+                              assets/img/webp/1280/fachada-02-v2-sem-carros.webp 1280w,
+                              assets/img/webp/1920/fachada-02-v2-sem-carros.webp 1920w"
+                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
+              <img src="assets/img/fachada-02-v2-sem-carros.jpg" alt="Torre do SoHo Smart em contexto" loading="lazy" width="2560" height="1434">
+            </picture>
+            <span class="galeria-faixa__legenda">Torre em contexto</span>
           </button>
-
-          <button type="button" class="galeria__item"
-                  data-galeria-item
-                  data-src="assets/img/render-contexto.jpeg"
-                  data-legenda="Vista aérea da região">
-            <img src="assets/img/render-contexto.jpeg"
-                 alt="Vista aérea da região com o SoHo Smart"
-                 loading="lazy" width="800" height="600">
-            <span class="galeria__legenda">Vista aérea da região</span>
+          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
+                  data-src="assets/img/acesso-02-sem-pessoas.jpg" data-legenda="Entrada com paisagismo">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/acesso-02-sem-pessoas.webp 640w,
+                              assets/img/webp/1280/acesso-02-sem-pessoas.webp 1280w,
+                              assets/img/webp/1920/acesso-02-sem-pessoas.webp 1920w"
+                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
+              <img src="assets/img/acesso-02-sem-pessoas.jpg" alt="Entrada residencial com paisagismo" loading="lazy" width="2560" height="1434">
+            </picture>
+            <span class="galeria-faixa__legenda">Entrada com paisagismo</span>
           </button>
-
+        </div>
+        <div class="galeria-faixa__controles container">
+          <button type="button" class="galeria-faixa__botao" data-galeria-faixa-prev aria-label="Perspectiva anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6"/>
+            </svg>
+            <span>Anterior</span>
+          </button>
+          <button type="button" class="galeria-faixa__botao galeria-faixa__botao--proximo" data-galeria-faixa-next aria-label="Próxima perspectiva">
+            <span>Próxima</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M9 6l6 6-6 6"/>
+            </svg>
+          </button>
         </div>
       </div>
     </section>
@@ -491,50 +572,86 @@
           <div class="plantas__palco">
             <div class="plantas__painel" id="painel-01" role="tabpanel"
                  aria-labelledby="aba-01" data-planta-painel="01">
-              <img class="plantas__imagem"
-                   src="assets/img/planta-placeholder.svg"
-                   alt="Planta ilustrativa do studio de 27,49 m²"
-                   loading="lazy" width="1000" height="800">
-              <button type="button" class="btn btn--secundario plantas__cta"
-                      data-galeria-item data-galeria-grupo="plantas"
-                      data-src="assets/img/planta-placeholder.svg"
-                      data-legenda="Planta 27,49 m² · Opção 01">
-                Ampliar planta
-              </button>
+              <figure class="plantas__card">
+                <img class="plantas__imagem"
+                     src="assets/img/planta-placeholder.svg"
+                     alt="Planta ilustrativa do studio de 27,49 m²"
+                     loading="lazy" width="1000" height="800">
+              </figure>
+              <div class="plantas__dados">
+                <dl class="plantas__ficha">
+                  <div><dt>Tipologia</dt><dd>Studio residencial</dd></div>
+                  <div><dt>Metragem</dt><dd>27,49 m²</dd></div>
+                  <div><dt>Ambientes</dt><dd>Quarto/sala, cozinha integrada, banheiro, sacada</dd></div>
+                </dl>
+                <button type="button" class="btn btn--secundario btn--seta plantas__cta"
+                        data-galeria-item data-galeria-grupo="plantas"
+                        data-src="assets/img/planta-placeholder.svg"
+                        data-legenda="Planta 27,49 m² · Opção 01">
+                  <span>Ampliar planta</span>
+                  <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div class="plantas__painel" id="painel-02" role="tabpanel"
                  aria-labelledby="aba-02" data-planta-painel="02" hidden>
-              <img class="plantas__imagem"
-                   src="assets/img/planta-placeholder.svg"
-                   alt="Planta ilustrativa do studio de 26,82 m² — opção 02"
-                   loading="lazy" width="1000" height="800">
-              <button type="button" class="btn btn--secundario plantas__cta"
-                      data-galeria-item data-galeria-grupo="plantas"
-                      data-src="assets/img/planta-placeholder.svg"
-                      data-legenda="Planta 26,82 m² · Opção 02">
-                Ampliar planta
-              </button>
+              <figure class="plantas__card">
+                <img class="plantas__imagem"
+                     src="assets/img/planta-placeholder.svg"
+                     alt="Planta ilustrativa do studio de 26,82 m² — opção 02"
+                     loading="lazy" width="1000" height="800">
+              </figure>
+              <div class="plantas__dados">
+                <dl class="plantas__ficha">
+                  <div><dt>Tipologia</dt><dd>Studio residencial</dd></div>
+                  <div><dt>Metragem</dt><dd>26,82 m²</dd></div>
+                  <div><dt>Ambientes</dt><dd>Quarto/sala, cozinha integrada, banheiro, sacada</dd></div>
+                </dl>
+                <button type="button" class="btn btn--secundario btn--seta plantas__cta"
+                        data-galeria-item data-galeria-grupo="plantas"
+                        data-src="assets/img/planta-placeholder.svg"
+                        data-legenda="Planta 26,82 m² · Opção 02">
+                  <span>Ampliar planta</span>
+                  <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div class="plantas__painel" id="painel-03" role="tabpanel"
                  aria-labelledby="aba-03" data-planta-painel="03" hidden>
-              <img class="plantas__imagem"
-                   src="assets/img/planta-placeholder.svg"
-                   alt="Planta ilustrativa do studio de 26,82 m² — opção 03"
-                   loading="lazy" width="1000" height="800">
-              <button type="button" class="btn btn--secundario plantas__cta"
-                      data-galeria-item data-galeria-grupo="plantas"
-                      data-src="assets/img/planta-placeholder.svg"
-                      data-legenda="Planta 26,82 m² · Opção 03">
-                Ampliar planta
-              </button>
+              <figure class="plantas__card">
+                <img class="plantas__imagem"
+                     src="assets/img/planta-placeholder.svg"
+                     alt="Planta ilustrativa do studio de 26,82 m² — opção 03"
+                     loading="lazy" width="1000" height="800">
+              </figure>
+              <div class="plantas__dados">
+                <dl class="plantas__ficha">
+                  <div><dt>Tipologia</dt><dd>Studio residencial</dd></div>
+                  <div><dt>Metragem</dt><dd>26,82 m²</dd></div>
+                  <div><dt>Ambientes</dt><dd>Quarto/sala, cozinha integrada, banheiro, sacada</dd></div>
+                </dl>
+                <button type="button" class="btn btn--secundario btn--seta plantas__cta"
+                        data-galeria-item data-galeria-grupo="plantas"
+                        data-src="assets/img/planta-placeholder.svg"
+                        data-legenda="Planta 26,82 m² · Opção 03">
+                  <span>Ampliar planta</span>
+                  <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
 
         </div>
 
-        <p class="plantas__nota">[FALTA: identificação definitiva de cada planta — "Opção 01/02/03" são rótulos provisórios; as duas plantas de 26,82 m² precisam de nome ou posição no andar para serem diferenciadas.]</p>
+        <p class="plantas__nota" data-dev-apenas>[FALTA: identificação definitiva de cada planta — "Opção 01/02/03" são rótulos provisórios; as duas plantas de 26,82 m² precisam de nome ou posição no andar para serem diferenciadas.]</p>
       </div>
     </section>
 
@@ -543,9 +660,17 @@
       <div class="container">
         <header class="secao__cabecalho">
           <div class="secao__numero">05</div>
-          <h2 class="secao__titulo secao__titulo--texto">Studio - Acabamentos</h2>
+          <h2 class="secao__titulo">Studio &middot; Acabamentos</h2>
         </header>
-        <p class="acabamentos__texto">O apartamento será entregue com piso e rodapé instalados, revestimento na área do box do banheiro. Metais e louças. Bancada na cozinha e lavatório no banheiro. Conforme memorial descritivo do cliente.</p>
+
+        <div class="acabamentos__composicao">
+          <img class="acabamentos__pontos" src="assets/padrao-pontos.svg" alt="" aria-hidden="true">
+          <div class="acabamentos__bloco recorte recorte--b" aria-hidden="true"></div>
+          <blockquote class="acabamentos__citacao">
+            <p>“O apartamento será entregue com piso e rodapé instalados, revestimento na área do box do banheiro. Metais e louças. Bancada na cozinha e lavatório no banheiro.”</p>
+            <footer class="acabamentos__nota">Conforme memorial descritivo do cliente.</footer>
+          </blockquote>
+        </div>
       </div>
     </section>
 
@@ -583,9 +708,9 @@
             <dd class="ficha__valor">Studios Residenciais</dd>
           </div>
 
-          <div class="ficha__linha">
+          <div class="ficha__linha ficha__linha--destaque">
             <dt class="ficha__rotulo">Número Total de Unidades</dt>
-            <dd class="ficha__valor">418 unidades</dd>
+            <dd class="ficha__valor ficha__valor--destaque">418 unidades</dd>
           </div>
 
           <div class="ficha__linha">
@@ -608,7 +733,7 @@
             <dd class="ficha__valor">
               <span>3 subsolos</span>
               <span>Térreo</span>
-              <span>19 Pavimentos tipo</span>
+              <span class="ficha__item--destaque">19 Pavimentos tipo</span>
               <span>Rooftop</span>
             </dd>
           </div>
@@ -622,17 +747,26 @@
       <div class="container">
         <header class="secao__cabecalho">
           <div class="secao__numero">07</div>
-          <h2 class="secao__titulo secao__titulo--texto pre-venda__titulo">Faça seu cadastro e saia na frente!</h2>
+          <h2 class="secao__titulo pre-venda__titulo">Faça seu cadastro e saia na frente!</h2>
           <p class="secao__subtitulo pre-venda__sub">Quem se antecipa, escolhe melhor.</p>
         </header>
 
         <div class="pre-venda__grade">
 
           <div class="pre-venda__intro">
-            <img class="pre-venda__imagem"
-                 src="assets/img/render-contexto.jpeg"
-                 alt="Vista aérea da região com o SoHo Smart"
-                 loading="lazy" width="800" height="600">
+            <figure class="pre-venda__midia">
+              <picture>
+                <source type="image/webp"
+                        srcset="assets/img/webp/640/acesso-01-humanizado.webp 640w,
+                                assets/img/webp/1280/acesso-01-humanizado.webp 1280w,
+                                assets/img/webp/1920/acesso-01-humanizado.webp 1920w"
+                        sizes="(min-width: 900px) 50vw, 100vw">
+                <img class="pre-venda__imagem"
+                     src="assets/img/acesso-01-humanizado.jpg"
+                     alt="Entrada residencial do SoHo Smart em Catanduva"
+                     loading="lazy" width="2560" height="1434">
+              </picture>
+            </figure>
           </div>
 
           <form class="pre-venda__form" data-pre-venda novalidate aria-label="Cadastro de pré-venda">
@@ -730,7 +864,7 @@
       <div class="rodape__info">
         <div class="rodape__legais">
           <p>Imagens meramente ilustrativas.</p>
-          <p>Registro de incorporação: [FALTA: número do registro]</p>
+          <p data-dev-apenas>Registro de incorporação: [FALTA: número do registro]</p>
           <p>Creci: 042841-J</p>
         </div>
       </div>
@@ -741,6 +875,9 @@
         <a class="rodape__link" href="#" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
       </div>
 
+    </div>
+    <div class="rodape__fundo" aria-hidden="true">
+      <span class="rodape__manchete manchete">SoHo Smart</span>
     </div>
   </footer>
 

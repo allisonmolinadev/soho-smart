@@ -12,11 +12,19 @@
   z-index: var(--z-fixo);
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background var(--t-media), border-color var(--t-media);
+  transition: background var(--t-media), border-color var(--t-media), backdrop-filter var(--t-media);
 }
+/* Estado sólido ao rolar: fundo claro translúcido com desfoque leve
+   (brief: "leve desfoque de fundo e linha fina embaixo, logo preto"). */
 .cabecalho--solido {
-  background: var(--c-wild-sand);
+  background: rgba(244, 244, 244, 0.82);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom-color: var(--c-line);
+}
+/* Navegador sem suporte a backdrop-filter → cai num fundo quase opaco. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cabecalho--solido { background: var(--c-wild-sand); }
 }
 
 .cabecalho__interno {
@@ -45,9 +53,15 @@
   font-size: var(--fs-caption);
   padding-block: var(--sp-8);
   position: relative;
-  transition: opacity var(--t-rapida);
+  transition: opacity var(--t-rapida), text-shadow var(--t-media);
+  /* Sombra sutil garante legibilidade do menu branco sobre regiões
+     claras da foto do hero. Some quando o cabeçalho fica sólido. */
+  text-shadow: 0 1px 12px rgba(5, 5, 5, 0.55);
 }
-.cabecalho--solido .cabecalho__link { color: var(--c-black-hole); }
+.cabecalho--solido .cabecalho__link {
+  color: var(--c-black-hole);
+  text-shadow: none;
+}
 .cabecalho__link:hover { opacity: 0.7; }
 .cabecalho__link[aria-current="true"]::after {
   content: "";
@@ -178,7 +192,7 @@
 .hero {
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   align-items: flex-end;
   color: var(--c-white);
@@ -190,7 +204,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 55%;
+  object-position: center 40%;
 }
 .hero__overlay {
   position: absolute;
@@ -198,10 +212,10 @@
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(5,5,5,0.35) 0%,
-    rgba(5,5,5,0) 28%,
+    rgba(5,5,5,0.45) 0%,
+    rgba(5,5,5,0.12) 26%,
     rgba(5,5,5,0) 48%,
-    rgba(5,5,5,0.75) 100%
+    rgba(5,5,5,0.78) 100%
   );
   pointer-events: none;
 }
@@ -213,14 +227,14 @@
   width: 72%;
   height: 46%;
   color: var(--c-white);
-  opacity: 0.14;
+  opacity: 0.12;
   pointer-events: none;
 }
 
 .hero__conteudo {
   position: relative;
   z-index: 3;
-  padding-block: var(--sp-192) var(--sp-96);
+  padding-block: var(--sp-192) var(--sp-128);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -234,22 +248,36 @@
   letter-spacing: 0;
 }
 .hero__logo {
-  width: clamp(200px, 26vw, 320px);
+  width: clamp(240px, 26vw, 360px);
   height: auto;
   display: block;
 }
+
+/* Frase do hero com hierarquia clara:
+   • "Seu novo investimento" (linha-sobre) em Light, pequena, apaga pra 78%
+   • "onde tudo acontece." (linha-impacto) em display-L, Medium,
+     com "acontece." em Bold sublinhando o CTA. */
 .hero__frase {
   font-family: var(--font-texto);
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-display-m);
-  line-height: var(--lh-titulo);
-  letter-spacing: var(--ls-tight);
   color: var(--c-white);
   display: grid;
-  gap: 0.05em;
-  max-width: 14ch;
+  gap: var(--sp-4);
+  max-width: 18ch;
+  margin: 0;
 }
-.hero__frase strong { font-weight: 700; }
+.hero__frase-sobre {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-light);
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+.hero__frase-impacto {
+  font-size: var(--fs-display-l);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-titulo);
+  letter-spacing: var(--ls-tight);
+}
+.hero__frase-impacto strong { font-weight: var(--fw-bold); }
 
 .hero__assinatura {
   display: flex;
@@ -280,19 +308,76 @@
 
 .hero__cta { margin-top: var(--sp-8); }
 
-/* Mobile: hero mais compacto */
+/* Indicador discreto de rolagem — canto inferior direito.
+   Traço vertical com um ponto descendo em loop, sumindo com
+   prefers-reduced-motion. Clicando, pula pra seção seguinte. */
+.hero__rolar {
+  position: absolute;
+  z-index: 3;
+  right: var(--container-pad);
+  bottom: var(--sp-32);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-12);
+  color: var(--c-white);
+  text-decoration: none;
+  font-size: var(--fs-pequeno);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  opacity: 0.78;
+  transition: opacity var(--t-rapida);
+}
+.hero__rolar:hover,
+.hero__rolar:focus-visible { opacity: 1; }
+.hero__rolar-texto { writing-mode: horizontal-tb; }
+.hero__rolar-traco {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+}
+.hero__rolar-traco::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -40%;
+  width: 3px;
+  height: 40%;
+  background: var(--c-white);
+  animation: rolar-desce 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes rolar-desce {
+  0%   { transform: translateY(0);    opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(240%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__rolar-traco::after { animation: none; display: none; }
+}
+
+/* Mobile: hero mais compacto; o logo grande some (cabeçalho já mostra),
+   dando mais presença à frase, local, assinatura e CTA. */
 @media (max-width: 767px) {
+  .hero__titulo { display: none; }
   .hero__conteudo {
-    padding-block: var(--sp-128) var(--sp-64);
+    padding-block: var(--sp-128) var(--sp-96);
     gap: var(--sp-24);
   }
   .hero__frase {
-    font-size: var(--fs-display-s);
+    max-width: 16ch;
+  }
+  .hero__frase-impacto {
+    font-size: var(--fs-display-m);
   }
   .hero__pontos {
     width: 110%;
     right: -20%;
   }
+  .hero__rolar { display: none; }
 }
 
 /* Animação sutil de entrada do hero */
@@ -318,45 +403,50 @@
   }
 }
 
-/* ---------- Faixa de dados (abaixo do hero) ---------- */
+/* ---------- Faixa de dados — cartão branco que sobrepõe a base do hero
+   no desktop. No mobile fica como um cartão normal abaixo do hero,
+   em grade 2x2 (sem sobreposição, pra não cortar a foto). ---------- */
 .dados-faixa {
+  position: relative;
   background: var(--c-wild-sand);
-  padding-block: var(--sp-48) var(--sp-64);
+  padding-block: var(--sp-48) var(--sp-96);
   border-bottom: var(--linha-fina);
 }
-.dados-faixa__grade {
+.dados-faixa__cartao {
+  background: var(--c-white);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  padding: var(--sp-32) var(--sp-24);
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-16) 0;
 }
 .dados-faixa .dado {
-  padding-block: var(--sp-24);
-  border-top: var(--linha-fina);
+  padding: var(--sp-16) var(--sp-16);
+  border-left: var(--linha-fina);
 }
-.dados-faixa .dado:first-child {
-  border-top: 0;
-  padding-top: var(--sp-16);
-}
-
-@media (min-width: 640px) {
-  .dados-faixa__grade { grid-template-columns: 1fr 1fr; }
-  .dados-faixa .dado {
-    padding: var(--sp-24) var(--sp-24);
-    border-top: 0;
-    border-left: var(--linha-fina);
-  }
-  .dados-faixa .dado:nth-child(odd) { border-left: 0; padding-left: 0; }
-}
+.dados-faixa .dado:nth-child(odd) { border-left: 0; }
 
 @media (min-width: 1024px) {
-  .dados-faixa { padding-block: var(--sp-64) var(--sp-96); }
-  .dados-faixa__grade { grid-template-columns: repeat(4, 1fr); }
+  /* Sobrepõe levemente a base da foto do hero: puxa o cartão pra cima
+     e cria z-index acima da dados-faixa (que continua como seção). */
+  .dados-faixa { padding-block: 0 var(--sp-96); }
+  .dados-faixa > .container {
+    position: relative;
+    margin-top: -5rem;
+    z-index: 5;
+  }
+  .dados-faixa__cartao {
+    grid-template-columns: repeat(4, 1fr);
+    padding: var(--sp-48) var(--sp-48);
+    gap: 0;
+    box-shadow: 0 24px 60px -32px rgba(5, 5, 5, 0.25);
+  }
   .dados-faixa .dado {
-    padding: var(--sp-16) var(--sp-32);
+    padding: var(--sp-8) var(--sp-32);
     border-left: var(--linha-fina);
   }
-  .dados-faixa .dado:nth-child(odd)  { border-left: var(--linha-fina); padding-left: var(--sp-32); }
-  .dados-faixa .dado:first-child     { border-left: 0; padding-left: 0; }
+  .dados-faixa .dado:first-child { border-left: 0; }
 }
 
 /* Variante para números/palavras mais longas (ex.: "26,82 a 27,49 m²", "Rooftop") */
@@ -431,12 +521,32 @@
   z-index: 3;
 }
 .mapa__pin {
+  position: relative;
   width: 18px;
   height: 18px;
   background: var(--c-black-hole);
   border: 3px solid var(--c-white);
   border-radius: 50%;
   box-shadow: 0 0 0 1.5px var(--c-black-hole), 0 3px 8px rgba(5, 5, 5, 0.3);
+}
+/* Anel pulsando suavemente ao redor do SoHo Smart — indica o ponto
+   principal sem ruído visual. Respeita prefers-reduced-motion. */
+.mapa__pin::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid var(--c-black-hole);
+  border-radius: 50%;
+  opacity: 0;
+  animation: mapa-pulso 2400ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes mapa-pulso {
+  0%   { transform: scale(0.7); opacity: 0.8; }
+  70%  { transform: scale(1.8); opacity: 0;   }
+  100% { transform: scale(1.8); opacity: 0;   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapa__pin::before { animation: none; display: none; }
 }
 .mapa__pin-rotulo {
   display: inline-block;
@@ -608,43 +718,50 @@
 body.lightbox-aberto { overflow: hidden; }
 
 /* =========================================================================
-   Aviso de cookies (fixo no rodapé, aparece só na 1ª visita)
+   Aviso de cookies — barra compacta fixa na base (só na 1ª visita).
+   Ocupa a largura inteira, altura baixa, com linha fina em vez de sombra
+   pesada. Não cobre o hero nem o bloco de números.
    ========================================================================= */
 .cookies {
   position: fixed;
-  bottom: var(--sp-16);
-  left: var(--sp-16);
-  right: var(--sp-16);
+  bottom: 0;
+  left: 0;
+  right: 0;
   z-index: var(--z-cookies);
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--sp-16);
-  padding: var(--sp-24);
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--container-pad);
   background: var(--c-white);
-  border: 1px solid var(--c-black-hole);
-  border-radius: var(--radius-card);
-  box-shadow: 0 12px 40px rgba(5, 5, 5, 0.18);
-  max-width: 760px;
+  border-top: 1px solid var(--c-line-forte);
+}
+.cookies > * {
+  width: 100%;
+  max-width: var(--container-max);
   margin-inline: auto;
 }
 @media (min-width: 640px) {
   .cookies {
     grid-template-columns: 1fr auto;
     align-items: center;
+    gap: var(--sp-24);
+    padding-block: var(--sp-12);
   }
+  .cookies > * { max-width: none; margin-inline: 0; }
+  .cookies { padding-inline: var(--container-pad); }
 }
 .cookies__texto {
   font-size: var(--fs-caption);
   color: var(--c-black-hole);
-  max-width: 48ch;
+  max-width: 68ch;
 }
 .cookies__acoes {
   display: flex;
-  gap: var(--sp-12);
+  gap: var(--sp-8);
   flex-wrap: wrap;
 }
 .cookies__acoes .btn {
-  min-height: 44px;
+  min-height: 36px;
   padding-inline: var(--sp-16);
   font-size: var(--fs-caption);
 }
@@ -677,10 +794,10 @@ body.lightbox-aberto { overflow: hidden; }
 }
 .whatsapp svg { width: 28px; height: 28px; }
 
-/* Levanta o WhatsApp quando o aviso de cookies está aberto */
+/* Levanta o WhatsApp quando a barra de cookies está aberta */
 body.com-cookies-aviso .whatsapp {
-  bottom: 170px;
+  bottom: 112px;
 }
 @media (min-width: 640px) {
-  body.com-cookies-aviso .whatsapp { bottom: 130px; }
+  body.com-cookies-aviso .whatsapp { bottom: 88px; }
 }

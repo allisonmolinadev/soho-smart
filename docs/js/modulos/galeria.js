@@ -13,6 +13,8 @@ let indice = 0;
 let gatilho = null;
 
 export function iniciarGaleria() {
+  iniciarFaixaHorizontal();
+
   const triggers = document.querySelectorAll("[data-galeria-item]");
   if (!triggers.length) return;
 
@@ -170,4 +172,35 @@ function prenderFoco(e) {
     e.preventDefault();
     primeiro.focus();
   }
+}
+
+/* Faixa horizontal de perspectivas: scroll-snap no CSS, aqui só os
+   botões Prev/Next e o estado disabled nos extremos da rolagem. Não
+   interfere na rolagem por arraste nem no lightbox (cada item segue
+   com data-galeria-item e abre em tela cheia ao clicar). */
+function iniciarFaixaHorizontal() {
+  document.querySelectorAll("[data-galeria-faixa]").forEach((faixa) => {
+    const viewport = faixa.querySelector("[data-galeria-faixa-viewport]");
+    const prev = faixa.querySelector("[data-galeria-faixa-prev]");
+    const next = faixa.querySelector("[data-galeria-faixa-next]");
+    if (!viewport) return;
+
+    const rolar = (dir) => {
+      const item = viewport.querySelector(":scope > *");
+      const passo = item ? item.clientWidth + 16 : viewport.clientWidth * 0.85;
+      viewport.scrollBy({ left: dir * passo, behavior: "smooth" });
+    };
+    prev?.addEventListener("click", () => rolar(-1));
+    next?.addEventListener("click", () => rolar(1));
+
+    const atualizarEstado = () => {
+      const esq = viewport.scrollLeft;
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      if (prev) prev.disabled = esq <= 2;
+      if (next) next.disabled = esq >= max - 2;
+    };
+    viewport.addEventListener("scroll", atualizarEstado, { passive: true });
+    window.addEventListener("resize", atualizarEstado);
+    atualizarEstado();
+  });
 }
