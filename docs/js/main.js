@@ -12,6 +12,8 @@ import { iniciarFormulario } from "./modulos/formulario.js";
 import { iniciarCookies } from "./modulos/cookies.js";
 import { iniciarWhatsApp } from "./modulos/whatsapp.js";
 import { iniciarAnimacoes } from "./modulos/animacoes.js";
+import { iniciarTeaser } from "./modulos/teaser.js";
+import { iniciarHousi } from "./modulos/housi.js";
 
 // Modo desenvolvimento: ativado pela flag em config.js ou por ?dev=1 na URL.
 // Quando ativo, revela elementos marcados com data-dev-apenas (placeholders
@@ -30,3 +32,5 @@ iniciarFormulario();
 iniciarCookies();
 iniciarWhatsApp();
 iniciarAnimacoes();
+iniciarTeaser(config);
+iniciarHousi(config);

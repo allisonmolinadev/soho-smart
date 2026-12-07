@@ -6,6 +6,20 @@ Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo 
 
 ---
 
+## 🆕 Em redesenho pelo layout aprovado (dez/2026) — decisões pendentes
+
+Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As decisões abaixo foram tomadas por mim e precisam da **sua aprovação**:
+
+- [ ] **Cabeçalho sticky após o hero** — o PDF não desenha o estado rolado. Minha decisão: fundo preto sólido (`--c-black-hole`), logo branco + menu Light branco + botão "↘ Cadastre-se" compacto. Aparece só depois que o hero sai de vista. **Confirmar?**
+- [ ] **Faixa de dados removida do topo** — o layout não mostra o cartão "418 unidades · 26,82 m² · 1 min FAMECA · Rooftop" sobreposto ao hero. Removi do fluxo logo após o hero. Dados migram pra Ficha Técnica, onde já têm destaques. **Confirmar que não quer o cartão?**
+- [ ] **"Housi" não entra no menu principal** agora. Decidir se vira item quando houver página separada.
+- [ ] **Seções fora do layout** (Lazer, Plantas, Acabamentos, Ficha, Pré-venda, Equipe, Rodapé): adaptadas por mim na MESMA linguagem do layout, alternando branco/preto. Aguarda seu OK ou layout dedicado.
+- [ ] **Teaser**: espaço reservado na seção entre Por que investir e Housi, controlado por `TEASER_VIDEO` em `js/config.js` (vazio = seção oculta em produção; aparece com "teaser" em `?dev=1`).
+- ✅ **Logo da Housi** — recebido em 2026-12-07, `assets/logos/housi.webp` (rosa Housi + "VIVA INTELIGENTE" em cinza).
+- [ ] **URL da página Housi** — `URL_PAGINA_HOUSI` em `js/config.js`. Enquanto vazia, botão "Entenda essa parceria" fica oculto em produção.
+
+---
+
 ## 1. Assets ausentes
 
 - [ ] **Imagens das 3 plantas** — Opção 01 (27,49 m²), Opção 02 e Opção 03 (ambas 26,82 m²). Placeholder SVG em uso. _Impacta: seção Plantas._

@@ -2,25 +2,32 @@
    tokens.css — SoHo Smart
    Única fonte de verdade para cores, tipografia, espaçamento e recortes.
    Nenhuma cor fixa fora deste arquivo.
+
+   Valores alinhados ao layout aprovado (PDF em layout/, 1920x8542 px).
    ========================================================================= */
 
 :root {
-  /* ---------- Cores (manual de marca) ---------- */
-  --c-black-hole:   #050505;
-  --c-light-black:  #2B2C2D;
+  /* ---------- Cores (manual de marca + layout aprovado) ---------- */
+  --c-black-hole:   #040506;   /* seções pretas do layout */
+  --c-light-black:  #1B1B1C;   /* botão escuro */
   --c-neutral-grey: #828282;
+  --c-light-grey:   #E0E0DE;   /* palavras gigantes Rephen sobre fundo branco */
   --c-wild-sand:    #F4F4F4;
-  --c-white:        #FFFFFF;
+  --c-white:        #FFFFFF;   /* fundo principal (claro) */
+  --c-rosa-housi:   #EE269C;   /* SÓ seção FAJ Invest & Housi */
 
   /* Derivados (apenas alfa das cores oficiais) */
   --c-line:          rgba(130, 130, 130, 0.28);
+  --c-line-escura:   rgba(255, 255, 255, 0.18);
   --c-line-forte:    rgba(5, 5, 5, 0.12);
-  --c-overlay-foto:  rgba(5, 5, 5, 0.55);
-  --c-foco-anel:     rgba(5, 5, 5, 0.14);
+  --c-overlay-foto:  rgba(4, 5, 6, 0.70);
+  --c-foco-anel:     rgba(4, 5, 6, 0.14);
 
   /* ---------- Tipografia ---------- */
-  /* Fonte única — Space Grotesk em todos os pesos e tamanhos. */
-  --font-texto:  "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  /* Texto, UI, números, menus, botões, formulário, rodapé → Space Grotesk.
+     Palavras gigantes decorativas (SMART, SOHO) → Rephen. */
+  --font-texto:       "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-decorativa:  "Rephen", "Space Grotesk", system-ui, sans-serif;
 
   --fw-light:     300;
   --fw-regular:   400;
@@ -28,32 +35,46 @@
   --fw-semibold:  600;
   --fw-bold:      700;
 
-  /* Escala fluida — 17–18 no corpo (público 40+) */
+  /* Escala fluida — base 17→18 (público 40+) */
   --fs-pequeno:   0.875rem;                                   /* 14  */
   --fs-caption:   0.9375rem;                                  /* 15  */
   --fs-body:      clamp(1.0625rem, 0.4vw + 1rem, 1.125rem);   /* 17→18 */
-  --fs-h4:        clamp(1.25rem, 0.8vw + 1rem, 1.5rem);       /* 20→24 */
-  --fs-h3:        clamp(1.5rem,  1.5vw + 1rem, 2rem);         /* 24→32 */
-  --fs-h2-texto:  clamp(2rem,    2.5vw + 1rem, 3rem);         /* 32→48 */
 
-  /* Escala de display — para títulos de seção e frases de impacto */
-  --fs-display-s: clamp(1.75rem, 2vw + 1rem, 2.75rem);        /* 28→44 */
-  --fs-display-m: clamp(2.25rem, 3vw + 1rem, 3.5rem);         /* 36→56 */
-  --fs-display-l: clamp(3rem,    4vw + 1.5rem, 5rem);         /* 48→80 */
+  /* Escala do layout (desktop 1920 → mobile legível).
+     Referência de píxel do PDF está no comentário. */
+  --fs-botao:        clamp(1rem,     0.6vw + 0.85rem, 1.6875rem);  /* 16→27  (botões) */
+  --fs-item-texto:   clamp(1.0625rem, 0.5vw + 0.95rem, 1.6875rem); /* 17→27  (textos 01-04) */
+  --fs-emp-texto:    clamp(1.0625rem, 0.5vw + 0.95rem, 1.75rem);   /* 17→28  (O empreendimento) */
+  --fs-housi-texto:  clamp(1.1875rem, 0.8vw + 1rem, 2.1875rem);    /* 19→35  (Para quem investe/mora) */
+  --fs-housi-abre:   clamp(1.25rem,   1vw + 1rem, 2.5625rem);      /* 20→41  (abertura Housi) */
 
-  /* Palavra-manchete — decorativa, cortada pela borda ou sobre imagem.
-     Chega em 220px no desktop grande. Space Grotesk Bold,
-     tracking negativo, line-height 0.95. Sempre com aria-hidden,
-     pareada ao título real em display-m ou display-l. */
-  --fs-display-xl: clamp(3.75rem, 12vw + 2rem, 13.75rem);     /* 60→220 */
+  /* Títulos de seção: ~75px no layout, Light + SemiBold */
+  --fs-titulo-secao: clamp(2rem,     3vw + 1rem, 4.6875rem);       /* 32→75 */
+  --fs-item-titulo:  clamp(1.75rem,  2.5vw + 1rem, 4.0625rem);     /* 28→65 */
+  --fs-hero-titulo:  clamp(2.75rem,  5vw + 1rem, 7.5rem);          /* 44→120 */
+  --fs-localizacao:  clamp(3rem,     6vw + 1rem, 8.4375rem);       /* 48→135 */
 
-  /* Dados em destaque (metragens, tempos, unidades) */
-  --fs-dado-numero: clamp(2.5rem, 4vw + 1rem, 4.5rem);        /* 40→72 */
+  /* Palavras gigantes decorativas em Rephen — cortadas pela borda.
+     Escaladas por vw pra manter o corte igual em todas as larguras. */
+  --fs-rephen-horizontal: clamp(8rem, 28vw, 32rem);                /* ~128→512 */
+  --fs-rephen-vertical:   clamp(6rem, 70vh, 48rem);                /* escala com altura */
+
+  /* Legados (ainda referenciados em seções fora do layout; manter). */
+  --fs-h4:        clamp(1.25rem, 0.8vw + 1rem, 1.5rem);
+  --fs-h3:        clamp(1.5rem,  1.5vw + 1rem, 2rem);
+  --fs-h2-texto:  clamp(2rem,    2.5vw + 1rem, 3rem);
+  --fs-display-s: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+  --fs-display-m: clamp(2.25rem, 3vw + 1rem, 3.5rem);
+  --fs-display-l: clamp(3rem,    4vw + 1.5rem, 5rem);
+  --fs-display-xl: clamp(3.75rem, 12vw + 2rem, 13.75rem);
+
+  --fs-dado-numero: clamp(2.5rem, 4vw + 1rem, 4.5rem);
   --fs-dado-rotulo: 0.9375rem;
 
-  --lh-titulo:  1.15;
+  --lh-titulo:   1.15;
+  --lh-hero:     0.95;    /* "Viva leve, viva smart." entrelinha apertada */
   --lh-manchete: 0.95;
-  --lh-corpo:   1.6;
+  --lh-corpo:    1.6;
 
   --ls-tight:    -0.01em;
   --ls-manchete: -0.03em;
@@ -73,22 +94,28 @@
   --sp-192: 12rem;
 
   --secao-pad-y:   clamp(5rem, 10vw, 12rem);
-  --container-max: 1440px;
-  --container-pad: clamp(1.5rem, 4vw, 3rem);
+  --container-max: 1440px;                        /* ~240px margem auto em 1920 */
+  --container-pad: clamp(1rem, 3vw, 3rem);        /* até 48px de pad interno */
 
   /* ---------- Raios e recortes ---------- */
-  --radius-botao:  8px;
-  --radius-campo:  6px;
-  --radius-card:   12px;
+  --radius-botao:  2px;   /* botão do layout: cantos quase retos */
+  --radius-campo:  4px;
+  --radius-card:   4px;
+  --radius-imagem: 2px;   /* imagens com cantos retos + sombra */
 
-  /* Recortes assimétricos — inspirados nos blocos da paleta do manual */
+  /* Recortes assimétricos (legado; usar com moderação fora do layout) */
   --recorte-a: 160px 24px 160px 24px;
   --recorte-b: 24px 160px 24px 160px;
   --recorte-c: 200px 32px 32px 200px;
 
+  /* ---------- Sombras ---------- */
+  --sombra-imagem: 0 24px 48px -16px rgba(4, 5, 6, 0.18),
+                   0 8px 20px -8px rgba(4, 5, 6, 0.12);
+
   /* ---------- Linhas ---------- */
-  --linha-fina:  1px solid var(--c-line);
-  --linha-forte: 1px solid var(--c-line-forte);
+  --linha-fina:    1px solid var(--c-line);
+  --linha-escura:  1px solid var(--c-line-escura);
+  --linha-forte:   1px solid var(--c-line-forte);
 
   /* ---------- Transições ---------- */
   --t-rapida:   180ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -98,6 +125,7 @@
   --t-contagem: 1400ms;
 
   /* ---------- Camadas (z-index) ---------- */
+  --z-rephen-fundo: 1;   /* palavras gigantes atrás do conteúdo */
   --z-fixo:    50;
   --z-cookies: 90;
   --z-menu:    95;

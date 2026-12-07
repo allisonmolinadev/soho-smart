@@ -40,6 +40,8 @@ function observarSecoesAtivas() {
   const links = document.querySelectorAll(".cabecalho__link, .menu-mobile__link");
   if (!secoes.length || !links.length) return;
 
+  const hero = document.querySelector(".hero");
+
   const porId = new Map();
   links.forEach((a) => {
     const alvo = a.getAttribute("href")?.replace(/^#/, "");
@@ -48,12 +50,32 @@ function observarSecoesAtivas() {
     porId.get(alvo).push(a);
   });
 
+  const limparTudo = () => {
+    links.forEach((a) => a.removeAttribute("aria-current"));
+  };
+
+  // Enquanto o hero estiver parcialmente visível, nenhum link de seção
+  // fica grifado. Só a partir do momento em que o hero sai da tela é
+  // que a seção corrente passa a ser sinalizada.
+  let heroVisivel = true;
+  if (hero) {
+    const obsHero = new IntersectionObserver(
+      ([entry]) => {
+        heroVisivel = entry.isIntersecting;
+        if (heroVisivel) limparTudo();
+      },
+      { threshold: 0 }
+    );
+    obsHero.observe(hero);
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
+      if (heroVisivel) return;
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
-        links.forEach((a) => a.removeAttribute("aria-current"));
+        limparTudo();
         (porId.get(id) || []).forEach((a) => a.setAttribute("aria-current", "true"));
       });
     },

@@ -41,6 +41,20 @@
   font-display: swap;
 }
 
+/* Rephen — USO ESTRITAMENTE DECORATIVO: só nas palavras gigantes
+   "SMART" e "SOHO" que atravessam as bordas das seções. Todo texto
+   legível (títulos, corpo, UI, formulário, rodapé) fica em Space
+   Grotesk. Se o arquivo falhar ou o navegador não suportar, o
+   fallback é Space Grotesk — a palavra aparece mas em peso diferente,
+   e como tem aria-hidden="true", nada é perdido para leitores de tela. */
+@font-face {
+  font-family: "Rephen";
+  src: url("../assets/fonts/RephenRegular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Reset enxuto ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -67,7 +81,7 @@ html {
 
 body {
   min-height: 100dvh;
-  background: var(--c-wild-sand);
+  background: var(--c-white);
   color: var(--c-black-hole);
   font-family: var(--font-texto);
   font-size: var(--fs-body);
@@ -129,17 +143,20 @@ h1, h2, h3, h4 {
 }
 .linha--forte { background: var(--c-line-forte); }
 
-/* ---------- Botões ---------- */
+/* ---------- Botões ----------
+   Conforme o layout aprovado: retangular (cantos quase retos),
+   seta "↘" (diagonal) à ESQUERDA do texto, fundo Light Black ou
+   Rosa Housi, texto branco, Space Grotesk Medium. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-12);
-  min-height: 52px;
+  min-height: 48px;
   padding: 0 var(--sp-24);
   font-family: var(--font-texto);
   font-weight: var(--fw-medium);
-  font-size: 1rem;
+  font-size: var(--fs-botao);
   line-height: 1;
   letter-spacing: 0;
   border-radius: var(--radius-botao);
@@ -154,71 +171,58 @@ h1, h2, h3, h4 {
 }
 .btn:active { transform: translateY(1px); }
 
+/* A seta vem antes do texto (ordem natural no HTML).
+   No hover ela se desloca levemente pra baixo e pra direita. */
+.btn__seta {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  transition: transform var(--t-rapida);
+}
+.btn:hover .btn__seta,
+.btn:focus-visible .btn__seta { transform: translate(2px, 2px); }
+
 .btn--principal {
-  background: var(--c-black-hole);
+  background: var(--c-light-black);
   color: var(--c-white);
 }
 .btn--principal:hover,
 .btn--principal:focus-visible {
-  background: var(--c-light-black);
-  color: var(--c-white);
+  background: #303031;   /* clareia um pouco no hover */
 }
 
-.btn--secundario {
-  background: transparent;
-  color: var(--c-black-hole);
-  border-color: var(--c-black-hole);
-}
-.btn--secundario:hover,
-.btn--secundario:focus-visible {
-  background: var(--c-black-hole);
+.btn--housi {
+  background: var(--c-rosa-housi);
   color: var(--c-white);
+}
+.btn--housi:hover,
+.btn--housi:focus-visible {
+  background: #d5177f;   /* uma sombra mais funda do rosa */
 }
 
 .btn--sobre-foto {
-  background: var(--c-white);
-  color: var(--c-black-hole);
+  background: var(--c-light-black);
+  color: var(--c-white);
 }
 .btn--sobre-foto:hover,
 .btn--sobre-foto:focus-visible {
-  background: var(--c-black-hole);
+  background: #303031;
+}
+
+/* Variante com contorno — para fundos pretos quando quiser botão leve. */
+.btn--contorno {
+  background: transparent;
   color: var(--c-white);
+  border-color: var(--c-white);
 }
-
-/* Variação com preenchimento que desliza da esquerda no hover.
-   A cor base continua Black Hole; o slide traz Light Black por cima,
-   dando uma sensação editorial sem brilho nem glow. */
-.btn--slide {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+.btn--contorno:hover,
+.btn--contorno:focus-visible {
+  background: var(--c-white);
+  color: var(--c-black-hole);
 }
-.btn--slide::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--c-light-black);
-  transform: translateX(-101%);
-  transition: transform var(--t-media);
-  z-index: -1;
-}
-.btn--slide:hover::before,
-.btn--slide:focus-visible::before { transform: translateX(0); }
-
-/* Variação com seta que avança no hover.
-   Use no lugar de "→" decorativo em links de descoberta ("Ver plantas"),
-   nunca em CTA primário. A seta é um SVG filho com .btn__seta. */
-.btn--seta .btn__seta {
-  transition: transform var(--t-rapida);
-  width: 1em;
-  height: 1em;
-  flex-shrink: 0;
-}
-.btn--seta:hover .btn__seta,
-.btn--seta:focus-visible .btn__seta { transform: translateX(4px); }
 
 @media (max-width: 767px) {
-  .btn { min-height: 48px; }
+  .btn { min-height: 44px; padding: 0 var(--sp-16); }
 }
 
 /* ---------- Campos de formulário ---------- */
@@ -309,10 +313,13 @@ h1, h2, h3, h4 {
   max-width: 24ch;
 }
 
-/* ---------- Palavra-manchete decorativa (display XL) ----------
-   Grande, bold, tracking negativo. Usar com aria-hidden="true" e sempre
-   pareada ao título real (--fs-display-m/l) para leitura e SEO. Só use
-   palavras que já estão na copy. */
+/* ---------- Palavra-manchete decorativa ----------
+   SEMPRE com aria-hidden="true" e dentro de um container com
+   overflow: clip (sem rolagem horizontal). Pareada ao título real
+   para leitura e SEO. Só use palavras que já estão na copy.
+
+   .manchete — Space Grotesk Bold, usada em títulos fora do layout
+   principal (hero antigo legado, rodapé etc). */
 .manchete {
   font-family: var(--font-texto);
   font-weight: var(--fw-bold);
@@ -324,6 +331,29 @@ h1, h2, h3, h4 {
 .manchete--contorno {
   color: transparent;
   -webkit-text-stroke: 1px var(--c-black-hole);
+}
+
+/* .manchete-rephen — a palavra gigante decorativa do layout aprovado
+   (SMART, SOHO). Rephen Regular, cortada pela borda das seções.
+   O container PRECISA ter overflow: clip e position: relative. */
+.manchete-rephen {
+  font-family: var(--font-decorativa);
+  font-weight: 400;
+  font-size: var(--fs-rephen-horizontal);
+  line-height: 0.75;
+  letter-spacing: 0;
+  color: var(--c-light-grey);          /* padrão: cinza claro sobre branco */
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  display: block;
+}
+.manchete-rephen--branco { color: var(--c-white); }
+.manchete-rephen--preto  { color: var(--c-black-hole); }
+.manchete-rephen--vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: var(--fs-rephen-vertical);
 }
 
 /* ---------- Recortes de imagem (cantos assimétricos) ---------- */

@@ -1,9 +1,13 @@
 /* =========================================================================
    componentes.css — SoHo Smart
-   Cabeçalho fixo, menu mobile, hero, faixa de dados, mapa, galeria, lightbox.
+   Cabeçalho, menu mobile, hero, "O empreendimento", faixa de dados,
+   mapa, galeria, lightbox. Alinhado ao layout aprovado.
    ========================================================================= */
 
-/* ---------- Cabeçalho (fixo, transparente sobre o hero, sólido após rolar) ---------- */
+/* ---------- Cabeçalho ----------
+   Padrão: transparente sobre o hero preto, texto e logo brancos.
+   Ao rolar além do hero (adiciona .cabecalho--solido via js): fundo
+   preto sólido, mantendo texto/logo brancos, menu sempre acessível. */
 .cabecalho {
   position: fixed;
   top: 0;
@@ -12,63 +16,71 @@
   z-index: var(--z-fixo);
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background var(--t-media), border-color var(--t-media), backdrop-filter var(--t-media);
+  transition: background var(--t-lenta), border-color var(--t-lenta);
 }
-/* Estado sólido ao rolar: fundo claro translúcido com desfoque leve
-   (brief: "leve desfoque de fundo e linha fina embaixo, logo preto"). */
 .cabecalho--solido {
-  background: rgba(244, 244, 244, 0.82);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-bottom-color: var(--c-line);
-}
-/* Navegador sem suporte a backdrop-filter → cai num fundo quase opaco. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .cabecalho--solido { background: var(--c-wild-sand); }
+  background: var(--c-black-hole);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .cabecalho__interno {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--sp-24);
+  gap: var(--sp-16);
   padding-block: var(--sp-16);
 }
 
-/* Logo com duas versões (claro/escuro) alternadas via estado do cabeçalho */
+/* Logo: sempre branco (hero é preto, cabeçalho rolado também é preto) */
 .cabecalho__logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-.cabecalho__logo-img { height: 30px; width: auto; display: block; }
-.cabecalho__logo-img--escuro { display: none; }
-.cabecalho--solido .cabecalho__logo-img--claro  { display: none; }
-.cabecalho--solido .cabecalho__logo-img--escuro { display: block; }
+.cabecalho__logo-img { height: 32px; width: auto; display: block; }
 
-/* Navegação desktop */
+/* Navegação desktop — Light, fs-caption (15px) como no layout do PDF.
+   Gap curto e nowrap para não quebrar nenhum item em múltiplas linhas. */
 .cabecalho__nav { display: none; }
 @media (min-width: 1024px) {
-  .cabecalho__nav { display: flex; gap: var(--sp-24); }
+  .cabecalho__nav {
+    display: flex;
+    gap: clamp(1rem, 1.6vw, 2.25rem);
+    flex-wrap: nowrap;
+  }
 }
 .cabecalho__link {
   color: var(--c-white);
   text-decoration: none;
   font-size: var(--fs-caption);
+  font-weight: var(--fw-light);
   padding-block: var(--sp-8);
   position: relative;
-  transition: opacity var(--t-rapida), text-shadow var(--t-media);
-  /* Sombra sutil garante legibilidade do menu branco sobre regiões
-     claras da foto do hero. Some quando o cabeçalho fica sólido. */
-  text-shadow: 0 1px 12px rgba(5, 5, 5, 0.55);
+  white-space: nowrap;
 }
-.cabecalho--solido .cabecalho__link {
-  color: var(--c-black-hole);
-  text-shadow: none;
-}
-.cabecalho__link:hover { opacity: 0.7; }
-.cabecalho__link[aria-current="true"]::after {
+/* Impede que a regra global a:hover (do base.css, deixa cinza) atinja
+   o menu — os links do cabeçalho ficam brancos em todos os estados. */
+.cabecalho__link:hover,
+.cabecalho__link:focus-visible,
+.cabecalho__link[aria-current="true"] { color: var(--c-white); }
+/* Sublinhado branco fino. Fica invisível (scaleX 0), aparece no hover
+   e fica sólido na seção ativa (aria-current). Expande da esquerda
+   pra direita e é o único feedback de estado — sem mudança de cor. */
+.cabecalho__link::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0;
+  left: 0;
+  right: 0;
+  bottom: 2px;
   height: 1px;
-  background: currentColor;
+  background: var(--c-white);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-media);
+}
+.cabecalho__link:hover::after,
+.cabecalho__link:focus-visible::after,
+.cabecalho__link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+.cabecalho__link:focus-visible {
+  outline: none;   /* sublinhado substitui o anel de foco padrão */
 }
 
 /* Ações à direita */
@@ -78,35 +90,22 @@
   gap: var(--sp-12);
 }
 
-/* CTA — branco sobre foto, preto quando sólido */
+/* CTA — aparece só no estado sólido (quando o hero sai de vista).
+   No hero normal, o botão "Cadastre-se" aparece na frase principal. */
 .cabecalho__cta {
-  background: var(--c-white);
-  color: var(--c-black-hole);
-  border-color: transparent;
-  min-height: 44px;
+  background: var(--c-light-black);
+  color: var(--c-white);
+  border: 1px solid var(--c-light-black);
+  min-height: 42px;
   padding-inline: var(--sp-16);
   font-size: var(--fs-caption);
-}
-.cabecalho__cta:hover,
-.cabecalho__cta:focus-visible {
-  background: var(--c-black-hole);
-  color: var(--c-white);
+  display: none;
 }
 .cabecalho--solido .cabecalho__cta {
-  background: var(--c-black-hole);
-  color: var(--c-white);
+  display: inline-flex;
 }
-.cabecalho--solido .cabecalho__cta:hover,
-.cabecalho--solido .cabecalho__cta:focus-visible {
-  background: var(--c-light-black);
-}
-
-.cabecalho__cta--desktop { display: none; }
-.cabecalho__cta--mobile  { display: inline-flex; }
-@media (min-width: 768px) {
-  .cabecalho__cta--desktop { display: inline-flex; }
-  .cabecalho__cta--mobile  { display: none; }
-}
+.cabecalho__cta:hover,
+.cabecalho__cta:focus-visible { background: #303031; }
 
 /* Botão de menu (só mobile/tablet) */
 .cabecalho__menu-botao {
@@ -120,17 +119,16 @@
   transition: color var(--t-rapida), background var(--t-rapida);
 }
 .cabecalho__menu-botao svg { width: 24px; height: 24px; }
-.cabecalho--solido .cabecalho__menu-botao { color: var(--c-black-hole); }
 @media (min-width: 1024px) {
   .cabecalho__menu-botao { display: none; }
 }
 
-/* ---------- Menu mobile em tela cheia ---------- */
+/* ---------- Menu mobile em tela cheia (fundo preto, texto branco) ---------- */
 .menu-mobile {
   position: fixed;
   inset: 0;
   z-index: var(--z-menu);
-  background: var(--c-wild-sand);
+  background: var(--c-black-hole);
   display: flex;
   flex-direction: column;
   transform: translateY(-100%);
@@ -147,9 +145,9 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--sp-16) var(--container-pad);
-  border-bottom: var(--linha-fina);
+  border-bottom: var(--linha-escura);
 }
-.menu-mobile__logo { height: 26px; width: auto; }
+.menu-mobile__logo { height: 32px; width: auto; }
 
 .menu-mobile__fechar {
   display: inline-flex;
@@ -157,7 +155,7 @@
   gap: var(--sp-8);
   padding: var(--sp-12);
   font-size: var(--fs-caption);
-  color: var(--c-black-hole);
+  color: var(--c-white);
 }
 .menu-mobile__fechar svg { width: 20px; height: 20px; }
 
@@ -170,33 +168,37 @@
 }
 .menu-mobile__link {
   font-family: var(--font-texto);
-  font-weight: var(--fw-medium);
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: var(--fw-light);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
   line-height: var(--lh-titulo);
   letter-spacing: var(--ls-tight);
-  color: var(--c-black-hole);
+  color: var(--c-white);
   text-decoration: none;
   padding-block: var(--sp-16);
-  border-bottom: var(--linha-fina);
+  border-bottom: var(--linha-escura);
 }
 .menu-mobile__link:last-child { border-bottom: 0; }
 .menu-mobile__link[aria-current="true"] { opacity: 0.55; }
 
 .menu-mobile__rodape {
   padding: var(--sp-24) var(--container-pad) var(--sp-32);
-  border-top: var(--linha-fina);
+  border-top: var(--linha-escura);
 }
 .menu-mobile__cta { width: 100%; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero — foto full-screen com degradê preto pela ESQUERDA ----------
+   Conforme o layout: torre ao pôr do sol à direita, degradê preto
+   cobrindo ~50% da largura pela esquerda, menu + frase + botão
+   sobre a parte escura. "SMART" vertical em Rephen colado na borda
+   esquerda. */
 .hero {
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: var(--c-white);
-  overflow: hidden;
+  overflow: clip;
   background: var(--c-black-hole);
 }
 .hero__foto { position: absolute; inset: 0; z-index: 0; }
@@ -204,183 +206,100 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center center;
 }
+/* Degradê preto da esquerda: sólido na borda, suave até metade.
+   No topo cobre o cabeçalho; na base um reforço pro botão ficar legível. */
 .hero__overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(5,5,5,0.45) 0%,
-    rgba(5,5,5,0.12) 26%,
-    rgba(5,5,5,0) 48%,
-    rgba(5,5,5,0.78) 100%
-  );
+  background:
+    linear-gradient(90deg,
+      rgba(4,5,6,0.95) 0%,
+      rgba(4,5,6,0.90) 25%,
+      rgba(4,5,6,0.60) 42%,
+      rgba(4,5,6,0.20) 55%,
+      rgba(4,5,6,0) 70%),
+    linear-gradient(180deg,
+      rgba(4,5,6,0.35) 0%,
+      rgba(4,5,6,0) 20%);
   pointer-events: none;
 }
-.hero__pontos {
+
+/* "SMART" vertical em Rephen, branco, colado na borda esquerda. */
+.hero__rephen-vertical {
   position: absolute;
   z-index: 2;
-  bottom: -2%;
-  right: -8%;
-  width: 72%;
-  height: 46%;
+  left: clamp(-8px, 0.5vw, 8px);
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-decorativa);
   color: var(--c-white);
-  opacity: 0.12;
+  font-size: clamp(7rem, 20vh, 20rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  user-select: none;
   pointer-events: none;
 }
 
 .hero__conteudo {
   position: relative;
   z-index: 3;
-  padding-block: var(--sp-192) var(--sp-128);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sp-32);
   width: 100%;
+  padding-block: var(--sp-128);
 }
+
+/* Título do hero: Light + SemiBold, entrelinha 0.95, até 120px */
 .hero__titulo {
   margin: 0;
-  line-height: 0;
-  font-weight: inherit;
-  letter-spacing: 0;
-}
-.hero__logo {
-  width: clamp(240px, 26vw, 360px);
-  height: auto;
-  display: block;
-}
-
-/* Frase do hero com hierarquia clara:
-   • "Seu novo investimento" (linha-sobre) em Light, pequena, apaga pra 78%
-   • "onde tudo acontece." (linha-impacto) em display-L, Medium,
-     com "acontece." em Bold sublinhando o CTA. */
-.hero__frase {
   font-family: var(--font-texto);
-  color: var(--c-white);
-  display: grid;
-  gap: var(--sp-4);
-  max-width: 18ch;
-  margin: 0;
-}
-.hero__frase-sobre {
-  font-size: var(--fs-h4);
   font-weight: var(--fw-light);
-  letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.82);
-}
-.hero__frase-impacto {
-  font-size: var(--fs-display-l);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-titulo);
-  letter-spacing: var(--ls-tight);
-}
-.hero__frase-impacto strong { font-weight: var(--fw-bold); }
-
-.hero__assinatura {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--sp-16);
-  font-size: var(--fs-caption);
+  font-size: var(--fs-hero-titulo);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-manchete);
   color: var(--c-white);
+  max-width: 14ch;
 }
-.hero__local {
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-.hero__divisor {
-  width: 4px;
-  height: 4px;
-  background: var(--c-white);
-  border-radius: 50%;
-  opacity: 0.55;
-  display: inline-block;
-}
-.hero__by {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-8);
-}
-.hero__by img { height: 18px; width: auto; }
+.hero__titulo b,
+.hero__titulo strong { font-weight: var(--fw-semibold); }
+
+/* Logo SoHo Smart invisível pra SEO (o H1 real é o título acima
+   via visualmente-oculto; o logo gráfico fica no cabeçalho) */
 
 .hero__cta { margin-top: var(--sp-8); }
 
-/* Indicador discreto de rolagem — canto inferior direito.
-   Traço vertical com um ponto descendo em loop, sumindo com
-   prefers-reduced-motion. Clicando, pula pra seção seguinte. */
-.hero__rolar {
-  position: absolute;
-  z-index: 3;
-  right: var(--container-pad);
-  bottom: var(--sp-32);
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-12);
-  color: var(--c-white);
-  text-decoration: none;
-  font-size: var(--fs-pequeno);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-  opacity: 0.78;
-  transition: opacity var(--t-rapida);
-}
-.hero__rolar:hover,
-.hero__rolar:focus-visible { opacity: 1; }
-.hero__rolar-texto { writing-mode: horizontal-tb; }
-.hero__rolar-traco {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 56px;
-  background: rgba(255, 255, 255, 0.4);
-  overflow: hidden;
-}
-.hero__rolar-traco::after {
-  content: "";
-  position: absolute;
-  left: -1px;
-  top: -40%;
-  width: 3px;
-  height: 40%;
-  background: var(--c-white);
-  animation: rolar-desce 1800ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-@keyframes rolar-desce {
-  0%   { transform: translateY(0);    opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { transform: translateY(240%); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__rolar-traco::after { animation: none; display: none; }
-}
-
-/* Mobile: hero mais compacto; o logo grande some (cabeçalho já mostra),
-   dando mais presença à frase, local, assinatura e CTA. */
+/* --- Mobile: foto full-bleed, degradê vindo de BAIXO ---
+   O layout é só desktop; a adaptação mobile é documentada no brief. */
 @media (max-width: 767px) {
-  .hero__titulo { display: none; }
+  .hero { align-items: flex-end; }
+  .hero__overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(4,5,6,0) 20%,
+        rgba(4,5,6,0.45) 50%,
+        rgba(4,5,6,0.95) 100%),
+      linear-gradient(180deg,
+        rgba(4,5,6,0.35) 0%,
+        rgba(4,5,6,0) 15%);
+  }
   .hero__conteudo {
     padding-block: var(--sp-128) var(--sp-96);
     gap: var(--sp-24);
   }
-  .hero__frase {
-    max-width: 16ch;
+  .hero__titulo { max-width: 100%; }
+  .hero__rephen-vertical {
+    font-size: 14vh;
+    opacity: 0.35;
   }
-  .hero__frase-impacto {
-    font-size: var(--fs-display-m);
-  }
-  .hero__pontos {
-    width: 110%;
-    right: -20%;
-  }
-  .hero__rolar { display: none; }
 }
 
-/* Animação sutil de entrada do hero */
+/* Animação sutil de entrada do hero (desliga com reduced-motion) */
 .hero__conteudo > * {
   opacity: 0;
   transform: translateY(14px);
@@ -389,18 +308,34 @@
 .hero__conteudo > *:nth-child(1) { animation-delay: 120ms; }
 .hero__conteudo > *:nth-child(2) { animation-delay: 240ms; }
 .hero__conteudo > *:nth-child(3) { animation-delay: 360ms; }
-.hero__conteudo > *:nth-child(4) { animation-delay: 480ms; }
 
-@keyframes hero-sobe {
-  to { opacity: 1; transform: none; }
-}
+@keyframes hero-sobe { to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__conteudo > * {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+  .hero__conteudo > * { animation: none; opacity: 1; transform: none; }
+}
+
+/* ---------- Faixa com a palavra gigante "SOHO" ----------
+   Entre o hero e "O empreendimento" no layout. Rephen cinza claro,
+   corta pela borda esquerda e invade o início da próxima seção. */
+.faixa-soho {
+  position: relative;
+  overflow: clip;
+  background: var(--c-white);
+  padding-block: clamp(2rem, 4vw, 5rem) 0;
+  isolation: isolate;
+}
+.faixa-soho__palavra {
+  display: block;
+  font-family: var(--font-decorativa);
+  color: var(--c-light-grey);
+  font-size: clamp(8rem, 22vw, 26rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  margin-left: calc(var(--container-pad) * -0.5);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 /* ---------- Faixa de dados — cartão branco que sobrepõe a base do hero

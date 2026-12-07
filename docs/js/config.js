@@ -23,6 +23,21 @@ export const config = {
   GTM_ID: "",
   META_PIXEL_ID: "",
 
+  // Teaser do empreendimento — espaço reservado na página entre
+  // "Por que investir" e "FAJ Invest & Housi". Preencha com:
+  //   • caminho local  ex.: "assets/video/teaser.mp4"
+  //   • URL do YouTube ex.: "https://www.youtube.com/embed/ID"
+  //   • URL do Vimeo   ex.: "https://player.vimeo.com/video/ID"
+  // Vazio = seção inteira fica oculta no site publicado.
+  // Com MODO_DESENVOLVIMENTO=true ou ?dev=1 a seção aparece com
+  // o placeholder "teaser" para dar noção do espaço.
+  TEASER_VIDEO: "",
+  TEASER_CAPA:  "",   // caminho de imagem (jpg/webp). Vazio = fundo preto.
+
+  // Página separada da Housi (quando existir). Enquanto vazia, o botão
+  // "Entenda essa parceria" fica oculto no site publicado.
+  URL_PAGINA_HOUSI: "",
+
   // Mapa — coordenadas dos marcadores em porcentagem (0–100) sobre a imagem.
   // Atualize quando a imagem do mapa chegar. Edite nomes/tempos aqui também.
   MAPA: {

@@ -7,3 +7,8 @@ Thumbs.db
 # Renders brutos do arquiteto (94 MB): ficam apenas na máquina de origem.
 # As versões comprimidas estão em docs/assets/img/ e são versionadas.
 docs/assets/img/renders-novos/
+
+# Layout de referência (PDF aprovado): NUNCA publicar. Material interno,
+# fica fora do GitHub Pages (que serve só /docs) E fora do repositório.
+layout/
+_layout/

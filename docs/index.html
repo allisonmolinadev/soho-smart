@@ -102,24 +102,25 @@
   <header class="cabecalho">
     <div class="container cabecalho__interno">
       <a href="#" class="cabecalho__logo" aria-label="SoHo Smart — início">
-        <img class="cabecalho__logo-img cabecalho__logo-img--claro"
-             src="assets/logos/soho-smart-branco.png" alt="" width="120" height="48">
-        <img class="cabecalho__logo-img cabecalho__logo-img--escuro"
-             src="assets/logos/soho-smart-preto.png" alt="SoHo Smart" width="120" height="48">
+        <img class="cabecalho__logo-img"
+             src="assets/logos/soho-smart-branco.png" alt="SoHo Smart"
+             width="120" height="48">
       </a>
 
       <nav class="cabecalho__nav" aria-label="Seções do site">
         <a class="cabecalho__link" href="#empreendimento">O empreendimento</a>
-        <a class="cabecalho__link" href="#por-que-investir">Por que investir</a>
+        <a class="cabecalho__link" href="#por-que-investir">Por que investir?</a>
         <a class="cabecalho__link" href="#localizacao">Localização</a>
         <a class="cabecalho__link" href="#lazer">Lazer</a>
         <a class="cabecalho__link" href="#plantas">Plantas</a>
-        <a class="cabecalho__link" href="#ficha-tecnica">Ficha técnica</a>
+        <a class="cabecalho__link" href="#ficha-tecnica">Ficha Técnica</a>
       </nav>
 
       <div class="cabecalho__acoes">
-        <a class="btn cabecalho__cta cabecalho__cta--desktop" href="#pre-venda">Quero me cadastrar</a>
-        <a class="btn cabecalho__cta cabecalho__cta--mobile" href="#pre-venda">Cadastre-se</a>
+        <a class="btn cabecalho__cta" href="#pre-venda">
+          <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          Cadastre-se
+        </a>
         <button type="button" class="cabecalho__menu-botao"
                 data-menu-abrir
                 aria-expanded="false"
@@ -133,10 +134,10 @@
     </div>
   </header>
 
-  <!-- ============================ MENU MOBILE (tela cheia) ============================ -->
+  <!-- ============================ MENU MOBILE (tela cheia, fundo preto) ============================ -->
   <div id="menu-mobile" class="menu-mobile" aria-hidden="true" aria-label="Menu principal">
     <div class="menu-mobile__topo">
-      <img class="menu-mobile__logo" src="assets/logos/soho-smart-preto.png" alt="SoHo Smart" width="120" height="48">
+      <img class="menu-mobile__logo" src="assets/logos/soho-smart-branco.png" alt="SoHo Smart" width="120" height="48">
       <button type="button" class="menu-mobile__fechar" data-menu-fechar aria-label="Fechar menu">
         <span>Fechar</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -146,20 +147,23 @@
     </div>
     <nav class="menu-mobile__nav" aria-label="Seções do site">
       <a class="menu-mobile__link" href="#empreendimento">O empreendimento</a>
-      <a class="menu-mobile__link" href="#por-que-investir">Por que investir</a>
+      <a class="menu-mobile__link" href="#por-que-investir">Por que investir?</a>
       <a class="menu-mobile__link" href="#localizacao">Localização</a>
       <a class="menu-mobile__link" href="#lazer">Lazer</a>
       <a class="menu-mobile__link" href="#plantas">Plantas</a>
-      <a class="menu-mobile__link" href="#ficha-tecnica">Ficha técnica</a>
+      <a class="menu-mobile__link" href="#ficha-tecnica">Ficha Técnica</a>
     </nav>
     <div class="menu-mobile__rodape">
-      <a class="btn btn--principal menu-mobile__cta" href="#pre-venda">Quero me cadastrar</a>
+      <a class="btn btn--principal menu-mobile__cta" href="#pre-venda">
+        <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
+        Cadastre-se
+      </a>
     </div>
   </div>
 
   <main id="conteudo">
 
-    <!-- ============================ SUPER BANNER (HERO) ============================ -->
+    <!-- ============================ HERO ============================ -->
     <section class="hero" aria-labelledby="hero-titulo">
       <picture class="hero__foto">
         <source type="image/webp"
@@ -173,243 +177,273 @@
              fetchpriority="high">
       </picture>
       <div class="hero__overlay"></div>
-      <img class="hero__pontos" src="assets/padrao-pontos.svg" alt="" aria-hidden="true">
+
+      <span class="hero__rephen-vertical" aria-hidden="true">SMART</span>
 
       <div class="container hero__conteudo">
         <h1 class="hero__titulo" id="hero-titulo">
-          <img class="hero__logo"
-               src="assets/logos/soho-smart-branco.png"
-               alt="SoHo Smart" width="320" height="128">
-          <span class="visualmente-oculto"> — Studios Residenciais em Catanduva-SP, em frente à FAMECA</span>
+          Viva <b>leve</b>,<br>viva <b>smart</b>.
+          <span class="visualmente-oculto"> — Studios Residenciais em Catanduva-SP, em frente à FAMECA, por FAJ Empreendimentos.</span>
         </h1>
 
-        <p class="hero__frase">
-          <span class="hero__frase-sobre">Seu novo investimento</span>
-          <span class="hero__frase-impacto">onde tudo <strong>acontece.</strong></span>
-        </p>
-
-        <div class="hero__assinatura">
-          <span class="hero__local">Catanduva-SP</span>
-          <span class="hero__divisor" aria-hidden="true"></span>
-          <span class="hero__by">
-            <span>by</span>
-            <img src="assets/logos/faj-empreendimentos-branco.png" alt="FAJ Empreendimentos" width="140" height="20">
-          </span>
-        </div>
-
-        <a href="#pre-venda" class="btn btn--sobre-foto btn--slide hero__cta">Quero me cadastrar</a>
-      </div>
-
-      <a href="#empreendimento" class="hero__rolar" aria-label="Rolar para o conteúdo">
-        <span class="hero__rolar-texto">Role</span>
-        <span class="hero__rolar-traco" aria-hidden="true"></span>
-      </a>
-    </section>
-
-    <!-- ============================ FAIXA DE DADOS (sobrepõe a base do hero) ============================ -->
-    <section class="dados-faixa" aria-label="Números do empreendimento">
-      <div class="container">
-        <div class="dados-faixa__cartao">
-          <div class="dado">
-            <div class="dado__numero" data-contar="418">418</div>
-            <div class="dado__rotulo">unidades</div>
-          </div>
-          <div class="dado">
-            <div class="dado__numero dado__numero--duplo">26,82&ndash;27,49&nbsp;m²</div>
-            <div class="dado__rotulo">studios</div>
-          </div>
-          <div class="dado">
-            <div class="dado__numero">1&nbsp;min</div>
-            <div class="dado__rotulo">da FAMECA</div>
-          </div>
-          <div class="dado">
-            <div class="dado__numero dado__numero--duplo">Rooftop</div>
-            <div class="dado__rotulo">com coworking e academia</div>
-          </div>
-        </div>
+        <a href="#pre-venda" class="btn btn--principal hero__cta">
+          <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          Cadastre-se
+        </a>
       </div>
     </section>
+
+    <!-- ============================ FAIXA DECORATIVA "SOHO" ============================ -->
+    <div class="faixa-soho" aria-hidden="true">
+      <span class="faixa-soho__palavra">SOHO</span>
+    </div>
 
     <!-- ============================ O EMPREENDIMENTO ============================ -->
-    <section id="empreendimento" class="secao empreendimento">
-      <span class="empreendimento__manchete manchete" aria-hidden="true">SMART</span>
+    <section id="empreendimento" class="empreendimento">
       <div class="container empreendimento__grade">
         <div class="empreendimento__texto">
-          <h2 class="empreendimento__titulo">SoHo Smart</h2>
-          <p>Depois de grandes sucessos de vendas em São José do Rio Preto, a FAJ Invest chega a Catanduva com o SoHo Smart, um empreendimento que traz o DNA urbano, contemporâneo e inteligente da linha SoHo.</p>
-          <p>Ao lado da FAMECA, o projeto reúne studios funcionais com sacada e cozinha integrada, em uma localização estratégica para investir. Com lazer completo no térreo e rooftop com coworking, academia, espaço gourmet, espaço beleza e lavanderia compartilhada, o SoHo Smart apresenta um novo jeito de morar e investir em Catanduva.</p>
+          <h2 class="visualmente-oculto">SoHo Smart — o empreendimento</h2>
+          <p>Depois de grandes <b>sucessos de vendas</b> em São José do Rio Preto, a <b>FAJ Invest chega a Catanduva com o SoHo Smart</b>, um empreendimento que traz o DNA urbano, contemporâneo e inteligente da linha SoHo.</p>
+          <p>Ao lado da <b>FAMECA</b>, o projeto reúne <b>studios funcionais</b> com sacada e <b>cozinha integrada</b>, em uma <b>localização estratégica</b> para investir. Com <b>lazer completo</b> no térreo e rooftop com coworking, academia, espaço gourmet, espaço beleza e lavanderia compartilhada, o <b>SoHo Smart</b> apresenta um novo jeito de <b>morar e investir em Catanduva</b>.</p>
         </div>
         <figure class="empreendimento__midia">
-          <span class="recorte recorte--a empreendimento__recorte revelar" data-revelar>
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/fachada-02-v2-sem-carros.webp 640w,
-                              assets/img/webp/1280/fachada-02-v2-sem-carros.webp 1280w,
-                              assets/img/webp/1920/fachada-02-v2-sem-carros.webp 1920w"
-                      sizes="(min-width: 768px) 55vw, 100vw">
-              <img class="empreendimento__imagem"
-                   src="assets/img/fachada-02-v2-sem-carros.jpg"
-                   alt="Torre do SoHo Smart em Catanduva, vista lateral ao pôr do sol"
-                   loading="lazy" width="2560" height="1434">
-            </picture>
-          </span>
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/webp/640/acesso-02-humanizado.webp 640w,
+                            assets/img/webp/1280/acesso-02-humanizado.webp 1280w,
+                            assets/img/webp/1920/acesso-02-humanizado.webp 1920w"
+                    sizes="(min-width: 900px) 55vw, 100vw">
+            <img class="empreendimento__imagem"
+                 src="assets/img/acesso-02-humanizado.jpg"
+                 alt="Fachada do SoHo Smart vista próxima da entrada, com árvores e um carro"
+                 loading="lazy" width="2560" height="1434">
+          </picture>
         </figure>
       </div>
+      <span class="empreendimento__rephen" aria-hidden="true">SMART</span>
     </section>
 
     <!-- ============================ POR QUE INVESTIR ============================ -->
-    <section id="por-que-investir" class="secao por-que">
+    <section id="por-que-investir" class="por-que">
       <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">01</div>
-          <h2 class="secao__titulo secao__titulo--texto">Por que investir no SoHo Smart?</h2>
-          <p class="secao__subtitulo">Uma localização estratégica, um público com potencial de demanda por locação e soluções pensadas para tornar o investimento imobiliário mais prático.</p>
+        <header class="por-que__abertura">
+          <h2 class="por-que__titulo">Por que <b>investir</b> no <b>SoHo Smart</b>?</h2>
+          <p class="por-que__subtitulo">Uma <b>localização estratégica</b>, um público com <b>potencial de demanda por locação</b> e soluções pensadas para tornar o <b>investimento imobiliário</b> mais prático.</p>
         </header>
 
         <div class="por-que__grade">
           <aside class="por-que__midia">
-            <figure class="por-que__foto recorte recorte--c revelar" data-revelar>
+            <figure class="por-que__foto">
               <picture>
                 <source type="image/webp"
-                        srcset="assets/img/webp/640/acesso-02-sem-pessoas.webp 640w,
-                                assets/img/webp/1280/acesso-02-sem-pessoas.webp 1280w,
-                                assets/img/webp/1920/acesso-02-sem-pessoas.webp 1920w"
-                        sizes="(min-width: 1024px) 40vw, 100vw">
-                <img src="assets/img/acesso-02-sem-pessoas.jpg"
-                     alt="Entrada do SoHo Smart em Catanduva, com hortensias e vegetação"
+                        srcset="assets/img/webp/640/piscina-op3.webp 640w,
+                                assets/img/webp/1280/piscina-op3.webp 1280w,
+                                assets/img/webp/1920/piscina-op3.webp 1920w"
+                        sizes="(min-width: 900px) 40vw, 100vw">
+                <img src="assets/img/piscina-op3.jpg"
+                     alt="Casal na piscina do SoHo Smart em Catanduva, com a torre ao fundo"
                      loading="lazy" width="2560" height="1434">
               </picture>
             </figure>
           </aside>
 
-          <ol class="por-que__lista" aria-label="Motivos para investir no SoHo Smart">
+          <ol class="por-que__lista" aria-label="Motivos para investir no SoHo Smart" data-revelar>
             <li class="motivo">
               <div class="motivo__numero" aria-hidden="true">01</div>
               <div class="motivo__corpo">
-                <h3 class="motivo__titulo">Localização estratégica</h3>
-                <p>Em frente à FAMECA, Faculdade de Medicina de Catanduva, o SoHo Smart está em uma região conectada à rotina de estudantes e profissionais da saúde.</p>
+                <h3 class="motivo__titulo"><b>Localização</b> estratégica</h3>
+                <p>Em frente à <b>FAMECA, Faculdade de Medicina de Catanduva</b>, o SoHo Smart está em uma região conectada à rotina de <b>estudantes e profissionais da saúde</b>.</p>
               </div>
             </li>
             <li class="motivo">
               <div class="motivo__numero" aria-hidden="true">02</div>
               <div class="motivo__corpo">
-                <h3 class="motivo__titulo">Potencial de demanda por locação</h3>
-                <p>A proximidade com a faculdade cria oportunidades para atender estudantes, residentes e profissionais da saúde que buscam praticidade e conveniência no dia a dia.</p>
+                <h3 class="motivo__titulo">Potencial de <b>demanda por locação</b></h3>
+                <p>A proximidade com a faculdade <b>cria oportunidades</b> para atender <b>estudantes</b>, <b>residentes</b> e <b>profissionais da saúde</b> que buscam praticidade e conveniência no dia a dia.</p>
               </div>
             </li>
             <li class="motivo">
               <div class="motivo__numero" aria-hidden="true">03</div>
               <div class="motivo__corpo">
-                <h3 class="motivo__titulo">Praticidade com a Housi</h3>
-                <p>A parceria com a Housi oferece soluções para facilitar a gestão da locação, trazendo mais conveniência para quem deseja investir em imóveis.</p>
+                <h3 class="motivo__titulo">Praticidade com a <b>Housi</b></h3>
+                <p>A <b>parceria com a Housi</b> oferece soluções para facilitar a gestão da locação, trazendo mais conveniência para quem deseja <b>investir em imóveis</b>.</p>
               </div>
             </li>
             <li class="motivo">
               <div class="motivo__numero" aria-hidden="true">04</div>
               <div class="motivo__corpo">
-                <h3 class="motivo__titulo">Studios inteligentes e lazer completo</h3>
-                <p>Plantas compactas e funcionais, com sacada e cozinha integrada, além de espaços compartilhados que acompanham um estilo de vida moderno e dinâmico.</p>
+                <h3 class="motivo__titulo">Studios <b>inteligentes</b> e lazer completo</h3>
+                <p>Plantas <b>compactas</b> e <b>funcionais</b>, com <b>sacada</b> e <b>cozinha</b> integrada, além de <b>espaços compartilhados</b> que acompanham um estilo de vida <b>moderno e dinâmico</b>.</p>
               </div>
             </li>
           </ol>
         </div>
       </div>
+      <span class="por-que__rephen" aria-hidden="true">SMART</span>
     </section>
 
-    <!-- ============================ IMAGEM DE TRANSIÇÃO ============================ -->
-    <section class="transicao" aria-hidden="true">
-      <div class="transicao__foto" data-parallax>
-        <picture>
-          <source type="image/webp"
-                  srcset="assets/img/webp/640/render-contexto.webp 640w,
-                          assets/img/webp/1280/render-contexto.webp 1280w,
-                          assets/img/webp/1920/render-contexto.webp 1920w"
-                  sizes="100vw">
-          <img src="assets/img/render-contexto.jpeg"
-               alt=""
-               loading="lazy" width="2560" height="1434">
-        </picture>
-      </div>
-      <span class="transicao__manchete manchete">Catanduva</span>
-    </section>
-
-    <!-- ============================ Seções em desenvolvimento ============================ -->
-
-    <!-- ============================ LOCALIZAÇÃO ============================ -->
-    <section id="localizacao" class="secao localizacao">
+    <!-- ============================ TEASER (fundo branco) ============================
+         Ativado quando config.TEASER_VIDEO for preenchido em js/config.js.
+         Enquanto estiver vazio: hidden por padrão (produção), e modo dev
+         (?dev=1 ou MODO_DESENVOLVIMENTO) mostra o placeholder "teaser". -->
+    <section class="teaser" data-teaser hidden>
       <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">02</div>
-          <h2 class="secao__titulo">Localização</h2>
-        </header>
-
-        <div class="localizacao__grade">
-
-          <figure class="mapa">
-            <div class="mapa__palco" data-mapa-palco>
-              <img class="mapa__fundo"
-                   src="assets/img/mapa-placeholder.svg"
-                   alt="Mapa ilustrativo da região Sudeste de Catanduva com os pontos próximos ao SoHo Smart"
-                   width="800" height="600">
-
-              <div class="mapa__marcador mapa__marcador--principal" hidden>
-                <span class="mapa__pin" aria-hidden="true"></span>
-                <span class="mapa__pin-rotulo">SoHo Smart</span>
-              </div>
-              <!-- Marcadores numerados são inseridos por js/modulos/mapa.js -->
-            </div>
-            <figcaption class="mapa__legenda-nota" data-dev-apenas>Mapa ilustrativo — aguardando imagem definitiva da região.</figcaption>
-          </figure>
-
-          <div class="localizacao__painel">
-            <div class="localizacao__endereco">
-              <p><strong>Rua Mogi Guaçu, Jardim Santa Helena - Catanduva/SP.</strong></p>
-              <p>Região Sudeste de Catanduva.</p>
-            </div>
-
-            <ol class="pontos-lista">
-              <li class="ponto" data-ponto="1">
-                <span class="ponto__numero" aria-hidden="true">1</span>
-                <span class="ponto__nome">FAMECA</span>
-                <span class="ponto__tempo">1 min</span>
-              </li>
-              <li class="ponto" data-ponto="2">
-                <span class="ponto__numero" aria-hidden="true">2</span>
-                <span class="ponto__nome">Farmácia</span>
-                <span class="ponto__tempo">2 min</span>
-              </li>
-              <li class="ponto" data-ponto="3">
-                <span class="ponto__numero" aria-hidden="true">3</span>
-                <span class="ponto__nome">Supermercado Iquegami</span>
-                <span class="ponto__tempo">3 min</span>
-              </li>
-              <li class="ponto" data-ponto="4">
-                <span class="ponto__numero" aria-hidden="true">4</span>
-                <span class="ponto__nome">Av. Eng. Nelson Machado</span>
-                <span class="ponto__tempo">4 min</span>
-              </li>
-              <li class="ponto" data-ponto="5">
-                <span class="ponto__numero" aria-hidden="true">5</span>
-                <span class="ponto__nome">Centro</span>
-                <span class="ponto__tempo">5 min</span>
-              </li>
-              <li class="ponto" data-ponto="6">
-                <span class="ponto__numero" aria-hidden="true">6</span>
-                <span class="ponto__nome">Rod. Washington Luis</span>
-                <span class="ponto__tempo">9 min</span>
-              </li>
-            </ol>
-
-            <a class="btn btn--secundario localizacao__cta"
-               href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Mogi+Gua%C3%A7u%2C+Jardim+Santa+Helena%2C+Catanduva+-+SP"
-               target="_blank"
-               rel="noopener noreferrer">
-              Ver no Google Maps
-            </a>
-          </div>
-
+        <div class="teaser__palco" data-teaser-palco>
+          <!-- Em produção com TEASER_VIDEO preenchido, o js monta a capa e o play aqui.
+               Em modo dev sem vídeo, mostra o placeholder abaixo. -->
+          <span class="teaser__placeholder" data-dev-apenas>teaser</span>
         </div>
       </div>
+    </section>
+
+    <!-- ============================ FAJ INVEST & HOUSI ============================ -->
+    <section id="faj-invest-housi" class="housi" aria-labelledby="housi-titulo">
+      <div class="container">
+
+        <header class="housi__cabecalho">
+          <img class="housi__logo housi__logo--faj"
+               src="assets/logos/faj-invest-preto.png"
+               alt="FAJ Invest" width="240" height="56">
+          <span class="housi__e" aria-hidden="true">&amp;</span>
+
+          <img class="housi__logo housi__logo--housi"
+               src="assets/logos/housi.webp"
+               alt="Housi — Viva Inteligente"
+               width="240" height="160">
+        </header>
+
+        <h2 class="housi__abertura" id="housi-titulo">
+          No <b>SoHo Smart</b>, cada parceiro faz o que sabe fazer melhor. A <b>FAJ Invest</b> escolhe a <b>localização</b>, projeta e constrói o <b>empreendimento</b>. A <b>Housi</b>, referência em <b>moradia inteligente</b> e <b>gestão de locações</b>, cuida da operação depois da entrega, <b>conectando investidores</b> e moradores por <b>meio de tecnologia e serviços</b>.
+        </h2>
+
+        <!-- Para quem investe: texto esquerda, foto direita -->
+        <article class="housi__bloco housi__bloco--investe">
+          <div class="housi__texto">
+            <h3 class="housi__titulo">Para <span class="housi__rosa">quem investe</span>:<br>do endereço certo<br>à <b>gestão completa</b>.</h3>
+            <p class="housi__corpo">A <b>FAJ Invest</b> entrega o studio. A partir daí, a <b>Housi</b> assume a <b>gestão profissional</b>: da divulgação e definição dos <b>valores de locação à administração de reservas</b>, contratos, pagamentos, limpeza e manutenção. O <b>investidor</b> aproveita as <b>oportunidades</b> do <b>mercado de locação</b> sem precisar cuidar pessoalmente de cada detalhe.</p>
+          </div>
+          <figure class="housi__midia">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/acesso-comercial-01.webp 640w,
+                              assets/img/webp/1280/acesso-comercial-01.webp 1280w,
+                              assets/img/webp/1920/acesso-comercial-01.webp 1920w"
+                      sizes="(min-width: 900px) 55vw, 100vw">
+              <img class="housi__imagem"
+                   src="assets/img/acesso-comercial-01.jpg"
+                   alt="Entrada do térreo do SoHo Smart à noite, com o lobby iluminado"
+                   loading="lazy" width="2560" height="1434">
+            </picture>
+          </figure>
+        </article>
+
+        <!-- Para quem mora: foto esquerda, texto direita (alinhado à direita no desktop) -->
+        <article class="housi__bloco housi__bloco--mora">
+          <div class="housi__texto">
+            <h3 class="housi__titulo">Para <span class="housi__rosa">quem mora</span>:<br>mais <b>liberdade</b>,<br>menos burocracia.</h3>
+            <p class="housi__corpo"><b>Studios prontos para morar</b>, com opções de estadias curtas ou longas, contratação digital e <b>serviços que facilitam o dia a dia</b>. Uma <b>moradia flexível</b>, ideal para <b>estudantes</b>, residentes e profissionais que <b>buscam praticidade</b>, conforto e liberdade para <b>viver no próprio ritmo</b>.</p>
+          </div>
+          <figure class="housi__midia">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/acesso-comercial-02.webp 640w,
+                              assets/img/webp/1280/acesso-comercial-02.webp 1280w,
+                              assets/img/webp/1920/acesso-comercial-02.webp 1920w"
+                      sizes="(min-width: 900px) 55vw, 100vw">
+              <img class="housi__imagem"
+                   src="assets/img/acesso-comercial-02.jpg"
+                   alt="Galeria comercial coberta do SoHo Smart com pessoas e um café"
+                   loading="lazy" width="2560" height="1434">
+            </picture>
+          </figure>
+        </article>
+
+        <!-- Botão rosa centralizado. Ativado por js/modulos/housi.js
+             quando config.URL_PAGINA_HOUSI estiver preenchida. -->
+        <div class="housi__acoes">
+          <a class="btn btn--housi housi__cta" data-housi-cta href="#" hidden>
+            <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
+            Entenda essa parceria
+          </a>
+        </div>
+
+      </div>
+      <span class="housi__rephen" aria-hidden="true">SMART</span>
+    </section>
+
+
+    <!-- ============================ LOCALIZAÇÃO ============================
+         Layout do book de vendas (Página 3): coluna preta à esquerda com
+         texto editorial, foto aérea com rótulos já queimados na imagem à
+         direita, e barra branca com os "Pontos próximos" na base. -->
+    <section id="localizacao" class="localizacao" aria-labelledby="localizacao-titulo">
+
+      <div class="localizacao__principal">
+
+        <aside class="localizacao__coluna">
+          <img class="localizacao__logo"
+               src="assets/logos/soho-smart-branco.png"
+               alt="SoHo Smart" width="160" height="56">
+
+          <h2 class="localizacao__titulo" id="localizacao-titulo">
+            A <b>poucos</b><br>
+            <b>passos</b><br>
+            do que <i>move</i><br>
+            a região.
+          </h2>
+
+          <p class="localizacao__cidade">CATANDUVA-SP</p>
+          <p class="localizacao__endereco">RUA <b>MOGI GUAÇU</b> · JD. <b>SANTA HELENA</b> · REGIÃO <b>SUDESTE</b></p>
+
+          <p class="localizacao__texto">O <b>SoHo Smart</b> está <b>em frente à FAMECA</b>, a uma travessia de distância. De carro, chega-se em <b>poucos minutos ao Centro</b>, a <b>supermercado e farmácia</b> e aos principais acessos da cidade, como a <b>Av. Eng. Nelson Machado</b> e a Rodovia <b>Washington Luís</b>.</p>
+
+          <p class="localizacao__texto">Uma <b>localização estratégica</b>, que une a <b>conveniência do dia a dia à conexão</b> com toda a região, fatores que fortalecem a <b>atratividade do imóvel</b> para locação.</p>
+
+          <p class="localizacao__creditos">LOCALIZAÇÃO — SOHO SMART BY <b>FAJinvest</b></p>
+        </aside>
+
+        <figure class="localizacao__mapa">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/webp/640/mapa-soho-smart.webp 640w,
+                            assets/img/webp/1280/mapa-soho-smart.webp 1280w,
+                            assets/img/webp/1920/mapa-soho-smart.webp 1920w"
+                    sizes="(min-width: 900px) 66vw, 100vw">
+            <img src="assets/img/mapa-soho-smart.png"
+                 alt="Vista aérea da região Sudeste de Catanduva com o SoHo Smart no centro, FAMECA e Hospital Emílio Carlos ao lado, e pontos de referência marcados: Rodovia Washington Luís, Avenida Eng. Nelson Machado, Supermercado, Centro e Garden Shopping"
+                 loading="lazy" width="1920" height="1081">
+          </picture>
+        </figure>
+      </div>
+
+      <!-- Barra branca inferior com os Pontos próximos em pills -->
+      <div class="localizacao__pontos">
+        <div class="pontos">
+          <div class="pontos__titulo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="pontos__pin">
+              <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span>Pontos <b>próximos</b></span>
+          </div>
+          <ul class="pontos__lista">
+            <li class="pontos__item"><span class="pontos__nome">FAMECA</span><span class="pontos__sep">·</span><span class="pontos__tempo">1 min</span></li>
+            <li class="pontos__item"><span class="pontos__nome">Av. Eng. Nelson Machado</span><span class="pontos__sep">·</span><span class="pontos__tempo">4 min</span></li>
+            <li class="pontos__item"><span class="pontos__nome">Centro Catanduva</span><span class="pontos__sep">·</span><span class="pontos__tempo">5 min</span></li>
+            <li class="pontos__item"><span class="pontos__nome">Supermercado</span><span class="pontos__sep">·</span><span class="pontos__tempo">3 min</span></li>
+            <li class="pontos__item"><span class="pontos__nome">Rodovia Washington Luís</span><span class="pontos__sep">·</span><span class="pontos__tempo">9 min</span></li>
+            <li class="pontos__item"><span class="pontos__nome">Garden Shopping</span><span class="pontos__sep">·</span><span class="pontos__tempo">8 min</span></li>
+          </ul>
+        </div>
+        <a class="btn btn--principal localizacao__cta"
+           href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Mogi+Gua%C3%A7u%2C+Jardim+Santa+Helena%2C+Catanduva+-+SP"
+           target="_blank"
+           rel="noopener noreferrer">
+          <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
+          Ver no Google Maps
+        </a>
+      </div>
+
     </section>
 
     <!-- ============================ LAZER E FACILITIES (única faixa escura) ============================ -->
