@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# [FALTA: confirmar domínio] — atualize a URL do sitemap abaixo quando for ao ar.
+Sitemap: https://www.sohosmart.com.br/sitemap.xml

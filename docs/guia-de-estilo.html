@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia de estilo · SoHo Smart</title>
+  <meta name="description" content="Design system do site conceito do SoHo Smart em uso: cores, tipografia, componentes e recursos gráficos.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    /* Estilos locais do guia — não vão para o site final */
+    .guia {
+      display: grid;
+      gap: var(--sp-128);
+      padding-block: var(--sp-96) var(--sp-128);
+    }
+    .guia__topo {
+      display: grid;
+      gap: var(--sp-24);
+      padding-top: var(--sp-48);
+    }
+    .guia__numero {
+      font-size: var(--fs-caption);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      color: var(--c-neutral-grey);
+    }
+    .guia__titulo {
+      font-size: var(--fs-display-l);
+      font-weight: var(--fw-medium);
+      letter-spacing: var(--ls-tight);
+      line-height: var(--lh-titulo);
+    }
+    .guia__sub {
+      font-size: var(--fs-h2-texto);
+      max-width: 22ch;
+      color: var(--c-light-black);
+      font-weight: var(--fw-light);
+    }
+
+    .secao { display: grid; gap: var(--sp-48); }
+    .secao__cabecalho {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--sp-32);
+      align-items: baseline;
+      padding-bottom: var(--sp-16);
+      border-bottom: var(--linha-forte);
+    }
+    .secao__numero {
+      font-family: var(--font-texto);
+      font-weight: var(--fw-medium);
+      font-size: var(--fs-caption);
+      letter-spacing: var(--ls-wide);
+      color: var(--c-neutral-grey);
+    }
+    .secao__titulo {
+      font-size: var(--fs-h2-texto);
+      font-weight: var(--fw-medium);
+    }
+    .secao__descricao {
+      grid-column: 2;
+      font-size: var(--fs-body);
+      color: var(--c-light-black);
+      max-width: 60ch;
+    }
+
+    /* ---- Cores ---- */
+    .cores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--sp-24);
+    }
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--c-line);
+    }
+    .swatch__amostra {
+      aspect-ratio: 4 / 3;
+    }
+    .swatch__info {
+      display: grid;
+      gap: var(--sp-4);
+      padding: var(--sp-16) var(--sp-24) var(--sp-24);
+      background: var(--c-white);
+    }
+    .swatch__nome { font-weight: var(--fw-semibold); }
+    .swatch__hex {
+      font-size: var(--fs-caption);
+      color: var(--c-light-black);
+      font-variant-numeric: tabular-nums;
+    }
+    .swatch__token {
+      font-size: var(--fs-pequeno);
+      color: var(--c-neutral-grey);
+    }
+    .swatch--contorno .swatch__amostra { border-bottom: 1px solid var(--c-line); }
+
+    /* ---- Tipografia ---- */
+    .tipo {
+      display: grid;
+      gap: var(--sp-64);
+    }
+    .tipo__exemplo {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-16);
+      padding-bottom: var(--sp-32);
+      border-bottom: var(--linha-fina);
+    }
+    .tipo__exemplo:last-child { border-bottom: 0; padding-bottom: 0; }
+    .tipo__amostra { color: var(--c-black-hole); }
+    .tipo__meta {
+      font-size: var(--fs-pequeno);
+      color: var(--c-neutral-grey);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+    .tipo-sg-display-l { font-size: var(--fs-display-l); font-weight: var(--fw-medium); line-height: var(--lh-titulo); letter-spacing: var(--ls-tight); }
+    .tipo-sg-display-m { font-size: var(--fs-display-m); font-weight: var(--fw-medium); line-height: var(--lh-titulo); letter-spacing: var(--ls-tight); }
+    .tipo-sg-display-s { font-size: var(--fs-display-s); font-weight: var(--fw-medium); line-height: var(--lh-titulo); letter-spacing: var(--ls-tight); }
+
+    .tipo-sg-h2 { font-size: var(--fs-h2-texto); font-weight: var(--fw-medium); line-height: var(--lh-titulo); letter-spacing: var(--ls-tight); }
+    .tipo-sg-h3 { font-size: var(--fs-h3);       font-weight: var(--fw-medium); line-height: var(--lh-titulo); letter-spacing: var(--ls-tight); }
+    .tipo-sg-h4 { font-size: var(--fs-h4);       font-weight: var(--fw-medium); line-height: var(--lh-titulo); letter-spacing: var(--ls-tight); }
+    .tipo-sg-corpo { font-size: var(--fs-body); line-height: var(--lh-corpo); max-width: 60ch; }
+
+    /* ---- Faixa de dados ---- */
+    .dados-faixa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--sp-48);
+      padding-block: var(--sp-48);
+      border-top: var(--linha-forte);
+      border-bottom: var(--linha-forte);
+    }
+
+    /* ---- Botões e campos ---- */
+    .linha-exemplos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-16);
+      align-items: center;
+    }
+    .form-exemplo {
+      display: grid;
+      gap: var(--sp-24);
+      max-width: 520px;
+      padding: var(--sp-32);
+      background: var(--c-white);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-card);
+    }
+
+    /* ---- Cards ---- */
+    .cards-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--sp-24);
+    }
+    .card-demo__icone {
+      width: 40px;
+      height: 40px;
+      color: var(--c-black-hole);
+      margin-bottom: var(--sp-24);
+    }
+    .card-demo__titulo {
+      font-size: var(--fs-h4);
+      font-weight: var(--fw-medium);
+      margin-bottom: var(--sp-12);
+    }
+    .card-demo__texto {
+      font-size: var(--fs-caption);
+      color: var(--c-light-black);
+      max-width: none;
+    }
+
+    /* ---- Linhas finas ---- */
+    .linhas-demo {
+      display: grid;
+      gap: var(--sp-24);
+    }
+    .linhas-demo__tabela {
+      border-top: var(--linha-forte);
+      border-bottom: var(--linha-forte);
+    }
+    .linhas-demo__linha {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--sp-24);
+      padding-block: var(--sp-16);
+      border-top: var(--linha-fina);
+    }
+    .linhas-demo__linha:first-child { border-top: 0; }
+    .linhas-demo__rotulo { color: var(--c-light-black); }
+    .linhas-demo__valor { font-weight: var(--fw-semibold); }
+
+    /* ---- Halftone ---- */
+    .halftone-demo {
+      position: relative;
+      padding: var(--sp-96) var(--sp-48);
+      background: var(--c-white);
+      border: 1px solid var(--c-line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .halftone-demo__padrao {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: var(--c-neutral-grey);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .halftone-demo__conteudo {
+      position: relative;
+      z-index: 1;
+      max-width: 36ch;
+    }
+    .halftone-demo__conteudo h3 {
+      font-family: var(--font-texto);
+      font-weight: var(--fw-medium);
+      font-size: var(--fs-display-m);
+      letter-spacing: var(--ls-tight);
+      line-height: var(--lh-titulo);
+      margin-bottom: var(--sp-16);
+    }
+
+    /* ---- Recortes ---- */
+    .recortes-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--sp-24);
+    }
+    .recortes-grade img {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      object-fit: cover;
+    }
+    .recorte-legenda {
+      margin-top: var(--sp-12);
+      font-size: var(--fs-pequeno);
+      color: var(--c-neutral-grey);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+    }
+
+    /* ---- Logos ---- */
+    .logos-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--sp-24);
+    }
+    .logo-palco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-48);
+      border-radius: var(--radius-card);
+    }
+    .logo-palco--claro { background: var(--c-white); border: 1px solid var(--c-line); }
+    .logo-palco--escuro { background: var(--c-black-hole); }
+    .logo-palco img { max-width: 70%; max-height: 72px; width: auto; height: auto; }
+
+    @media (max-width: 767px) {
+      .secao__cabecalho {
+        grid-template-columns: 1fr;
+        gap: var(--sp-8);
+      }
+      .secao__descricao { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container guia" id="conteudo">
+
+    <header class="guia__topo">
+      <div class="guia__numero">SoHo Smart · Design system v1.0</div>
+      <h1 class="guia__titulo">Guia de estilo</h1>
+      <p class="guia__sub">A marca em uso, para aprovar antes de entrar em cada seção do site.</p>
+    </header>
+
+    <!-- 01 · CORES -->
+    <section class="secao" id="cores">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">01</div>
+        <h2 class="secao__titulo">Cores</h2>
+        <p class="secao__descricao">
+          Paleta monocromática do manual. Fundo do site é <strong>Wild Sand White</strong>; superfícies (cards, formulário) são <strong>brancas</strong>. Neutral Grey só em linhas, ícones e texto grande — nunca em corpo de texto.
+        </p>
+      </header>
+
+      <div class="cores">
+        <div class="swatch">
+          <div class="swatch__amostra" style="background: var(--c-black-hole);"></div>
+          <div class="swatch__info">
+            <div class="swatch__nome">Black Hole</div>
+            <div class="swatch__hex">#050505</div>
+            <div class="swatch__token">--c-black-hole</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__amostra" style="background: var(--c-light-black);"></div>
+          <div class="swatch__info">
+            <div class="swatch__nome">Light Black</div>
+            <div class="swatch__hex">#2B2C2D</div>
+            <div class="swatch__token">--c-light-black</div>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch__amostra" style="background: var(--c-neutral-grey);"></div>
+          <div class="swatch__info">
+            <div class="swatch__nome">Neutral Grey</div>
+            <div class="swatch__hex">#828282</div>
+            <div class="swatch__token">--c-neutral-grey</div>
+          </div>
+        </div>
+
+        <div class="swatch swatch--contorno">
+          <div class="swatch__amostra" style="background: var(--c-wild-sand);"></div>
+          <div class="swatch__info">
+            <div class="swatch__nome">Wild Sand White</div>
+            <div class="swatch__hex">#F4F4F4</div>
+            <div class="swatch__token">--c-wild-sand</div>
+          </div>
+        </div>
+
+        <div class="swatch swatch--contorno">
+          <div class="swatch__amostra" style="background: var(--c-white);"></div>
+          <div class="swatch__info">
+            <div class="swatch__nome">Branco</div>
+            <div class="swatch__hex">#FFFFFF</div>
+            <div class="swatch__token">--c-white</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · TIPOGRAFIA -->
+    <section class="secao" id="tipografia">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">02</div>
+        <h2 class="secao__titulo">Tipografia</h2>
+        <p class="secao__descricao">
+          <strong>Space Grotesk</strong> em todos os pesos e tamanhos — da palavra de impacto do hero ao corpo do texto, passando por títulos e números. Corpo de texto parte de 18px no desktop para público 40+, no máximo 70 caracteres por linha.
+        </p>
+      </header>
+
+      <div class="tipo">
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Medium · display L · --fs-display-l</div>
+          <div class="tipo__amostra tipo-sg-display-l">SoHo Smart</div>
+        </div>
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Medium · display M · --fs-display-m</div>
+          <div class="tipo__amostra tipo-sg-display-m">Localização</div>
+        </div>
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Medium · display S · --fs-display-s</div>
+          <div class="tipo__amostra tipo-sg-display-s">Por que investir?</div>
+        </div>
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Medium · H2 informativo · --fs-h2-texto</div>
+          <div class="tipo__amostra tipo-sg-h2">Faça seu cadastro e saia na frente!</div>
+        </div>
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Medium · H3 · --fs-h3</div>
+          <div class="tipo__amostra tipo-sg-h3">Studios inteligentes e lazer completo</div>
+        </div>
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Medium · H4 · --fs-h4</div>
+          <div class="tipo__amostra tipo-sg-h4">Área do terreno</div>
+        </div>
+        <div class="tipo__exemplo">
+          <div class="tipo__meta">Space Grotesk Regular · corpo · --fs-body (17→18px, entrelinha 1.6)</div>
+          <p class="tipo__amostra tipo-sg-corpo">Ao lado da FAMECA, o projeto reúne studios funcionais com sacada e cozinha integrada, em uma localização estratégica para investir. Com lazer completo no térreo e rooftop com coworking, academia, espaço gourmet, espaço beleza e lavanderia compartilhada, o SoHo Smart apresenta um novo jeito de morar e investir em Catanduva.</p>
+        </div>
+      </div>
+
+      <div class="dados-faixa">
+        <div class="dado">
+          <div class="dado__numero">418</div>
+          <div class="dado__rotulo">unidades</div>
+        </div>
+        <div class="dado">
+          <div class="dado__numero">26,82<span style="font-size: 0.5em; margin-left: 0.2em;">a 27,49&nbsp;m²</span></div>
+          <div class="dado__rotulo">studios</div>
+        </div>
+        <div class="dado">
+          <div class="dado__numero">1&nbsp;min</div>
+          <div class="dado__rotulo">da FAMECA</div>
+        </div>
+        <div class="dado">
+          <div class="dado__numero" style="font-size: clamp(2rem, 3vw + 1rem, 3rem);">Rooftop</div>
+          <div class="dado__rotulo">com coworking e academia</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · BOTÕES -->
+    <section class="secao" id="botoes">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">03</div>
+        <h2 class="secao__titulo">Botões</h2>
+        <p class="secao__descricao">
+          Altura mínima 52px no desktop e 48px no celular. Texto claro, sem depender de ícone. Botão principal aparece sempre que o cadastro estiver a uma ação.
+        </p>
+      </header>
+
+      <div class="linha-exemplos">
+        <button type="button" class="btn btn--principal">Quero me cadastrar</button>
+        <button type="button" class="btn btn--secundario">Ver no Google Maps</button>
+        <button type="button" class="btn btn--principal" disabled style="opacity: .5; cursor: not-allowed;">Enviando...</button>
+      </div>
+    </section>
+
+    <!-- 04 · CAMPOS -->
+    <section class="secao" id="campos">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">04</div>
+        <h2 class="secao__titulo">Campos de formulário</h2>
+        <p class="secao__descricao">
+          Rótulo <em>sempre</em> visível acima do campo (não só placeholder). Altura 56px, borda visível, foco com anel. Mensagens de erro em texto, não em cor.
+        </p>
+      </header>
+
+      <form class="form-exemplo" onsubmit="event.preventDefault();">
+        <div class="campo">
+          <label class="campo__rotulo" for="nome-demo">Nome</label>
+          <input class="campo__entrada" id="nome-demo" type="text" placeholder="Seu nome" autocomplete="name">
+        </div>
+        <div class="campo">
+          <label class="campo__rotulo" for="whats-demo">WhatsApp</label>
+          <input class="campo__entrada" id="whats-demo" type="tel" placeholder="(00) 00000-0000" autocomplete="tel">
+        </div>
+        <div class="campo campo--erro">
+          <label class="campo__rotulo" for="email-demo">E-mail</label>
+          <input class="campo__entrada" id="email-demo" type="email" value="email_invalido" autocomplete="email">
+          <p class="campo__erro">Informe um e-mail válido.</p>
+        </div>
+        <label class="campo__consentimento">
+          <input type="checkbox">
+          <span>Autorizo a FAJ Empreendimentos a entrar em contato comigo sobre o SoHo Smart, conforme a Política de Privacidade.</span>
+        </label>
+        <button type="submit" class="btn btn--principal">Enviar cadastro</button>
+      </form>
+    </section>
+
+    <!-- 05 · CARDS -->
+    <section class="secao" id="cards">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">05</div>
+        <h2 class="secao__titulo">Cards de "Por que investir"</h2>
+        <p class="secao__descricao">
+          Ícones de linha fina em SVG próprio, à frente do título. Sem círculo de fundo, sem sombra grande, sem decoração extra.
+        </p>
+      </header>
+
+      <div class="cards-grade">
+        <article class="card">
+          <!-- Ícone: pin -->
+          <svg class="card-demo__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <h3 class="card-demo__titulo">Localização estratégica</h3>
+          <p class="card-demo__texto">Em frente à FAMECA, Faculdade de Medicina de Catanduva, o SoHo Smart está em uma região conectada à rotina de estudantes e profissionais da saúde.</p>
+        </article>
+
+        <article class="card">
+          <!-- Ícone: tendência -->
+          <svg class="card-demo__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M15 7h6v6"/>
+          </svg>
+          <h3 class="card-demo__titulo">Potencial de demanda por locação</h3>
+          <p class="card-demo__texto">A proximidade com a faculdade cria oportunidades para atender estudantes, residentes e profissionais da saúde.</p>
+        </article>
+
+        <article class="card">
+          <!-- Ícone: chave -->
+          <svg class="card-demo__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="15" r="4"/>
+            <path d="M11 12l9-9"/>
+            <path d="M16 7l3 3"/>
+          </svg>
+          <h3 class="card-demo__titulo">Praticidade com a Housi</h3>
+          <p class="card-demo__texto">A parceria com a Housi oferece soluções para facilitar a gestão da locação.</p>
+        </article>
+
+        <article class="card">
+          <!-- Ícone: planta -->
+          <svg class="card-demo__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="1"/>
+            <path d="M3 10h8M11 3v18"/>
+          </svg>
+          <h3 class="card-demo__titulo">Studios inteligentes e lazer completo</h3>
+          <p class="card-demo__texto">Plantas compactas e funcionais, com sacada e cozinha integrada, além de espaços compartilhados.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 · LINHAS -->
+    <section class="secao" id="linhas">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">06</div>
+        <h2 class="secao__titulo">Linhas finas</h2>
+        <p class="secao__descricao">
+          1px, cinza baixa opacidade — organizam ficha técnica, listas e seções. Nunca uma borda "cheia" ao redor do conteúdo.
+        </p>
+      </header>
+
+      <div class="linhas-demo">
+        <div class="linhas-demo__tabela">
+          <div class="linhas-demo__linha">
+            <div class="linhas-demo__rotulo">Área do terreno</div>
+            <div class="linhas-demo__valor">3.928,50 m²</div>
+          </div>
+          <div class="linhas-demo__linha">
+            <div class="linhas-demo__rotulo">Tipologia</div>
+            <div class="linhas-demo__valor">Studios Residenciais</div>
+          </div>
+          <div class="linhas-demo__linha">
+            <div class="linhas-demo__rotulo">Número total de unidades</div>
+            <div class="linhas-demo__valor">418 unidades</div>
+          </div>
+          <div class="linhas-demo__linha">
+            <div class="linhas-demo__rotulo">Quantidade de torres</div>
+            <div class="linhas-demo__valor">1 torre</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · PADRÃO DE PONTOS -->
+    <section class="secao" id="pontos">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">07</div>
+        <h2 class="secao__titulo">Padrão de pontos</h2>
+        <p class="secao__descricao">
+          Halftone em onda — inspirado nos recursos gráficos do manual. Fundo gráfico, nunca atrás de texto que precise ser lido. Use com parcimônia: hero e, no máximo, uma outra seção.
+        </p>
+      </header>
+
+      <div class="halftone-demo">
+        <img class="halftone-demo__padrao" src="assets/padrao-pontos.svg" alt="" aria-hidden="true">
+        <div class="halftone-demo__conteudo">
+          <h3>Seu novo investimento onde tudo <strong>acontece.</strong></h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · RECORTES -->
+    <section class="secao" id="recortes">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">08</div>
+        <h2 class="secao__titulo">Recortes de imagem</h2>
+        <p class="secao__descricao">
+          Cantos arredondados assimétricos, inspirados nos blocos da paleta do manual. Três formas prontas — use com moderação, sempre com o conteúdo principal respeitado.
+        </p>
+      </header>
+
+      <div class="recortes-grade">
+        <figure>
+          <span class="recorte recorte--a">
+            <img src="assets/img/render-fachada.jpeg" alt="Render da fachada do SoHo Smart">
+          </span>
+          <figcaption class="recorte-legenda">Recorte A · --recorte-a</figcaption>
+        </figure>
+        <figure>
+          <span class="recorte recorte--b">
+            <img src="assets/img/render-entrada.jpeg" alt="Render da entrada do SoHo Smart ao pôr do sol">
+          </span>
+          <figcaption class="recorte-legenda">Recorte B · --recorte-b</figcaption>
+        </figure>
+        <figure>
+          <span class="recorte recorte--c">
+            <img src="assets/img/render-piscina.jpeg" alt="Render da piscina do SoHo Smart">
+          </span>
+          <figcaption class="recorte-legenda">Recorte C · --recorte-c</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 09 · LOGOS -->
+    <section class="secao" id="logos">
+      <header class="secao__cabecalho">
+        <div class="secao__numero">09</div>
+        <h2 class="secao__titulo">Logos em uso</h2>
+        <p class="secao__descricao">
+          SoHo Smart em versão preta sobre fundo claro e branca sobre imagem/escuro. FAJ Empreendimentos aparece no hero (<em>by FAJ Empreendimentos</em>), equipe e rodapé. FAJ Invest aparece no rodapé.
+        </p>
+      </header>
+
+      <div class="logos-grade">
+        <div class="logo-palco logo-palco--claro">
+          <img src="assets/logos/soho-smart-preto.png" alt="SoHo Smart">
+        </div>
+        <div class="logo-palco logo-palco--escuro">
+          <img src="assets/logos/soho-smart-branco.png" alt="SoHo Smart">
+        </div>
+        <div class="logo-palco logo-palco--claro">
+          <img src="assets/logos/faj-empreendimentos-preto.png" alt="FAJ Empreendimentos">
+        </div>
+        <div class="logo-palco logo-palco--escuro">
+          <img src="assets/logos/faj-empreendimentos-branco.png" alt="FAJ Empreendimentos">
+        </div>
+        <div class="logo-palco logo-palco--claro">
+          <img src="assets/logos/faj-invest-preto.png" alt="FAJ Invest">
+        </div>
+        <div class="logo-palco logo-palco--escuro">
+          <img src="assets/logos/faj-invest-branco.png" alt="FAJ Invest">
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

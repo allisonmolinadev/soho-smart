@@ -1,0 +1,13 @@
+{
+  "name": "site-soho-smart",
+  "version": "1.0.0",
+  "description": "Site conceito do SoHo Smart (FAJ Invest) em Catanduva-SP.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "imagens": "node scripts/gerar-imagens.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.0"
+  }
+}
