@@ -31,8 +31,23 @@
   padding-block: var(--sp-16);
 }
 
-/* Logo: sempre branco (hero é preto, cabeçalho rolado também é preto) */
-.cabecalho__logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+/* Logo: sempre branco. Sobre a hero fica oculto (porque o logo grande
+   está na própria composição da hero); aparece só quando o cabeçalho
+   fica sólido ao rolar além da hero. */
+.cabecalho__logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-media);
+  pointer-events: none;
+}
+.cabecalho--solido .cabecalho__logo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 .cabecalho__logo-img { height: 32px; width: auto; display: block; }
 
 /* Navegação desktop — Light, fs-caption (15px) como no layout do PDF.
@@ -186,21 +201,35 @@
 }
 .menu-mobile__cta { width: 100%; }
 
-/* ---------- Hero — foto full-screen com degradê preto pela ESQUERDA ----------
-   Conforme o layout: torre ao pôr do sol à direita, degradê preto
-   cobrindo ~50% da largura pela esquerda, menu + frase + botão
-   sobre a parte escura. "SMART" vertical em Rephen colado na borda
-   esquerda. */
+/* ---------- Hero — composição do layout _layout/Hero-Site-SoHo-Smart.png
+   Desktop (≥1280px): aspect-ratio 12/5 (1920×800), torre à direita,
+   degradê preto pela esquerda, padrão de pontos à esquerda, bloco
+   central com logos FAJ + SoHo Smart + linha + "Studios Residenciais"
+   centralizado em uma coluna de ~15% a ~60% da largura. "SMART"
+   em Rephen vertical no canto direito, cortado pelo topo e pela
+   borda direita.
+   Mobile/tablet (<1024px): hero ocupa 100svh com foto centralizada,
+   degradê vindo de baixo, bloco empilhado na metade inferior. */
 .hero {
   position: relative;
-  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: center;
+  justify-content: center;
   color: var(--c-white);
   overflow: clip;
   background: var(--c-black-hole);
 }
+@media (min-width: 1280px) {
+  .hero {
+    min-height: 0;
+    aspect-ratio: 12 / 5;
+    min-height: 560px;
+    align-items: center;
+  }
+}
+
+/* Foto da torre */
 .hero__foto { position: absolute; inset: 0; z-index: 0; }
 .hero__foto img {
   width: 100%;
@@ -208,108 +237,210 @@
   object-fit: cover;
   object-position: center center;
 }
-/* Degradê preto da esquerda: sólido na borda, suave até metade.
-   No topo cobre o cabeçalho; na base um reforço pro botão ficar legível. */
+@media (min-width: 1280px) {
+  /* No desktop a torre fica à direita (~62% a ~85% da largura).
+     Empurra a imagem para que a torre caia na faixa certa. */
+  .hero__foto img { object-position: 72% center; }
+}
+
+/* Degradê preto da esquerda (desktop) / de baixo (mobile+tablet). */
 .hero__overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background:
-    linear-gradient(90deg,
-      rgba(4,5,6,0.95) 0%,
-      rgba(4,5,6,0.90) 25%,
-      rgba(4,5,6,0.60) 42%,
-      rgba(4,5,6,0.20) 55%,
-      rgba(4,5,6,0) 70%),
+    linear-gradient(180deg,
+      rgba(4,5,6,0) 20%,
+      rgba(4,5,6,0.45) 50%,
+      rgba(4,5,6,0.95) 100%),
     linear-gradient(180deg,
       rgba(4,5,6,0.35) 0%,
-      rgba(4,5,6,0) 20%);
-  pointer-events: none;
+      rgba(4,5,6,0) 15%);
+}
+@media (min-width: 1280px) {
+  .hero__overlay {
+    background:
+      linear-gradient(90deg,
+        rgba(4,5,6,1)    0%,
+        rgba(4,5,6,1)    30%,
+        rgba(4,5,6,0.70) 45%,
+        rgba(4,5,6,0.25) 55%,
+        rgba(4,5,6,0)    62%),
+      linear-gradient(180deg,
+        rgba(4,5,6,0.35) 0%,
+        rgba(4,5,6,0) 18%);
+  }
 }
 
-/* "SMART" vertical em Rephen, branco, colado na borda esquerda. */
-.hero__rephen-vertical {
+/* Padrão de pontos em onda (halftone) sobre o preto, à esquerda.
+   SVG usado como background-image em cinza/branco com baixa opacidade.
+   Mobile/tablet: só a faixa inferior; desktop: faixa esquerda inteira. */
+.hero__pontos {
   position: absolute;
   z-index: 2;
-  left: clamp(-8px, 0.5vw, 8px);
-  top: 50%;
-  transform: translateY(-50%) rotate(180deg);
+  pointer-events: none;
+  background-image: url("../assets/padrao-pontos.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: left center;
+  color: var(--c-neutral-grey);
+  /* mobile: faixa inferior, suave */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  opacity: 0.12;
+}
+@media (min-width: 1024px) {
+  .hero__pontos {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: clamp(260px, 32%, 560px);
+    height: 100%;
+    opacity: 0.18;
+    background-size: 100% 100%;
+    background-position: left top;
+  }
+}
+
+/* "SMART" vertical em Rephen, branco 85% opacidade, sai pela borda
+   direita e pelo topo (clip da seção garante o corte). */
+.hero__smart {
+  position: absolute;
+  z-index: 2;
+  top: -8vh;
+  right: clamp(-10vw, -4vw, 0px);
+  transform: rotate(180deg);
   writing-mode: vertical-rl;
   font-family: var(--font-decorativa);
   color: var(--c-white);
-  font-size: clamp(7rem, 20vh, 20rem);
+  font-size: clamp(5rem, 18vw, 22rem);
   line-height: 0.82;
   letter-spacing: -0.04em;
+  opacity: 0.85;
   user-select: none;
   pointer-events: none;
 }
+@media (max-width: 1023px) {
+  .hero__smart {
+    top: auto;
+    bottom: 48%;
+    right: -2vw;
+    font-size: clamp(3rem, 12vw, 7rem);
+    opacity: 0.6;
+  }
+}
 
+/* Bloco central: coluna estreita centralizada sobre a faixa esquerda
+   escura. No desktop fica alinhada ao centro de ~15%–60% da largura. */
 .hero__conteudo {
   position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-32);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
   width: 100%;
-  padding-block: var(--sp-128);
+  padding-block: clamp(5rem, 10vh, 8rem) clamp(3rem, 8vh, 5rem);
+  text-align: center;
 }
-
-/* Título do hero: Light + SemiBold, entrelinha 0.95, até 120px */
-.hero__titulo {
-  margin: 0;
-  font-family: var(--font-texto);
-  font-weight: var(--fw-light);
-  font-size: var(--fs-hero-titulo);
-  line-height: var(--lh-hero);
-  letter-spacing: var(--ls-manchete);
-  color: var(--c-white);
-  max-width: 14ch;
-}
-.hero__titulo b,
-.hero__titulo strong { font-weight: var(--fw-semibold); }
-
-/* Logo SoHo Smart invisível pra SEO (o H1 real é o título acima
-   via visualmente-oculto; o logo gráfico fica no cabeçalho) */
-
-.hero__cta { margin-top: var(--sp-8); }
-
-/* --- Mobile: foto full-bleed, degradê vindo de BAIXO ---
-   O layout é só desktop; a adaptação mobile é documentada no brief. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .hero { align-items: flex-end; }
-  .hero__overlay {
-    background:
-      linear-gradient(180deg,
-        rgba(4,5,6,0) 20%,
-        rgba(4,5,6,0.45) 50%,
-        rgba(4,5,6,0.95) 100%),
-      linear-gradient(180deg,
-        rgba(4,5,6,0.35) 0%,
-        rgba(4,5,6,0) 15%);
-  }
   .hero__conteudo {
-    padding-block: var(--sp-128) var(--sp-96);
-    gap: var(--sp-24);
+    padding-block: var(--sp-128) var(--sp-64);
+    gap: var(--sp-16);
   }
-  .hero__titulo { max-width: 100%; }
-  .hero__rephen-vertical {
-    font-size: 14vh;
-    opacity: 0.35;
+}
+@media (min-width: 1280px) {
+  .hero__conteudo {
+    /* coluna centralizada em ~37% da viewport (ponto médio entre 15% e 60%) */
+    max-width: 48%;
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: clamp(2rem, 6vw, 6rem);
+    padding-right: 0;
   }
 }
 
-/* Animação sutil de entrada do hero (desliga com reduced-motion) */
+/* Linha 1: parceiros (FAJ Empreendimentos + FAJ Invest) */
+.hero__parceiros {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero__parceiro {
+  display: block;
+  width: auto;
+  height: clamp(20px, 2vw, 38px);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+/* Linha 2: logo SoHo Smart em branco, versão horizontal
+   ("SoHo" grande + "SMART" ao lado). */
+.hero__logo {
+  display: block;
+  width: 100%;
+  max-width: min(85vw, 730px);
+  height: auto;
+  margin-block: clamp(0.5rem, 1.5vw, 1.5rem);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Linha 3: linha fina branca centralizada */
+.hero__divisor {
+  display: block;
+  width: clamp(80px, 10vw, 160px);
+  height: 2px;
+  background: var(--c-white);
+  opacity: 0.9;
+  margin-block: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+/* Linha 4: "O Studios Residenciais" */
+.hero__assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.5rem, 0.8vw, 0.9rem);
+  margin: 0;
+  color: var(--c-white);
+  font-family: var(--font-texto);
+  font-size: clamp(1.5rem, 1.6vw + 0.75rem, 3rem);   /* 24 → 48 */
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.hero__circulo {
+  display: block;
+  width: 1em;
+  height: 1em;
+  color: var(--c-white);
+  flex-shrink: 0;
+}
+.hero__studios {
+  font-weight: var(--fw-semibold);
+  font-style: italic;     /* Space Grotesk não tem itálico — oblíquo sintético */
+}
+.hero__residenciais {
+  font-weight: var(--fw-light);
+}
+
+/* Animação sutil de entrada (opacidade, em sequência curta) */
 .hero__conteudo > * {
   opacity: 0;
-  transform: translateY(14px);
-  animation: hero-sobe 800ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  transform: translateY(10px);
+  animation: hero-entra 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
-.hero__conteudo > *:nth-child(1) { animation-delay: 120ms; }
-.hero__conteudo > *:nth-child(2) { animation-delay: 240ms; }
-.hero__conteudo > *:nth-child(3) { animation-delay: 360ms; }
+.hero__conteudo > *:nth-child(1) { animation-delay: 100ms; }
+.hero__conteudo > *:nth-child(2) { animation-delay: 220ms; }
+.hero__conteudo > *:nth-child(3) { animation-delay: 340ms; }
+.hero__conteudo > *:nth-child(4) { animation-delay: 420ms; }
+.hero__conteudo > *:nth-child(5) { animation-delay: 500ms; }
 
-@keyframes hero-sobe { to { opacity: 1; transform: none; } }
+@keyframes hero-entra { to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__conteudo > * { animation: none; opacity: 1; transform: none; }
@@ -388,120 +519,6 @@
 .dado__numero--duplo {
   font-size: clamp(2rem, 2.8vw + 1rem, 3rem);
   line-height: 1.1;
-}
-
-/* =========================================================================
-   Mapa (seção Localização)
-   ========================================================================= */
-.mapa { margin: 0; }
-.mapa__palco {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--c-wild-sand);
-  margin: 0;
-  border: 1px solid var(--c-line);
-}
-.mapa__fundo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.mapa__marcador {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  color: var(--c-black-hole);
-}
-.mapa__marcador:focus-visible { outline: none; }
-
-.mapa__numero {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  background: var(--c-white);
-  color: var(--c-black-hole);
-  border: 1.5px solid var(--c-black-hole);
-  border-radius: 50%;
-  font-family: var(--font-texto);
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-semibold);
-  box-shadow: 0 2px 6px rgba(5, 5, 5, 0.18);
-  transition: transform var(--t-rapida), background var(--t-rapida), color var(--t-rapida);
-}
-.mapa__marcador:hover .mapa__numero,
-.mapa__marcador:focus-visible .mapa__numero,
-.mapa__marcador.destacado .mapa__numero {
-  background: var(--c-black-hole);
-  color: var(--c-white);
-  transform: scale(1.18);
-}
-
-.mapa__marcador--principal {
-  pointer-events: none;
-  z-index: 3;
-}
-.mapa__pin {
-  position: relative;
-  width: 18px;
-  height: 18px;
-  background: var(--c-black-hole);
-  border: 3px solid var(--c-white);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1.5px var(--c-black-hole), 0 3px 8px rgba(5, 5, 5, 0.3);
-}
-/* Anel pulsando suavemente ao redor do SoHo Smart — indica o ponto
-   principal sem ruído visual. Respeita prefers-reduced-motion. */
-.mapa__pin::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border: 1.5px solid var(--c-black-hole);
-  border-radius: 50%;
-  opacity: 0;
-  animation: mapa-pulso 2400ms cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-@keyframes mapa-pulso {
-  0%   { transform: scale(0.7); opacity: 0.8; }
-  70%  { transform: scale(1.8); opacity: 0;   }
-  100% { transform: scale(1.8); opacity: 0;   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mapa__pin::before { animation: none; display: none; }
-}
-.mapa__pin-rotulo {
-  display: inline-block;
-  padding: 4px 10px;
-  background: var(--c-black-hole);
-  color: var(--c-white);
-  font-size: var(--fs-pequeno);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-.mapa__legenda-nota {
-  margin-top: var(--sp-12);
-  font-size: var(--fs-pequeno);
-  color: var(--c-neutral-grey);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
 }
 
 /* =========================================================================

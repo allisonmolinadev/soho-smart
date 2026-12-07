@@ -51,7 +51,7 @@ docs/
 │   └── modulos/
 │       ├── cabecalho.js         ← header com backdrop-filter blur + aria-current
 │       ├── menu.js              ← menu mobile em tela cheia
-│       ├── mapa.js              ← marcadores sobre a imagem do mapa
+│       ├── localizacao.js       ← PNG do mapa + iframe do Google (cookie gate)
 │       ├── plantas.js           ← ARIA tabs das plantas
 │       ├── galeria.js           ← lightbox com grupos + iniciarFaixaHorizontal
 │       ├── formulario.js        ← validação, máscara, UTMs, envio real/simulado
@@ -67,7 +67,7 @@ docs/
 │   │   ├── acesso-*.jpg
 │   │   ├── piscina-*.jpg
 │   │   ├── render-*.jpeg        ← renders antigos (coexistem até substituição completa)
-│   │   ├── mapa-placeholder.svg
+│   │   ├── mapa-localizacao.png  ← quando o cliente enviar (hoje falta)
 │   │   ├── planta-placeholder.svg
 │   │   ├── renders-novos/       ← JPG brutos do arquiteto (arquivo intacto, 94MB)
 │   │   └── webp/                ← 640/1280/1920 — gerada por `npm run imagens`
@@ -87,6 +87,11 @@ Os PDFs e imagens originais ficam na raiz de `docs/` **intactos**. Os arquivos e
 ### 3.1 Textos da página
 Todos os textos visíveis estão no `index.html`. Abra, procure a seção pelo nome, edite in-place. Comentários HTML separam cada seção com `<!-- ===== NOME ===== -->`.
 
+### 3.1.1 Hero
+A hero segue a composição de `layout/Hero-Site-SoHo-Smart.png`. Os elementos são, de cima para baixo no bloco central: logos FAJ Empreendimentos + FAJ Invest, logo SoHo Smart, linha fina branca, "Studios Residenciais" com um círculo vazado à esquerda. Para trocar a foto da torre, substitua `assets/img/fachada-01-v2-sem-pessoas.jpg` e rode `npm run imagens`. Para trocar algum logo, os arquivos ficam em `assets/logos/`.
+
+O H1 é só para SEO (texto "SoHo Smart — Studios Residenciais em Catanduva-SP", visualmente oculto); o logo é imagem com `alt="SoHo Smart"`. Para mudar o texto do H1, edite `<h1 class="visualmente-oculto" id="hero-titulo">` no `index.html`.
+
 ### 3.2 Lista do Lazer e Facilities
 `index.html` → procure por `<ul class="lazer__lista">`. Cada `<li class="lazer__item">` é um espaço.
 
@@ -97,9 +102,12 @@ Para **publicar uma linha pendente** (ex.: Área Construída Total):
 1. Preencha `<dd class="ficha__valor">valor</dd>`.
 2. Remova o atributo `data-pendente` do `<div class="ficha__linha">`.
 
-### 3.4 Pontos do mapa
-Nome e tempo: edite a lista `<ol class="pontos-lista">` no `index.html`.
-Posição (coordenadas em %): `js/config.js` → `MAPA.PONTOS`.
+### 3.4 Mapa (seção Localização)
+A seção tem três peças editáveis:
+
+- **PNG do mapa**: salve a imagem em `docs/assets/img/mapa-localizacao.png` e rode `npm run imagens` para gerar as versões WebP responsivas. O arquivo é referenciado em `index.html` no `<figure data-mapa-imagem>`. Se o arquivo faltar, em produção o bloco do mapa fica oculto; em `?dev=1` aparece um placeholder cinza avisando.
+- **Mapa do Google (iframe)**: a URL fica em `js/config.js` → `MAPA_EMBED_URL`. Para o link oficial, abra o endereço no Google Maps, clique em **Compartilhar → Incorporar um mapa** e copie a URL do `src` do iframe.
+- **Botão "Ver no Google Maps"**: o `href` fica direto no `index.html` (um `<a>` dentro de `<section id="localizacao">`). Atualize se o endereço mudar.
 
 ### 3.5 Plantas
 `index.html` → procure por `<div class="plantas__palco">`. Para cada aba:
@@ -146,7 +154,8 @@ Fluxo completo após receber renders novos:
 - [ ] Preencher `FORM_ENDPOINT` (vazio = simula envio no console).
 - [ ] Preencher `WHATSAPP` com DDI (vazio = sem botão flutuante).
 - [ ] Preencher `GTM_ID` e `META_PIXEL_ID` (opcionais; só carregam após "Aceitar" nos cookies).
-- [ ] Substituir `MAPA.IMG` e ajustar `MAPA.PONTOS` quando a imagem real do mapa chegar.
+- [ ] Trocar `MAPA_EMBED_URL` pelo link de "Compartilhar → Incorporar" oficial do Google Maps (quando tiver o pino exato do terreno).
+- [ ] Colocar `assets/img/mapa-localizacao.png` na pasta e rodar `npm run imagens`.
 
 ### 5.3 Conteúdo
 - [ ] Trocar as imagens placeholder das plantas pelas definitivas.

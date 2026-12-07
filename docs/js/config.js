@@ -38,26 +38,14 @@ export const config = {
   // "Entenda essa parceria" fica oculto no site publicado.
   URL_PAGINA_HOUSI: "",
 
-  // Mapa — coordenadas dos marcadores em porcentagem (0–100) sobre a imagem.
-  // Atualize quando a imagem do mapa chegar. Edite nomes/tempos aqui também.
-  MAPA: {
-    // caminho da imagem do mapa (ex.: "assets/img/mapa-regiao.jpg").
-    // Vazio = usa o placeholder SVG do site.
-    IMG: "",
-    // posição do próprio empreendimento (centro da imagem por padrão)
-    EMPREENDIMENTO: { x: 52, y: 52 },
-    // pontos de interesse — ordem IGUAL à da lista na seção Localização
-    PONTOS: [
-      { nome: "FAMECA",                  tempo: "1 min", x: 48, y: 44 },
-      { nome: "Farmácia",                tempo: "2 min", x: 62, y: 46 },
-      { nome: "Supermercado Iquegami",   tempo: "3 min", x: 68, y: 62 },
-      { nome: "Av. Eng. Nelson Machado", tempo: "4 min", x: 32, y: 72 },
-      { nome: "Centro",                  tempo: "5 min", x: 78, y: 76 },
-      { nome: "Rod. Washington Luis",    tempo: "9 min", x: 14, y: 86 },
-    ],
-  },
+  // URL de "Incorporar um mapa" do Google Maps (iframe).
+  // O ideal é trocar pela URL de "Compartilhar → Incorporar um mapa"
+  // no Google Maps (com o pino exato do terreno). Enquanto isso, o
+  // valor abaixo abre a região em modo "Mapa".
+  MAPA_EMBED_URL:
+    "https://maps.google.com/maps?q=Rua%20Mogi%20Gua%C3%A7u%2C%20Jardim%20Santa%20Helena%2C%20Catanduva%20-%20SP&t=m&z=15&output=embed&iwloc=near",
 
-  // Endereço para o botão "Ver no Google Maps"
+  // Endereço para o botão "Ver no Google Maps" (nova aba / app de mapas no celular)
   ENDERECO_GOOGLE_MAPS:
     "Rua Mogi Guaçu, Jardim Santa Helena, Catanduva - SP",
 };

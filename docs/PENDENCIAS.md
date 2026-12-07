@@ -20,10 +20,54 @@ Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As
 
 ---
 
+## 🆕 Hero nova — dez/2026
+
+Hero reescrita seguindo `layout/Hero-Site-SoHo-Smart.png`. Saem o título **"Viva leve, viva smart."**, o botão **"Cadastre-se"** da hero e o **"SMART" vertical da esquerda**. Entra composição com logos FAJ + logo SoHo Smart + linha fina + "O Studios Residenciais" sobre o degradê preto, com "SMART" Rephen no canto direito.
+
+### Pendências novas
+- ✅ **Logo SoHo Smart na versão horizontal** (2026-12-07): `assets/logos/soho-smart-branco-horizontal.png` (1022×132 px). Em uso na hero.
+- [ ] **Círculo vazado à esquerda de "Studios Residenciais"**: na referência aparece um "O" vazado antes do "Studios". Montei como círculo gráfico em SVG (`aria-hidden="true"`). **Confirmar se é elemento gráfico mesmo ou é a letra "O"** (caso seja a letra, o texto vira "O Studios Residenciais" lido normalmente e o SVG sai).
+- [ ] **Cabeçalho sobre a hero** agora mostra só o menu (logo pequeno fica oculto porque o logo grande está na própria hero). Ao rolar além da hero, o logo volta no cabeçalho sólido. **Confirmar?**
+- [ ] **H1 para SEO**: virou `<h1 class="visualmente-oculto">SoHo Smart — Studios Residenciais em Catanduva-SP</h1>` dentro do `.hero__conteudo` (o logo é imagem com `alt="SoHo Smart"`). **Confirmar texto do H1?**
+
+### Textos removidos da hero
+- "Viva leve, viva smart." (título)
+- "Cadastre-se" (botão da hero — segue existindo no cabeçalho sólido e no menu mobile; os CTAs internos de "Pré-venda" também continuam)
+- "— Studios Residenciais em Catanduva-SP, em frente à FAMECA, por FAJ Empreendimentos." (texto oculto acessível, compactado para o novo H1)
+
+---
+
+## 🆕 Localização reformulada (modelo SoHo Square) — dez/2026
+
+Trocado por brief do cliente (2026-12-07). Saem o mapa ilustrativo com marcadores numerados e a lista interativa de "Pontos próximos" (com `js/modulos/mapa.js` e `MAPA.PONTOS`/`MAPA.EMPREENDIMENTO` em `config.js` — tudo removido). Entra o modelo da `sohosquare.com.br`: PNG do mapa (clicável, abre no lightbox) + endereço com pino + iframe do Google Maps (respeitando cookies) + botão "Ver no Google Maps".
+
+**Nomes e tempos dos pontos próximos** (para referência; não aparecem mais em pills na página, só no texto alternativo da imagem do mapa):
+
+| Ponto                      | Tempo |
+|----------------------------|-------|
+| FAMECA                     | 1 min |
+| Farmácia                   | 2 min |
+| Supermercado Iquegami      | 3 min |
+| Av. Eng. Nelson Machado    | 4 min |
+| Centro                     | 5 min |
+| Rod. Washington Luís       | 9 min |
+
+### Pendências novas
+- [ ] **`assets/img/mapa-localizacao.png`** — imagem definitiva do mapa (modelo da `sohosquare.com.br`, com os pontos e tempos). Enquanto não estiver na pasta: em `?dev=1` aparece um placeholder cinza avisando; em produção o `<figure>` da imagem fica oculto. **Depois de colocar o PNG, rodar `npm run imagens` para gerar WebP responsivo.**
+- [ ] **`MAPA_EMBED_URL` definitivo** em `js/config.js` — hoje usa um fallback que centraliza no bairro. Ideal: pegar o link oficial de "Compartilhar → Incorporar um mapa" no Google Maps, com o pino exato do terreno.
+- [ ] **Texto alternativo** do mapa (hoje descreve os pontos e tempos). Confirmar se é o que você quer que o leitor de tela anuncie, ou se prefere versão mais curta.
+
+### Textos novos de interface (aprovar)
+- Quadro cinza quando os cookies foram recusados ou ainda não foram decididos: **"O mapa interativo é carregado pelo Google Maps."**
+- Botão do mesmo quadro: **"Carregar mapa"**
+- Botão sempre visível (fundo branco sobre a seção preta): **"Ver no Google Maps"**
+
+---
+
 ## 1. Assets ausentes
 
 - [ ] **Imagens das 3 plantas** — Opção 01 (27,49 m²), Opção 02 e Opção 03 (ambas 26,82 m²). Placeholder SVG em uso. _Impacta: seção Plantas._
-- [ ] **Imagem definitiva do mapa** / foto aérea da região Sudeste de Catanduva. Placeholder SVG em uso; marcadores já posicionados por % em `js/config.js`.
+- [ ] **Imagem do mapa (`assets/img/mapa-localizacao.png`)** — ver seção "Localização reformulada" acima.
 - [ ] **Fotos individuais** dos 14 itens de Lazer e Facilities (só há 6 renders gerais). Site funciona com a lista textual completa + galeria com o que existe.
 - ✅ **Renders novos do arquiteto** (14 arquivos, dezembro/2026): comprimidos de 94 MB → 8.2 MB (JPEG progressivo, max 2560px, qualidade 82) em `assets/img/`. Originais em `assets/img/renders-novos/` intactos. Hero passou a usar `fachada-01-v2-sem-pessoas.jpg` (pôr do sol). Renders antigos (`render-*.jpeg`) continuam no lugar até a Etapa 4 decidir substituições na galeria, cards e seções.
 - ✅ **WebP responsivo (640/1280/1920)**: gerado em `assets/img/webp/` via `npm run imagens`. 60 arquivos, hero 1920px=275KB / 640px=41KB (bem abaixo dos 400KB mobile do brief). Imagens grandes do site (hero, empreendimento, por que investir, transição, pré-venda, 6 da galeria) usam `<picture>` + `<source type="image/webp">` com fallback JPEG.
@@ -49,8 +93,7 @@ Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As
 - [ ] **`WHATSAPP`** — número com DDI. Vazio = botão flutuante não aparece.
 - [ ] **`GTM_ID`** — Google Tag Manager (opcional; só carrega após "Aceitar" cookies).
 - [ ] **`META_PIXEL_ID`** — Meta Pixel (opcional; só carrega após "Aceitar" cookies).
-- [ ] **`MAPA.IMG`** — caminho da imagem real do mapa (quando chegar).
-- [ ] **`MAPA.EMPREENDIMENTO` e `MAPA.PONTOS`** — ajustar coordenadas em % sobre a imagem real.
+- [ ] **`MAPA_EMBED_URL`** — link oficial "Compartilhar → Incorporar" do Google Maps (ver "Localização reformulada" acima).
 
 ## 4. Textos de interface — propostas minhas (precisam da sua aprovação)
 
@@ -100,6 +143,7 @@ Todos os textos abaixo foram **propostos** e precisam ser aprovados (ou corrigid
 ## 5. Decisões de design minhas (confirmar)
 
 - ✅ **Hero**: redesign (dez/2026) substituiu o render antigo pelo novo `fachada-01-v2-sem-pessoas.jpg` (fachada ao pôr do sol, sem pessoas). WebP responsivo com preload.
+- ✅ **Hero v3 (2026-12-07)**: nova composição seguindo `layout/Hero-Site-SoHo-Smart.png` — logos FAJ, logo SoHo Smart, linha e "Studios Residenciais". Detalhes em "Hero nova" acima.
 - [ ] **Render ambíguo (3)** entra na galeria com legenda "Área comum coberta".
 - [ ] **Formato das fontes**: `.woff` (não convertido para `.woff2`). Posso converter se quiser ganhar ~30 % de tamanho.
 - [ ] **Teaser Housi**: está fora da home (menu já preparado para receber item quando a página separada existir).

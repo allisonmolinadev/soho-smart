@@ -163,7 +163,16 @@
 
   <main id="conteudo">
 
-    <!-- ============================ HERO ============================ -->
+    <!-- ============================ HERO ============================
+         Composição do layout `_layout/Hero-Site-SoHo-Smart.png`:
+         - Torre à direita (foto ao entardecer)
+         - Degradê preto pela esquerda
+         - Padrão de pontos em onda sobre o preto, à esquerda
+         - Bloco central: logos FAJ + logo SoHo Smart + linha fina +
+           círculo vazado + "Studios Residenciais"
+         - "SMART" em Rephen vertical no canto direito, cortado pelo
+           topo e pela borda direita
+         - H1 só para SEO (visualmente oculto; o logo é imagem) -->
     <section class="hero" aria-labelledby="hero-titulo">
       <picture class="hero__foto">
         <source type="image/webp"
@@ -172,24 +181,40 @@
                         assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
                 sizes="100vw">
         <img src="assets/img/fachada-01-v2-sem-pessoas.jpg"
-             alt="Torre do SoHo Smart em Catanduva-SP ao pôr do sol, com fachada iluminada e céu dramático"
+             alt=""
              width="2560" height="1434"
              fetchpriority="high">
       </picture>
-      <div class="hero__overlay"></div>
-
-      <span class="hero__rephen-vertical" aria-hidden="true">SMART</span>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__pontos" aria-hidden="true"></div>
+      <span class="hero__smart" aria-hidden="true">SMART</span>
 
       <div class="container hero__conteudo">
-        <h1 class="hero__titulo" id="hero-titulo">
-          Viva <b>leve</b>,<br>viva <b>smart</b>.
-          <span class="visualmente-oculto"> — Studios Residenciais em Catanduva-SP, em frente à FAMECA, por FAJ Empreendimentos.</span>
-        </h1>
+        <h1 class="visualmente-oculto" id="hero-titulo">SoHo Smart — Studios Residenciais em Catanduva-SP</h1>
 
-        <a href="#pre-venda" class="btn btn--principal hero__cta">
-          <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
-          Cadastre-se
-        </a>
+        <div class="hero__parceiros">
+          <img class="hero__parceiro hero__parceiro--faj-emp"
+               src="assets/logos/faj-empreendimentos-branco.png"
+               alt="FAJ Empreendimentos" width="336" height="38">
+          <img class="hero__parceiro hero__parceiro--faj-invest"
+               src="assets/logos/faj-invest-branco.png"
+               alt="FAJ Invest" width="169" height="38">
+        </div>
+
+        <img class="hero__logo"
+             src="assets/logos/soho-smart-branco-horizontal.png"
+             alt="SoHo Smart"
+             width="1022" height="132">
+
+        <span class="hero__divisor" aria-hidden="true"></span>
+
+        <p class="hero__assinatura">
+          <svg class="hero__circulo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="hero__studios">Studios</span>
+          <span class="hero__residenciais">Residenciais</span>
+        </p>
       </div>
     </section>
 
@@ -373,69 +398,58 @@
 
 
     <!-- ============================ LOCALIZAÇÃO ============================
-         Layout do book de vendas (Página 3): coluna preta à esquerda com
-         texto editorial, foto aérea com rótulos já queimados na imagem à
-         direita, e barra branca com os "Pontos próximos" na base. -->
+         Modelo SoHo Square: PNG do mapa no topo (clicável, abre no
+         lightbox) + endereço com pino + mapa do Google (iframe com cookie
+         consent) + botão "Ver no Google Maps". Palavra "SMART" gigante
+         em Rephen cortada pela borda superior. -->
     <section id="localizacao" class="localizacao" aria-labelledby="localizacao-titulo">
+      <span class="localizacao__rephen" aria-hidden="true">SMART</span>
 
-      <div class="localizacao__principal">
+      <div class="container localizacao__interior">
+        <header class="localizacao__cabecalho">
+          <h2 class="localizacao__titulo" id="localizacao-titulo">Localização</h2>
+          <p class="localizacao__subtitulo">A <b>poucos passos</b> do que <i>move</i> a região.</p>
+        </header>
 
-        <aside class="localizacao__coluna">
-          <img class="localizacao__logo"
-               src="assets/logos/soho-smart-branco.png"
-               alt="SoHo Smart" width="160" height="56">
-
-          <h2 class="localizacao__titulo" id="localizacao-titulo">
-            A <b>poucos</b><br>
-            <b>passos</b><br>
-            do que <i>move</i><br>
-            a região.
-          </h2>
-
-          <p class="localizacao__cidade">CATANDUVA-SP</p>
-          <p class="localizacao__endereco">RUA <b>MOGI GUAÇU</b> · JD. <b>SANTA HELENA</b> · REGIÃO <b>SUDESTE</b></p>
-
-          <p class="localizacao__texto">O <b>SoHo Smart</b> está <b>em frente à FAMECA</b>, a uma travessia de distância. De carro, chega-se em <b>poucos minutos ao Centro</b>, a <b>supermercado e farmácia</b> e aos principais acessos da cidade, como a <b>Av. Eng. Nelson Machado</b> e a Rodovia <b>Washington Luís</b>.</p>
-
-          <p class="localizacao__texto">Uma <b>localização estratégica</b>, que une a <b>conveniência do dia a dia à conexão</b> com toda a região, fatores que fortalecem a <b>atratividade do imóvel</b> para locação.</p>
-
-          <p class="localizacao__creditos">LOCALIZAÇÃO — SOHO SMART BY <b>FAJinvest</b></p>
-        </aside>
-
-        <figure class="localizacao__mapa">
-          <picture>
-            <source type="image/webp"
-                    srcset="assets/img/webp/640/mapa-soho-smart.webp 640w,
-                            assets/img/webp/1280/mapa-soho-smart.webp 1280w,
-                            assets/img/webp/1920/mapa-soho-smart.webp 1920w"
-                    sizes="(min-width: 900px) 66vw, 100vw">
-            <img src="assets/img/mapa-soho-smart.png"
-                 alt="Vista aérea da região Sudeste de Catanduva com o SoHo Smart no centro, FAMECA e Hospital Emílio Carlos ao lado, e pontos de referência marcados: Rodovia Washington Luís, Avenida Eng. Nelson Machado, Supermercado, Centro e Garden Shopping"
-                 loading="lazy" width="1920" height="1081">
-          </picture>
+        <!-- Imagem do mapa (clicável, abre no lightbox).
+             Placeholder em modo-dev se o arquivo não existir.
+             A JS (localizacao.js) esconde o bloco em produção se a imagem falhar. -->
+        <figure class="localizacao__mapa" data-mapa-imagem>
+          <button type="button" class="localizacao__mapa-botao"
+                  data-galeria-item data-galeria-grupo="mapa"
+                  data-src="assets/img/mapa-localizacao.png"
+                  data-legenda="Mapa da região do SoHo Smart"
+                  aria-label="Ampliar mapa da região do SoHo Smart">
+            <img class="localizacao__mapa-img"
+                 src="assets/img/mapa-localizacao.png"
+                 alt="Mapa da região do SoHo Smart, na Rua Mogi Guaçu, Jardim Santa Helena, Catanduva-SP. Pontos próximos: FAMECA a 1 min, farmácia a 2 min, Supermercado Iquegami a 3 min, Av. Eng. Nelson Machado a 4 min, Centro a 5 min e Rod. Washington Luis a 9 min."
+                 loading="lazy" width="1920" height="1080">
+          </button>
+          <p class="localizacao__mapa-faltando" data-dev-apenas>
+            [FALTA: <code>assets/img/mapa-localizacao.png</code> — imagem do mapa não encontrada. Coloque o arquivo na pasta e rode <code>npm run imagens</code>.]
+          </p>
         </figure>
-      </div>
 
-      <!-- Barra branca inferior com os Pontos próximos em pills -->
-      <div class="localizacao__pontos">
-        <div class="pontos">
-          <div class="pontos__titulo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="pontos__pin">
-              <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
-              <circle cx="12" cy="9" r="2.5"/>
-            </svg>
-            <span>Pontos <b>próximos</b></span>
+        <!-- Endereço com pino -->
+        <div class="localizacao__endereco">
+          <svg class="localizacao__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 21s-7-6.5-7-12a7 7 0 1 1 14 0c0 5.5-7 12-7 12z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+          <div>
+            <p class="localizacao__rua">Rua Mogi Guaçu, Jardim Santa Helena - Catanduva/SP.</p>
+            <p class="localizacao__regiao">Região Sudeste de Catanduva.</p>
           </div>
-          <ul class="pontos__lista">
-            <li class="pontos__item"><span class="pontos__nome">FAMECA</span><span class="pontos__sep">·</span><span class="pontos__tempo">1 min</span></li>
-            <li class="pontos__item"><span class="pontos__nome">Av. Eng. Nelson Machado</span><span class="pontos__sep">·</span><span class="pontos__tempo">4 min</span></li>
-            <li class="pontos__item"><span class="pontos__nome">Centro Catanduva</span><span class="pontos__sep">·</span><span class="pontos__tempo">5 min</span></li>
-            <li class="pontos__item"><span class="pontos__nome">Supermercado</span><span class="pontos__sep">·</span><span class="pontos__tempo">3 min</span></li>
-            <li class="pontos__item"><span class="pontos__nome">Rodovia Washington Luís</span><span class="pontos__sep">·</span><span class="pontos__tempo">9 min</span></li>
-            <li class="pontos__item"><span class="pontos__nome">Garden Shopping</span><span class="pontos__sep">·</span><span class="pontos__tempo">8 min</span></li>
-          </ul>
         </div>
-        <a class="btn btn--principal localizacao__cta"
+
+        <!-- Mapa do Google (cookie-gated). O conteúdo é injetado por
+             js/modulos/localizacao.js conforme a decisão de cookies:
+             - aceitou: iframe carrega quando entra em viewport
+             - recusou ou pendente: placeholder com botão "Carregar mapa" -->
+        <div class="localizacao__google" data-mapa-google></div>
+
+        <!-- Botão: sempre abre no Google Maps em nova aba (no celular, abre o app). -->
+        <a class="btn localizacao__cta"
            href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Mogi+Gua%C3%A7u%2C+Jardim+Santa+Helena%2C+Catanduva+-+SP"
            target="_blank"
            rel="noopener noreferrer">
@@ -443,7 +457,6 @@
           Ver no Google Maps
         </a>
       </div>
-
     </section>
 
     <!-- ============================ LAZER E FACILITIES (única faixa escura) ============================ -->

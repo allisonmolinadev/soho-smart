@@ -102,7 +102,7 @@ site_soho_smart/
 │   │   ├── main.js
 │   │   ├── config.js             # MODO_DESENVOLVIMENTO + endpoints
 │   │   ├── conteudo.js
-│   │   └── modulos/              # cabecalho, menu, mapa, plantas, galeria, formulario, cookies, animacoes
+│   │   └── modulos/              # cabecalho, menu, localizacao, plantas, galeria, formulario, cookies, animacoes, teaser, housi, whatsapp
 │   ├── assets/
 │   │   ├── fonts/                # Cópias organizadas dos .woff
 │   │   ├── img/                  # Renders comprimidos + webp/ (640/1280/1920)

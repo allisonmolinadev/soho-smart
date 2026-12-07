@@ -517,177 +517,233 @@
   line-height: 0.9;
 }
 
-/* ---------- Localização (layout do book de vendas, Página 3) ----------
-   Coluna preta à esquerda (texto editorial), foto aérea com rótulos já
-   queimados na imagem à direita, e barra branca com "Pontos próximos"
-   em pills na base. */
+/* ---------- Localização (modelo SoHo Square) ----------
+   Fundo preto, palavra "SMART" gigante em Rephen cortada pela borda
+   superior, título "Localização" + subtítulo editorial alinhados à
+   esquerda. Abaixo: PNG do mapa (clicável), endereço com pino, mapa
+   do Google (iframe com cookie consent) e botão "Ver no Google Maps". */
 .localizacao {
   background: var(--c-black-hole);
   color: var(--c-white);
   overflow: clip;
   position: relative;
+  padding-block: var(--secao-pad-y) clamp(4rem, 8vw, 8rem);
 }
 
-.localizacao__principal {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: stretch;
-}
-@media (min-width: 900px) {
-  .localizacao__principal {
-    grid-template-columns: minmax(360px, 1fr) minmax(0, 2fr);
-  }
-  .localizacao__coluna,
-  .localizacao__mapa { height: 100%; }
-}
-
-.localizacao__coluna {
-  background: var(--c-black-hole);
+/* "SMART" em Rephen branco, cortado pela borda superior da seção.
+   Container tem overflow: clip e position: relative para cortar. */
+.localizacao__rephen {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  display: block;
+  font-family: var(--font-decorativa);
   color: var(--c-white);
-  padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4.5rem);
+  font-size: clamp(8rem, 22vw, 28rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.localizacao__interior {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
-.localizacao__logo {
-  height: clamp(32px, 2.5vw, 48px);
-  width: auto;
-  align-self: flex-start;
-  margin-bottom: clamp(1rem, 3vw, 3rem);
+
+.localizacao__cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  max-width: 48ch;
 }
 .localizacao__titulo {
   font-family: var(--font-texto);
-  font-weight: var(--fw-light);
-  font-size: clamp(2.25rem, 3.5vw + 1rem, 4.5rem);
-  line-height: 1;
+  font-weight: var(--fw-semibold);
+  font-size: clamp(3.75rem, 7vw, 8.4375rem);   /* 60→135 */
+  line-height: 0.95;
   letter-spacing: var(--ls-manchete);
   color: var(--c-white);
   margin: 0;
 }
-.localizacao__titulo b { font-weight: var(--fw-semibold); }
-.localizacao__titulo i { font-style: italic; font-weight: var(--fw-semibold); }
-
-.localizacao__cidade {
-  font-family: var(--font-texto);
-  font-weight: var(--fw-semibold);
-  font-size: clamp(1.25rem, 1.2vw + 0.75rem, 2rem);
-  letter-spacing: 0;
-  color: var(--c-white);
-  margin: clamp(1.5rem, 3vw, 3rem) 0 0;
-  max-width: none;
-}
-.localizacao__endereco {
-  font-size: var(--fs-caption);
-  letter-spacing: 0.06em;
-  color: var(--c-white);
-  opacity: 0.85;
-  margin: 0;
-  max-width: none;
-}
-.localizacao__endereco b { font-weight: var(--fw-semibold); opacity: 1; }
-
-.localizacao__texto {
+.localizacao__subtitulo {
   font-family: var(--font-texto);
   font-weight: var(--fw-light);
-  font-size: var(--fs-body);
-  line-height: 1.55;
+  font-size: var(--fs-item-texto);
+  line-height: 1.45;
   color: var(--c-white);
-  margin: clamp(0.75rem, 1.5vw, 1.5rem) 0 0;
-  max-width: none;
+  margin: 0;
+  max-width: 48ch;
 }
-.localizacao__texto b { font-weight: var(--fw-semibold); }
+.localizacao__subtitulo b,
+.localizacao__subtitulo strong { font-weight: var(--fw-semibold); }
+.localizacao__subtitulo i { font-style: italic; font-weight: var(--fw-semibold); }
 
-.localizacao__creditos {
-  margin-top: auto;
-  padding-top: clamp(2rem, 4vw, 4rem);
-  font-size: var(--fs-pequeno);
-  letter-spacing: 0.08em;
-  color: var(--c-white);
-  opacity: 0.6;
-}
-.localizacao__creditos b { font-weight: var(--fw-semibold); opacity: 1; }
-
-/* Imagem do mapa já traz os rótulos "queimados" dentro do arquivo.
-   picture + img ocupam 100% da célula do grid, pra a altura do mapa
-   casar exatamente com a altura da coluna de texto ao lado. */
+/* ----- Imagem PNG do mapa (clicável, abre no lightbox) ----- */
 .localizacao__mapa {
   margin: 0;
+  position: relative;
+}
+.localizacao__mapa-botao {
   display: block;
-  background: var(--c-black-hole);
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  cursor: zoom-in;
+  color: inherit;
+}
+.localizacao__mapa-botao:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: 4px;
+}
+.localizacao__mapa-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: var(--sombra-imagem);
+}
+
+/* Em modo-dev, se o PNG não existir, mostra uma caixa cinza
+   avisando onde colocar o arquivo. Em produção, o JS (localizacao.js)
+   esconde o <figure> todo via hidden. */
+.localizacao__mapa-faltando {
+  display: none;
+  margin: 0;
+  padding: clamp(2rem, 4vw, 4rem);
+  background: #1a1a1a;
+  color: var(--c-white);
+  font-size: var(--fs-caption);
+  text-align: center;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+.localizacao__mapa-faltando code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+.localizacao__mapa--faltando .localizacao__mapa-botao { display: none; }
+.localizacao__mapa--faltando .localizacao__mapa-faltando { display: block; }
+
+/* No celular, a imagem sangra até a borda da tela para ganhar leitura. */
+@media (max-width: 767px) {
+  .localizacao__mapa {
+    margin-inline: calc(var(--container-pad) * -1);
+  }
+  .localizacao__mapa-img { box-shadow: none; }
+}
+
+/* ----- Endereço com pino ----- */
+.localizacao__endereco {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  color: var(--c-white);
+  max-width: none;
+}
+.localizacao__pin {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--c-white);
+}
+.localizacao__rua {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-item-texto);
+  line-height: 1.3;
+  color: var(--c-white);
+  margin: 0;
+  max-width: none;
+}
+.localizacao__regiao {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-caption);
+  color: var(--c-white);
+  opacity: 0.75;
+  margin: var(--sp-4) 0 0;
+  max-width: none;
+}
+
+/* ----- Mapa do Google (iframe ou placeholder cinza) ----- */
+.localizacao__google {
+  display: block;
+  width: 100%;
+  height: 480px;
+  background: #1a1a1a;
   overflow: hidden;
 }
-.localizacao__mapa picture { display: block; width: 100%; height: 100%; }
-.localizacao__mapa img {
+@media (max-width: 767px) {
+  .localizacao__google {
+    height: 360px;
+    margin-inline: calc(var(--container-pad) * -1);
+  }
+}
+.localizacao__google-iframe {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  min-height: 420px;
+  border: 0;
 }
 
-/* ---------- Barra inferior branca: "Pontos próximos" em pills ---------- */
-.localizacao__pontos {
-  background: var(--c-white);
-  color: var(--c-black-hole);
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 4.5rem);
-  display: grid;
-  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+/* Placeholder exibido quando os cookies foram recusados ou ainda não
+   foram decididos. Substitui o iframe pelo quadro cinza com texto e
+   botão "Carregar mapa". */
+.localizacao__google--placeholder {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: var(--sp-24);
+  padding: var(--sp-32);
+  text-align: center;
+  color: var(--c-white);
 }
-@media (min-width: 1100px) {
-  .localizacao__pontos {
-    grid-template-columns: auto 1fr auto;
-  }
-}
-.pontos {
-  display: contents;
-}
-.pontos__titulo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-12);
+.localizacao__google-aviso {
   font-family: var(--font-texto);
   font-weight: var(--fw-light);
-  font-size: clamp(1.25rem, 1.2vw + 0.75rem, 1.875rem);
-  color: var(--c-black-hole);
-}
-.pontos__titulo b { font-weight: var(--fw-semibold); }
-.pontos__pin {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  color: var(--c-black-hole);
-}
-
-.pontos__lista {
-  list-style: none;
+  font-size: var(--fs-body);
+  color: var(--c-white);
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--sp-12);
+  max-width: 44ch;
 }
-.pontos__item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-8);
-  padding: var(--sp-12) var(--sp-24);
-  border: 1px solid rgba(4, 5, 6, 0.12);
-  border-radius: 999px;
-  font-size: var(--fs-caption);
+.localizacao__google-carregar {
+  background: var(--c-white);
+  color: var(--c-black-hole);
+}
+.localizacao__google-carregar:hover,
+.localizacao__google-carregar:focus-visible {
+  background: #f0f0f0;
+}
+
+/* ----- CTA "Ver no Google Maps" (fundo branco sobre seção preta) ----- */
+.localizacao__cta {
+  align-self: flex-start;
+  background: var(--c-white);
   color: var(--c-black-hole);
   white-space: nowrap;
 }
-.pontos__nome { font-weight: var(--fw-regular); }
-.pontos__sep { opacity: 0.4; }
-.pontos__tempo { font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
-
-.localizacao__cta {
-  justify-self: start;
-  white-space: nowrap;
+.localizacao__cta:hover,
+.localizacao__cta:focus-visible {
+  background: #f0f0f0;
+  color: var(--c-black-hole);
 }
-@media (min-width: 1100px) {
-  .localizacao__cta { justify-self: end; }
+@media (max-width: 767px) {
+  .localizacao__cta {
+    align-self: stretch;
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* ---------- Lazer e Facilities (faixa escura) ---------- */

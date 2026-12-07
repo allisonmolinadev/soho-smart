@@ -5,7 +5,7 @@
 import { config } from "./config.js";
 import { iniciarCabecalho } from "./modulos/cabecalho.js";
 import { iniciarMenu } from "./modulos/menu.js";
-import { iniciarMapa } from "./modulos/mapa.js";
+import { iniciarLocalizacao } from "./modulos/localizacao.js";
 import { iniciarPlantas } from "./modulos/plantas.js";
 import { iniciarGaleria } from "./modulos/galeria.js";
 import { iniciarFormulario } from "./modulos/formulario.js";
@@ -25,7 +25,7 @@ if (config.MODO_DESENVOLVIMENTO || paramsDev) {
 
 iniciarCabecalho();
 iniciarMenu();
-iniciarMapa();
+iniciarLocalizacao();
 iniciarPlantas();
 iniciarGaleria();
 iniciarFormulario();
