@@ -14,8 +14,8 @@
   --c-light-grey:   #E0E0DE;   /* palavras gigantes Rephen sobre fundo branco */
   --c-wild-sand:    #F4F4F4;
   --c-white:        #FFFFFF;   /* fundo principal (claro) */
-  --c-rosa-housi:   #EE269C;   /* SÓ seção FAJ Invest & Housi */
-  --c-rosa-housi-escuro: #D11C87;   /* hover do botão rosa da Housi */
+  --c-rosa-housi:   #FA2F93;   /* rosa da Housi (cliente, 10/12/2026) — só nas partes da Housi */
+  --c-rosa-housi-escuro: #D81B7A;   /* hover do botão rosa da Housi */
 
   /* Derivados (apenas alfa das cores oficiais) */
   --c-erro:          #c0392b;   /* só mensagens de erro do formulário (brief do cadastro) */

@@ -101,7 +101,7 @@ Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As
 - ✅ **Logo da Housi** — recebido em 2026-12-07, `assets/logos/housi.webp` (rosa Housi + "VIVA INTELIGENTE" em cinza).
 - [x] **URL da página Housi** — `housi/`.
 - [ ] **Botão da seção FAJ Invest & Housi (home)**: texto mudou de "Entenda essa parceria" para **"Conheça a Housi"** (layout de 10/12/2026). Destino hoje: `URL_PAGINA_HOUSI: "housi/"` (página da parceria no próprio site, mesma aba). **Confirmar destino final** (página interna ou site da Housi — URL externa abre em nova aba).
-- [ ] **Rosa da seção FAJ Invest & Housi**: título e botão usam o token `--c-rosa-housi` `#EE269C` (do brief); o pin e o colchete do layout (PNG) são `#FF2A99`. Confirmar se o texto/botão devem usar o mesmo `#FF2A99` das imagens.
+- [x] **Rosa da Housi**: definido pelo cliente em 10/12/2026 — `#FA2F93` (token `--c-rosa-housi`; hover `#D81B7A`).
 
 ---
 
