@@ -31,6 +31,47 @@
   color: var(--c-black-hole);
 }
 .empreendimento__texto p { max-width: none; }
+
+/* Título da seção — mesmo estilo do "Por que investir" (Light + SemiBold),
+   em preto sobre o fundo branco. */
+/* Variante com a torre recortada (PNG transparente, vertical):
+   sem moldura, sombra nem recorte; a altura é limitada para a torre
+   não dominar a tela. Fica centralizada na coluna. */
+.empreendimento__midia--recorte .empreendimento__imagem {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(80vh, 44rem);
+  aspect-ratio: auto;
+  margin-inline: auto;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+}
+
+/* Torre encostada na base da seção: sem padding inferior e a figura
+   alinhada ao fim da grade. O texto ganha o respiro inferior que a
+   seção perdeu (para não colar na base caso fique mais alto). */
+.empreendimento--recorte { padding-bottom: 0; }
+.empreendimento--recorte .empreendimento__grade { align-items: end; }
+.empreendimento--recorte .empreendimento__texto { align-self: start; }
+@media (min-width: 900px) {
+  .empreendimento--recorte .empreendimento__texto {
+    padding-bottom: clamp(2rem, 4vw, 4rem);
+  }
+}
+.empreendimento__midia--recorte picture { display: block; }
+
+.empreendimento__titulo {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-titulo-secao);
+  line-height: var(--lh-titulo);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-black-hole);
+  margin: 0 0 var(--sp-8);
+}
+.empreendimento__titulo b { font-weight: var(--fw-semibold); }
 .empreendimento__texto b,
 .empreendimento__texto strong { font-weight: var(--fw-semibold); }
 
@@ -61,8 +102,8 @@
 
 /* ---------- Por que investir ----------
    Conforme o layout aprovado: fundo preto, título 75px Light+SemiBold,
-   subtítulo Light com destaques, foto vertical da piscina sticky à
-   esquerda e lista 01-04 à direita separada por linhas finas brancas.
+   subtítulo Light com destaques, foto da piscina esticada na altura
+   da lista à esquerda e lista 01-04 à direita separada por linhas finas brancas.
    (O "SMART" gigante que fechava a seção foi removido a pedido do cliente.) */
 .por-que {
   background: var(--c-black-hole);
@@ -106,35 +147,39 @@
   gap: var(--sp-48);
 }
 .por-que__midia { order: -1; margin: 0; }
+/* Foto da piscina: até 1023px vem antes dos tópicos, largura total,
+   16:10 (o render é horizontal). A partir de 1024px ocupa a coluna da
+   esquerda inteira, esticada na altura exata da lista (da linha acima
+   do 01 à linha abaixo do 04), com object-fit: cover. Cantos retos. */
 .por-que__foto {
   display: block;
   margin: 0;
   width: 100%;
-  border-radius: var(--radius-imagem);
   overflow: hidden;
 }
+.por-que__foto picture { display: block; }
 .por-que__foto img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-  object-position: 50% 30%;
   display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 40% center;       /* mantém o casal na piscina e a torre */
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .por-que__grade {
     grid-template-columns: 5fr 7fr;
     gap: clamp(3rem, 5vw, 6rem);
-    align-items: start;
+    align-items: stretch;
   }
   .por-que__midia { order: 0; }
-  .por-que__foto {
-    position: sticky;
-    top: var(--sp-96);
-    aspect-ratio: 3 / 4;
+  .por-que__foto,
+  .por-que__foto picture { height: 100%; }
+  .por-que__foto img {
+    height: 100%;
+    aspect-ratio: auto;
   }
 }
-
 .por-que__lista {
   list-style: none;
   padding: 0;
@@ -149,35 +194,6 @@
   padding: clamp(1rem, 2vw, 1.75rem) 0;
   border-bottom: var(--linha-escura);
   align-items: baseline;
-  /* Estado inicial: desfocado, translúcido e um pouco abaixo.
-     A revelação dispara quando o <ol class="por-que__lista"> ganha
-     .revelado (via data-revelar + IntersectionObserver). Cada item
-     tem um transition-delay crescente para cascatear um por um. */
-  opacity: 0;
-  filter: blur(14px);
-  transform: translateY(28px);
-  transition:
-    opacity 1800ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 1800ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 1800ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: opacity, filter, transform;
-}
-.por-que__lista.revelado .motivo:nth-child(1) { transition-delay:    0ms; }
-.por-que__lista.revelado .motivo:nth-child(2) { transition-delay:  700ms; }
-.por-que__lista.revelado .motivo:nth-child(3) { transition-delay: 1400ms; }
-.por-que__lista.revelado .motivo:nth-child(4) { transition-delay: 2100ms; }
-.por-que__lista.revelado .motivo {
-  opacity: 1;
-  filter: blur(0);
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .motivo {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    transition: none;
-  }
 }
 .motivo__numero {
   font-family: var(--font-texto);
@@ -1494,15 +1510,20 @@
   .cadastro__midia { order: 0; }
 }
 .cadastro__midia picture { display: block; }
+/* Torre recortada (PNG transparente): aparece inteira, sem recorte,
+   com a base encostada no fim da seção. */
 .cadastro__imagem {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 40% bottom;                        /* torre no centro do recorte */
+  height: auto;
 }
 @media (max-width: 860px) {
-  .cadastro__imagem { max-height: 70vh; }
+  .cadastro__imagem {
+    width: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    margin-inline: auto;
+  }
 }
 
 .cadastro__conteudo {
@@ -2066,13 +2087,28 @@
 }
 .galeria-fotos__miniaturas::-webkit-scrollbar { display: none; }
 
-.galeria-fotos__mini-item { flex: 0 0 auto; }
+/* Miniaturas dividem a largura da imagem principal por igual (crescem a
+   partir de uma largura mínima). Quando não cabem todas na largura
+   mínima — muitas fotos ou tela estreita — ficam na mínima e a faixa
+   rola na horizontal, com a última visível cortada pela borda.
+   Mínima: 68px no celular (com 72px, em 390px a 5ª terminava exatamente
+   na borda e não sobrava a ponta da 6ª), 100px a partir de 768px. */
+.galeria-fotos__mini-item {
+  flex: 1 0 68px;
+  min-width: 68px;
+}
+@media (min-width: 768px) {
+  .galeria-fotos__mini-item {
+    flex-basis: 100px;
+    min-width: 100px;
+  }
+}
 
 .galeria-fotos__mini {
   position: relative;
   display: block;
+  width: 100%;
   height: 56px;
-  aspect-ratio: 4 / 3;
   padding: 0;
   border: 0;
   background: var(--c-light-black);

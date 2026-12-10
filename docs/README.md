@@ -198,7 +198,7 @@ Estrutura e textos fixos em `index.html` (`<footer class="rodape">`); dados vari
 ### 3.9 Cadastro (pré-venda) e página obrigado/
 - Seção `#pre-venda` em `index.html` (âncora dos botões "Cadastre-se"): textos e campos fixos no HTML; envio em `js/modulos/formulario.js`.
 - Envio: `FORM_ENDPOINT` em `js/config.js` (webhook do grupo, origem `site-soho-smart`). Formato completo em `INTEGRACAO.md`. Sucesso → `obrigado/`.
-- Imagem da esquerda: hoje a foto `fachada-02-v2-sem-carros` em recorte 4:5 (provisória). Quando chegar `assets/img/torre-recorte.png` (PNG transparente), troque o `<picture>` em `.cadastro__midia` e remova `aspect-ratio`/`object-fit` de `.cadastro__imagem`.
+- Imagem da esquerda: `assets/img/torre-recorte.png` (torre recortada, PNG transparente 850×1260), inteira e encostada na base da seção. Para trocar, substitua o arquivo e rode `npm run imagens`.
 - Página `obrigado/index.html`: textos fixos; pixels de conversão ("Lead") em `js/obrigado.js`, só com cookies aceitos e IDs `META_PIXEL_ID` / `TIKTOK_PIXEL_ID` preenchidos.
 
 ### 3.10 Configurações técnicas

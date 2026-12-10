@@ -11,7 +11,7 @@ Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo 
 - [ ] ⚠️ **Webhook respondeu 404 no envio de teste** (2026-12-09, nome "TESTE SoHo Smart"): `{"code":404,"message":"The requested webhook \"POST forms-sites\" is not registered.","hint":"The workflow must be active for a production URL to run successfully..."}`. O fluxo `forms-sites` precisa estar **ativo** no n8n. Enquanto isso, todo envio cai na mensagem de erro. Refazer o teste depois de ativar.
 - [ ] Confirmar com o responsável pela automação que a origem `site-soho-smart` está configurada no webhook e direciona os leads para o time do SoHo Smart.
 - [ ] Confirmar que o webhook libera CORS para o domínio do site (o teste devolveu `Access-Control-Allow-Origin: null`; envio direto do navegador pode ser bloqueado).
-- [ ] **PNG recortado da torre** (`assets/img/torre-recorte.png`, fundo transparente). Hoje: foto `fachada-02-v2-sem-carros` em recorte 4:5.
+- [x] **PNG recortado da torre** (`assets/img/torre-recorte.png`): recebido em 10/12/2026 ("Fachada 02.png", 850×1260, original em `_originais/`) e aplicado na seção de cadastro.
 - [ ] **IDs dos pixels do SoHo Smart**: `META_PIXEL_ID` e `TIKTOK_PIXEL_ID` em `js/config.js` (vazios = não carregam). O evento "Lead" dispara em `obrigado/` só com cookies aceitos.
 - [ ] Cores do brief mapeadas para os tokens do site: fundo #F5F7F6 → `--c-wild-sand` (#F4F4F4), texto #0A0A0A → `--c-black-hole`, cinza #8E8E8E → `--c-neutral-grey` (#828282), #333 → `--c-light-black` (#2B2C2D). Novo token `--c-erro` (#c0392b) só para erros. **Confirmar.**
 - [ ] O evento `cadastro_sucesso` no `dataLayer` (GTM) deixou de existir — a conversão agora é a página `obrigado/`. Ajustar tags do GTM se já existirem.

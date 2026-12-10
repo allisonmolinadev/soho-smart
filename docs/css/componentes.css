@@ -92,8 +92,8 @@
   gap: var(--sp-12);
 }
 
-/* CTA — aparece só no estado sólido (quando o hero sai de vista).
-   No hero normal, o botão "Cadastre-se" aparece na frase principal. */
+/* CTA "Cadastre-se" — sempre visível, desde o topo da página
+   (pedido do cliente, 10/12/2026). */
 .cabecalho__cta {
   background: var(--c-light-black);
   color: var(--c-white);
@@ -101,9 +101,6 @@
   min-height: 42px;
   padding-inline: var(--sp-16);
   font-size: var(--fs-caption);
-  display: none;
-}
-.cabecalho--solido .cabecalho__cta {
   display: inline-flex;
 }
 .cabecalho__cta:hover,
