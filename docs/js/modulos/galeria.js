@@ -28,9 +28,6 @@ export function iniciarGaleria() {
     });
   });
 
-  lightbox = construirLightbox();
-  document.body.appendChild(lightbox);
-
   triggers.forEach((trigger) => {
     trigger.addEventListener("click", () => {
       const nomeGrupo = trigger.dataset.galeriaGrupo || "default";
@@ -39,6 +36,18 @@ export function iniciarGaleria() {
       abrir(itens, i, trigger);
     });
   });
+}
+
+/* Abre o lightbox com uma lista própria de fotos ({ src, legenda }). */
+export function abrirLightbox(itens, i, trigger) {
+  if (!itens.length) return;
+  abrir(itens, i, trigger);
+}
+
+function garantirLightbox() {
+  if (lightbox) return;
+  lightbox = construirLightbox();
+  document.body.appendChild(lightbox);
 
   document.addEventListener("keydown", (e) => {
     if (lightbox.getAttribute("aria-hidden") !== "false") return;
@@ -112,6 +121,7 @@ function construirLightbox() {
 }
 
 function abrir(itens, i, trigger) {
+  garantirLightbox();
   grupoAtual = itens;
   indice = i;
   gatilho = trigger;

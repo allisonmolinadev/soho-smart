@@ -1,0 +1,108 @@
+/* =========================================================================
+   obrigado.css — página de agradecimento (obrigado/index.html).
+   Fundo preto com a fachada principal por trás sob camada preta de
+   82% → 93%; conteúdo centralizado (máx. 580px) com entrada suave.
+   ========================================================================= */
+
+.obrigado {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-64) var(--container-pad);
+  background: var(--c-black-hole);
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.obrigado__fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.obrigado__fundo picture,
+.obrigado__fundo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.obrigado__fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.82) 0%, rgba(5, 5, 5, 0.93) 100%);
+}
+
+.obrigado__conteudo {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  animation: obrigado-entrada 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes obrigado-entrada {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.obrigado__logo {
+  width: min(210px, 56vw);
+  height: auto;
+  margin-bottom: var(--sp-48);
+}
+.obrigado__rotulo {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-neutral-grey);
+}
+.obrigado__titulo {
+  margin: var(--sp-16) 0 0;
+  font-family: var(--font-texto);
+  font-size: clamp(2rem, 2.5vw + 1rem, 3rem);
+  font-weight: var(--fw-regular);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--c-white);
+}
+.obrigado__texto {
+  margin-top: var(--sp-24);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Botão no estilo do cadastro, versão para fundo escuro */
+.obrigado__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-12);
+  margin-top: var(--sp-48);
+  padding: 18px 28px;
+  border: 1px solid var(--c-white);
+  background: var(--c-white);
+  color: var(--c-black-hole);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.obrigado__botao-seta { display: inline-block; transition: transform 200ms ease; }
+.obrigado__botao:hover,
+.obrigado__botao:focus-visible { background: transparent; color: var(--c-white); }
+.obrigado__botao:hover .obrigado__botao-seta,
+.obrigado__botao:focus-visible .obrigado__botao-seta { transform: translateX(6px); }
+.obrigado__botao:focus-visible { outline: 2px solid var(--c-white); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .obrigado__conteudo { animation: none; }
+  .obrigado__botao,
+  .obrigado__botao-seta { transition: none; }
+}
+.obrigado__sem-quebra { white-space: nowrap; }

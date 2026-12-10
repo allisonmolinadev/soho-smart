@@ -6,6 +6,82 @@ Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo 
 
 ---
 
+## 🆕 Cadastro (pré-venda) novo + página obrigado/ (2026-12-09)
+
+- [ ] ⚠️ **Webhook respondeu 404 no envio de teste** (2026-12-09, nome "TESTE SoHo Smart"): `{"code":404,"message":"The requested webhook \"POST forms-sites\" is not registered.","hint":"The workflow must be active for a production URL to run successfully..."}`. O fluxo `forms-sites` precisa estar **ativo** no n8n. Enquanto isso, todo envio cai na mensagem de erro. Refazer o teste depois de ativar.
+- [ ] Confirmar com o responsável pela automação que a origem `site-soho-smart` está configurada no webhook e direciona os leads para o time do SoHo Smart.
+- [ ] Confirmar que o webhook libera CORS para o domínio do site (o teste devolveu `Access-Control-Allow-Origin: null`; envio direto do navegador pode ser bloqueado).
+- [ ] **PNG recortado da torre** (`assets/img/torre-recorte.png`, fundo transparente). Hoje: foto `fachada-02-v2-sem-carros` em recorte 4:5.
+- [ ] **IDs dos pixels do SoHo Smart**: `META_PIXEL_ID` e `TIKTOK_PIXEL_ID` em `js/config.js` (vazios = não carregam). O evento "Lead" dispara em `obrigado/` só com cookies aceitos.
+- [ ] Cores do brief mapeadas para os tokens do site: fundo #F5F7F6 → `--c-wild-sand` (#F4F4F4), texto #0A0A0A → `--c-black-hole`, cinza #8E8E8E → `--c-neutral-grey` (#828282), #333 → `--c-light-black` (#2B2C2D). Novo token `--c-erro` (#c0392b) só para erros. **Confirmar.**
+- [ ] O evento `cadastro_sucesso` no `dataLayer` (GTM) deixou de existir — a conversão agora é a página `obrigado/`. Ajustar tags do GTM se já existirem.
+- [ ] Textos para aprovação:
+  - Apoio: "Material completo com plantas, especificações, projeto arquitetônico e valores sob consulta."
+  - Campos: "Nome*", "Sobrenome*", "Telefone*", "E-mail*" (antes: Nome, WhatsApp, E-mail).
+  - Consentimento: "Aceito receber informações sobre o empreendimento SoHo Smart e demais comunicações da FAJ Invest por e-mail, telefone e WhatsApp.*" (antes citava a FAJ Empreendimentos e a Política de Privacidade).
+  - Botão: "Cadastre-se →" / "Enviando…".
+  - Erros: "Informe seu nome.", "Informe seu sobrenome.", "Informe um telefone com DDD.", "Informe um e-mail válido.", "Para enviar, autorize o contato.", "Não foi possível enviar agora. Tente novamente em instantes."
+  - Página obrigado/: "Cadastro recebido", "Obrigado pelo seu interesse.", "Recebemos os seus dados. Em breve nossa equipe entrará em contato e você receberá o material completo do SoHo Smart no e-mail informado.", "Voltar ao site →".
+- ✅ URLs da Política de privacidade e dos Termos de uso preenchidas (fajinvest.com.br).
+
+---
+
+## 🆕 Seções ocultas (2026-12-09)
+
+- [ ] Seção "FAJ Invest & Housi" escondida com `hidden` no `index.html` (conteúdo mantido). Confirmar se volta ou se pode ser removida de vez.
+- [ ] Seção "Lazer e Facilities" escondida com `hidden`, e os links "Lazer" do menu, do menu mobile e do rodapé também. Confirmar se volta ou se pode ser removida de vez.
+
+---
+
+## 🆕 Rodapé novo (2026-12-09)
+
+- [ ] ⚠️ **OBRIGATÓRIO — Registro de incorporação.** A Lei 4.591/64 (art. 32) exige o número do registro de incorporação em anúncios de imóveis na planta. Preencher `REGISTRO_INCORPORACAO` em `js/config.js` **antes da divulgação do lançamento**. Enquanto vazio, o site mostra só "Creci 042841-J" (e `[FALTA: registro de incorporação]` no `?dev=1`).
+- [ ] **Endereço do plantão de vendas** — `ENDERECO_PLANTAO` está com o escritório da FAJ (R. Cândido Carneiro, 626 · Vila Bom Jesus, São José do Rio Preto · SP, 15014-200). Confirmar o endereço do plantão do SoHo Smart.
+- [x] **Logo FAJ Invest em alta resolução** no rodapé: recebido em 10/12/2026 (13148px, original em `_originais/logo/`), reduzido para `assets/logos/faj-invest-branco-rodape.png` 2880×640.
+- ✅ **URLs da Política de privacidade e dos Termos de uso** preenchidas em 2026-12-09.
+- [ ] **Número do WhatsApp** (`WHATSAPP`) — vazio = linha do WhatsApp não aparece no rodapé (nem o botão flutuante).
+- [ ] Textos para aprovação:
+  - Descrição da marca: "Empreendimento residencial realizado pela FAJ Invest em Catanduva-SP."
+  - Rótulos das colunas: "Empreendimento", "Institucional", "Contato".
+  - Links: "Sobre", "Por que investir", "Localização", "Lazer", "Galeria", "Plantas", "Ficha técnica", "FAJ Invest", "Política de privacidade", "Termos de uso".
+  - Barra de direitos: "© [ano] FAJ Invest · Todos os direitos reservados", "Perspectiva artística · Imagens ilustrativas", "Creci 042841-J · Registro de incorporação: [número]". (Antes o © era da FAJ Empreendimentos e o texto era "Imagens meramente ilustrativas.")
+  - Botão flutuante "Voltar ao topo" (rótulo acessível).
+
+---
+
+## 🆕 Equipe — novo formato (2026-12-09)
+
+Seção refeita em 2 colunas (créditos à esquerda, texto institucional da FAJ Invest + botão à direita). Textos que precisam da **sua aprovação**:
+
+- [ ] Rótulo **"Realização"** (substitui "Incorporação e Construção").
+- [ ] Rótulo **"Linha"** (acima do logo FAJ Invest).
+- [ ] Título **"Construímos ativos que / atravessam o tempo."**
+- [ ] Parágrafo 1: "A FAJ Invest atua no desenvolvimento de empreendimentos imobiliários com estratégia, consistência e visão de longo prazo."
+- [ ] Parágrafo 2: "O SoHo Smart é parte de um portfólio pensado para investidores que valorizam localização, qualidade construtiva e decisões sólidas."
+- [ ] Botão **"Conheça mais sobre a [logo FAJ Invest] →"**, link `URL_FAJ_INVEST` = `https://fajinvest.com.br` (**confirmar a URL**).
+- [ ] Coluna da direita ficou com **50%** da largura (brief pedia ~35%): com 35% o título de 56px quebrava em 4 linhas. **Confirmar.**
+
+---
+
+## 🆕 Ficha Técnica — nova disposição (2026-12-09)
+
+Reescrita como grade de 2 colunas (dados em `js/conteudo.js` → `conteudo.FICHA_TECNICA`, renderização em `js/modulos/ficha-tecnica.js`). Decisões que precisam da **sua aprovação**:
+
+- [ ] **Rótulos encurtados** (eram os antigos, agora são os novos):
+  - "Número Total de Unidades" → **"Total de unidades"**
+  - "Quantidade de Elevadores" → **"Elevadores"**
+  - "Quantidade de Torres" → **"Torres"**
+  - "Quantidade de Unidades por andar" → **"Unidades por andar"**
+  - "Quantidade de Pavimentos" → **"Pavimentos"**
+- [ ] **Nova redação de Pavimentos** — valor "19" + complemento "pavimentos tipo + térreo, rooftop e 3 subsolos" (antes a lista estava explodida em bullets).
+- [ ] **Nova redação de Elevadores** — valor "3" + complemento "elevadores na torre" + nota pequena "+ 1 elevador exclusivo para as áreas comerciais (Subsolo 1 ao Térreo)". Antes era uma frase corrida só.
+- [ ] **Áreas pendentes agora somem da grade** (em vez de aparecer "[pendente]" literal). Quando vierem os valores reais, basta preencher `valor:` no array e elas entram automaticamente no 2º/3º/4º slot. **Confirmar que prefere assim** (ou se prefere manter "[pendente]" visível).
+- [ ] **Tipologia** — ocupa as 2 colunas no final (`largoFull: true`), com valor "Studios Residenciais" sem numeração (`semNumero: true`). **Confirmar.**
+
+Quando as 3 áreas pendentes chegarem: editar `js/conteudo.js`, preencher `valor:` em cada uma, salvar. A grade se reorganiza sozinha (numeração 01–09 em vez de 01–06, e o item que ocupa 2 cols se ajusta se a nova paridade mudar).
+
+---
+
 ## 🆕 Em redesenho pelo layout aprovado (dez/2026) — decisões pendentes
 
 Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As decisões abaixo foram tomadas por mim e precisam da **sua aprovação**:
@@ -27,8 +103,8 @@ Hero reescrita seguindo `layout/Hero-Site-SoHo-Smart.png`. Saem o título **"Viv
 ### Pendências novas
 - ✅ **Logo SoHo Smart na versão horizontal** (2026-12-07): `assets/logos/soho-smart-branco-horizontal.png` (1022×132 px). Em uso na hero.
 - [ ] **Círculo vazado à esquerda de "Studios Residenciais"**: na referência aparece um "O" vazado antes do "Studios". Montei como círculo gráfico em SVG (`aria-hidden="true"`). **Confirmar se é elemento gráfico mesmo ou é a letra "O"** (caso seja a letra, o texto vira "O Studios Residenciais" lido normalmente e o SVG sai).
-- [ ] **Cabeçalho sobre a hero** agora mostra só o menu (logo pequeno fica oculto porque o logo grande está na própria hero). Ao rolar além da hero, o logo volta no cabeçalho sólido. **Confirmar?**
-- [ ] **H1 para SEO**: virou `<h1 class="visualmente-oculto">SoHo Smart — Studios Residenciais em Catanduva-SP</h1>` dentro do `.hero__conteudo` (o logo é imagem com `alt="SoHo Smart"`). **Confirmar texto do H1?**
+- ✅ **Logo no cabeçalho sobre a hero** (2026-12-07): mantido visível em todos os estados, inclusive sobre a hero, para funcionar como wayfinding. Decisão confirmada pelo cliente.
+- [ ] **H1 para SEO**: virou `<h1 class="visualmente-oculto">SoHo Smart — Studios Residenciais em Catanduva-SP</h1>` no topo da `.hero` (o hero agora é o banner pronto do cliente, com `alt` descritivo). **Confirmar texto do H1?**
 
 ### Textos removidos da hero
 - "Viva leve, viva smart." (título)
@@ -53,7 +129,7 @@ Trocado por brief do cliente (2026-12-07). Saem o mapa ilustrativo com marcadore
 | Rod. Washington Luís       | 9 min |
 
 ### Pendências novas
-- [ ] **`assets/img/mapa-localizacao.png`** — imagem definitiva do mapa (modelo da `sohosquare.com.br`, com os pontos e tempos). Enquanto não estiver na pasta: em `?dev=1` aparece um placeholder cinza avisando; em produção o `<figure>` da imagem fica oculto. **Depois de colocar o PNG, rodar `npm run imagens` para gerar WebP responsivo.**
+- ✅ **`assets/img/mapa-localizacao.png`** (2026-12-09): PNG definitivo em uso, aparece acima do iframe do Google Maps. 3 WebP responsivos (640/1280/1920) gerados por `npm run imagens`. Placeholder "em finalização" some automaticamente.
 - [ ] **`MAPA_EMBED_URL` definitivo** em `js/config.js` — hoje usa um fallback que centraliza no bairro. Ideal: pegar o link oficial de "Compartilhar → Incorporar um mapa" no Google Maps, com o pino exato do terreno.
 - [ ] **Texto alternativo** do mapa (hoje descreve os pontos e tempos). Confirmar se é o que você quer que o leitor de tela anuncie, ou se prefere versão mais curta.
 
@@ -66,25 +142,36 @@ Trocado por brief do cliente (2026-12-07). Saem o mapa ilustrativo com marcadore
 
 ## 1. Assets ausentes
 
-- [ ] **Imagens das 3 plantas** — Opção 01 (27,49 m²), Opção 02 e Opção 03 (ambas 26,82 m²). Placeholder SVG em uso. _Impacta: seção Plantas._
-- [ ] **Imagem do mapa (`assets/img/mapa-localizacao.png`)** — ver seção "Localização reformulada" acima.
-- [ ] **Fotos individuais** dos 14 itens de Lazer e Facilities (só há 6 renders gerais). Site funciona com a lista textual completa + galeria com o que existe.
+- ✅ **Planta do studio compacto** (2026-12-09): `assets/img/planta-soho-smart.png` (3020×3220 px). WebP responsivo gerado. Uma única planta ilustra as três metragens (25,54 / 25,71 / 26,03 m²), conforme print aprovado pelo cliente.
+- ✅ **Imagem do mapa (`assets/img/mapa-localizacao.png`)** (2026-12-09) — resolvido; ver seção "Localização reformulada" acima.
+- [ ] **Perspectivas de Lazer e Facilities** pendentes para a grade da seção Lazer. Hoje temos 3 (Piscina, Lobby, Área de lazer / área comum coberta). **Faltam**:
+  - [ ] Academia
+  - [ ] Coworking
+  - [ ] Salão de festas
+  - [ ] Área gourmet
+  - [ ] Sala de jogos
+  - [ ] Espaço beleza
+  - [ ] Lavanderia
+  - [ ] Market
+  - [ ] Rooftop
+
+  Quando chegar o arquivo, salve em `assets/img/`, rode `npm run imagens` e adicione uma linha em `js/config.js` → `LAZER_FOTOS` com `arquivo`, `item` e `legenda`. A grade se ajusta automaticamente.
 - ✅ **Renders novos do arquiteto** (14 arquivos, dezembro/2026): comprimidos de 94 MB → 8.2 MB (JPEG progressivo, max 2560px, qualidade 82) em `assets/img/`. Originais em `assets/img/renders-novos/` intactos. Hero passou a usar `fachada-01-v2-sem-pessoas.jpg` (pôr do sol). Renders antigos (`render-*.jpeg`) continuam no lugar até a Etapa 4 decidir substituições na galeria, cards e seções.
 - ✅ **WebP responsivo (640/1280/1920)**: gerado em `assets/img/webp/` via `npm run imagens`. 60 arquivos, hero 1920px=275KB / 640px=41KB (bem abaixo dos 400KB mobile do brief). Imagens grandes do site (hero, empreendimento, por que investir, transição, pré-venda, 6 da galeria) usam `<picture>` + `<source type="image/webp">` com fallback JPEG.
-- [ ] **Referência de layout da seção Plantas do SoHo Square** (o PDF diz "Igual square, mas com essas metragens"). Opcional — ajustar quando chegar.
+- ✅ **Layout da seção Plantas** (2026-12-09): print aprovado pelo cliente — texto à esquerda (logo SoHo Smart + "Planta Baixa" + descrição + FAJ Invest + metragem destaque + lista das 3 metragens) e planta à direita.
 - ✅ **Padrão de pontos (halftone)** — recriado em SVG, `assets/padrao-pontos.svg`.
 
 ## 2. Dados ausentes da copy
 
-- [ ] **Identificação de cada planta** — nome ou posição no andar. Sem isso, "Opção 01/02/03" são rótulos provisórios; as duas plantas de 26,82 m² ficam indistinguíveis.
+- ✅ **Identificação de metragens** (2026-12-09): print aprovado define as três metragens como 25,54 m², 25,71 m² e 26,03 m² ("Metragens studios"), com uma planta ilustrativa única. Rótulos provisórios "Opção 01/02/03" foram removidos.
 - [ ] **Ficha técnica** — 3 áreas pendentes (linhas escondidas via `data-pendente` em `index.html`):
   - Área Construída Total
   - Área Privativa Total
   - Área Comum Construída
 - [ ] **Grafia "Iquegami"**: no PDF está "Supermercado (iquegami)". Em uso: **Iquegami** (maiúscula, como nome próprio).
 - [ ] **Legenda do render ambíguo** (ângulo 3): em uso "Área comum coberta". Confirmar se é salão de festas, coworking ou gourmet.
-- [ ] **Número de registro de incorporação** → rodapé (`index.html`, substituir `[FALTA: número do registro]`).
-- [ ] **URL da Política de Privacidade** → rodapé (`index.html`, `href="#"` do link).
+- [ ] **Número de registro de incorporação** → agora em `REGISTRO_INCORPORACAO` (`js/config.js`) — ver bloco "Rodapé novo" no topo.
+- [ ] **URL da Política de Privacidade** → agora em `URL_POLITICA_PRIVACIDADE` (`js/config.js`).
 - [ ] **Domínio definitivo** — para `<link rel="canonical">`, `<meta property="og:url">`, `og:image` absoluta, `sitemap.xml` e `robots.txt`. Em uso como placeholder: `https://www.sohosmart.com.br/`.
 
 ## 3. Configurações técnicas (`js/config.js`)

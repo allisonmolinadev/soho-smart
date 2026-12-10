@@ -28,12 +28,9 @@ function cuidarImagemDoMapa() {
   if (!img) return;
 
   const tratar = () => {
-    const emDev = document.documentElement.classList.contains("modo-dev");
-    if (emDev) {
-      bloco.classList.add("localizacao__mapa--faltando");
-    } else {
-      bloco.hidden = true;
-    }
+    // Sempre mostra o placeholder (produção e dev). Em dev, o texto
+    // adicional [FALTA: ...] aparece via data-dev-apenas.
+    bloco.classList.add("localizacao__mapa--faltando");
   };
 
   // Se a imagem já falhou antes do JS rodar

@@ -5,11 +5,14 @@
      (GTM e Meta Pixel) se estiverem configuradas em js/config.js.
    - "Recusar" grava a decisão e não carrega nada.
    - Dispara "soho:analytics-pronto" quando as ferramentas carregam.
+   - Exporta lerDecisao/carregarMetaPixel/carregarTikTokPixel para a
+     página obrigado/ (evento Lead só com aceite).
    ========================================================================= */
 
 import { config } from "../config.js";
 
-const CHAVE = "soho:cookies";
+export const CHAVE_COOKIES = "soho:cookies";
+const CHAVE = CHAVE_COOKIES;
 
 export function iniciarCookies() {
   const aviso = document.querySelector("[data-cookies]");
@@ -44,7 +47,7 @@ function fechar(aviso) {
   aviso.remove();
 }
 
-function lerDecisao() {
+export function lerDecisao() {
   try {
     return localStorage.getItem(CHAVE);
   } catch {
@@ -61,12 +64,7 @@ function ativarAnalytics() {
   if (config.META_PIXEL_ID) carregarMetaPixel(config.META_PIXEL_ID);
 
   document.dispatchEvent(new CustomEvent("soho:analytics-pronto"));
-
-  // Propaga evento de cadastro-sucesso para GTM e Meta Pixel
-  document.addEventListener("soho:cadastro-sucesso", () => {
-    window.dataLayer?.push({ event: "cadastro_sucesso" });
-    window.fbq?.("track", "Lead");
-  });
+  // O evento "Lead" dos pixels dispara na página obrigado/ (js/obrigado.js).
 }
 
 function carregarGTM(id) {
@@ -82,7 +80,7 @@ function carregarGTM(id) {
   })(window, document, "script", "dataLayer", id);
 }
 
-function carregarMetaPixel(id) {
+export function carregarMetaPixel(id) {
   !(function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
     n = f.fbq = function () {
@@ -98,4 +96,23 @@ function carregarMetaPixel(id) {
   })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
   window.fbq("init", id);
   window.fbq("track", "PageView");
+}
+
+export function carregarTikTokPixel(id) {
+  !(function (w, d, t) {
+    w.TiktokAnalyticsObject = t;
+    const ttq = (w[t] = w[t] || []);
+    ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie"];
+    ttq.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); }; };
+    for (let i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+    ttq.load = function (e) {
+      const s = d.createElement("script");
+      s.async = true;
+      s.src = "https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=" + e + "&lib=" + t;
+      const f = d.getElementsByTagName("script")[0];
+      f.parentNode.insertBefore(s, f);
+    };
+    ttq.load(id);
+    ttq.page();
+  })(window, document, "ttq");
 }

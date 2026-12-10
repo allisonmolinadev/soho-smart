@@ -60,8 +60,8 @@
 * { margin: 0; }
 
 /* Garante que o atributo hidden vença qualquer display: grid/flex/block
-   definido em componentes (ex.: .plantas__painel). Sem isso, três
-   plantas apareciam empilhadas em vez de uma por aba. */
+   definido em componentes. Útil para seções condicionais (teaser
+   oculto quando não há vídeo, botão Housi oculto sem URL, etc.). */
 [hidden] { display: none !important; }
 
 /* Elementos que só aparecem em modo de desenvolvimento (?dev=1 ou
@@ -223,66 +223,6 @@ h1, h2, h3, h4 {
 
 @media (max-width: 767px) {
   .btn { min-height: 44px; padding: 0 var(--sp-16); }
-}
-
-/* ---------- Campos de formulário ---------- */
-.campo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-8);
-}
-.campo__rotulo {
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-semibold);
-  color: var(--c-black-hole);
-}
-.campo__entrada,
-.campo textarea {
-  width: 100%;
-  min-height: 56px;
-  padding: 0 var(--sp-16);
-  background: var(--c-white);
-  border: 1px solid var(--c-light-black);
-  border-radius: var(--radius-campo);
-  color: var(--c-black-hole);
-  font-family: var(--font-texto);
-  font-size: var(--fs-body);
-  transition: border-color var(--t-rapida), box-shadow var(--t-rapida);
-}
-.campo textarea { padding: var(--sp-12) var(--sp-16); min-height: 120px; }
-.campo__entrada::placeholder,
-.campo textarea::placeholder {
-  color: var(--c-neutral-grey);
-  opacity: 1;
-}
-.campo__entrada:focus-visible,
-.campo textarea:focus-visible {
-  outline: none;
-  border-color: var(--c-black-hole);
-  box-shadow: 0 0 0 3px var(--c-foco-anel);
-}
-.campo--erro .campo__entrada {
-  border-color: var(--c-black-hole);
-  box-shadow: inset 0 -2px 0 var(--c-black-hole);
-}
-.campo__erro {
-  font-size: var(--fs-pequeno);
-  font-weight: var(--fw-medium);
-  color: var(--c-black-hole);
-}
-.campo__consentimento {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-12);
-  font-size: var(--fs-pequeno);
-  color: var(--c-light-black);
-}
-.campo__consentimento input {
-  margin-top: 0.2em;
-  width: 18px;
-  height: 18px;
-  accent-color: var(--c-black-hole);
-  flex-shrink: 0;
 }
 
 /* ---------- Cards ---------- */

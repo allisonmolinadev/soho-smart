@@ -39,11 +39,19 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/SpaceGrotesk-Bold.woff" crossorigin>
   <link rel="preload" as="image"
         type="image/webp"
-        imagesrcset="assets/img/webp/640/fachada-01-v2-sem-pessoas.webp 640w,
-                     assets/img/webp/1280/fachada-01-v2-sem-pessoas.webp 1280w,
-                     assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
+        media="(min-width: 1024px)"
+        imagesrcset="assets/img/webp/1280/hero-banner-desktop.webp 1280w,
+                     assets/img/webp/1920/hero-banner-desktop.webp 1920w"
         imagesizes="100vw"
-        href="assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp"
+        href="assets/img/webp/1920/hero-banner-desktop.webp"
+        fetchpriority="high">
+  <link rel="preload" as="image"
+        type="image/webp"
+        media="(max-width: 1023px)"
+        imagesrcset="assets/img/webp/640/hero-banner-mobile.webp 640w,
+                     assets/img/webp/1280/hero-banner-mobile.webp 1080w"
+        imagesizes="100vw"
+        href="assets/img/webp/1280/hero-banner-mobile.webp"
         fetchpriority="high">
 
   <!-- Estilos -->
@@ -111,7 +119,8 @@
         <a class="cabecalho__link" href="#empreendimento">O empreendimento</a>
         <a class="cabecalho__link" href="#por-que-investir">Por que investir?</a>
         <a class="cabecalho__link" href="#localizacao">Localização</a>
-        <a class="cabecalho__link" href="#lazer">Lazer</a>
+        <a class="cabecalho__link" href="#lazer" hidden>Lazer</a>
+        <a class="cabecalho__link" href="#galeria">Galeria</a>
         <a class="cabecalho__link" href="#plantas">Plantas</a>
         <a class="cabecalho__link" href="#ficha-tecnica">Ficha Técnica</a>
       </nav>
@@ -149,7 +158,8 @@
       <a class="menu-mobile__link" href="#empreendimento">O empreendimento</a>
       <a class="menu-mobile__link" href="#por-que-investir">Por que investir?</a>
       <a class="menu-mobile__link" href="#localizacao">Localização</a>
-      <a class="menu-mobile__link" href="#lazer">Lazer</a>
+      <a class="menu-mobile__link" href="#lazer" hidden>Lazer</a>
+      <a class="menu-mobile__link" href="#galeria">Galeria</a>
       <a class="menu-mobile__link" href="#plantas">Plantas</a>
       <a class="menu-mobile__link" href="#ficha-tecnica">Ficha Técnica</a>
     </nav>
@@ -174,54 +184,30 @@
            topo e pela borda direita
          - H1 só para SEO (visualmente oculto; o logo é imagem) -->
     <section class="hero" aria-labelledby="hero-titulo">
-      <picture class="hero__foto">
+      <h1 class="visualmente-oculto" id="hero-titulo">SoHo Smart — Studios Residenciais em Catanduva-SP</h1>
+      <!-- Banner pronto (arte do cliente, com logos e textos aplicados).
+           Desktop ≥1024px: 2880×1200 (12:5). Mobile/tablet: 1080×1920 (9:16).
+           Originais em _originais/banners/. -->
+      <picture class="hero__banner">
         <source type="image/webp"
-                srcset="assets/img/webp/640/fachada-01-v2-sem-pessoas.webp 640w,
-                        assets/img/webp/1280/fachada-01-v2-sem-pessoas.webp 1280w,
-                        assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
+                media="(min-width: 1024px)"
+                srcset="assets/img/webp/1280/hero-banner-desktop.webp 1280w,
+                        assets/img/webp/1920/hero-banner-desktop.webp 1920w"
+                sizes="100vw"
+                width="2880" height="1200">
+        <source media="(min-width: 1024px)"
+                srcset="assets/img/hero-banner-desktop.jpg"
+                width="2880" height="1200">
+        <source type="image/webp"
+                srcset="assets/img/webp/640/hero-banner-mobile.webp 640w,
+                        assets/img/webp/1280/hero-banner-mobile.webp 1080w"
                 sizes="100vw">
-        <img src="assets/img/fachada-01-v2-sem-pessoas.jpg"
-             alt=""
-             width="2560" height="1434"
+        <img src="assets/img/hero-banner-mobile.jpg"
+             alt="Breve lançamento: SoHo Smart, Studios Residenciais, by FAJ Empreendimentos e FAJ Invest."
+             width="1080" height="1920"
              fetchpriority="high">
       </picture>
-      <div class="hero__overlay" aria-hidden="true"></div>
-      <div class="hero__pontos" aria-hidden="true"></div>
-      <span class="hero__smart" aria-hidden="true">SMART</span>
-
-      <div class="container hero__conteudo">
-        <h1 class="visualmente-oculto" id="hero-titulo">SoHo Smart — Studios Residenciais em Catanduva-SP</h1>
-
-        <div class="hero__parceiros">
-          <img class="hero__parceiro hero__parceiro--faj-emp"
-               src="assets/logos/faj-empreendimentos-branco.png"
-               alt="FAJ Empreendimentos" width="336" height="38">
-          <img class="hero__parceiro hero__parceiro--faj-invest"
-               src="assets/logos/faj-invest-branco.png"
-               alt="FAJ Invest" width="169" height="38">
-        </div>
-
-        <img class="hero__logo"
-             src="assets/logos/soho-smart-branco-horizontal.png"
-             alt="SoHo Smart"
-             width="1022" height="132">
-
-        <span class="hero__divisor" aria-hidden="true"></span>
-
-        <p class="hero__assinatura">
-          <svg class="hero__circulo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          <span class="hero__studios">Studios</span>
-          <span class="hero__residenciais">Residenciais</span>
-        </p>
-      </div>
     </section>
-
-    <!-- ============================ FAIXA DECORATIVA "SOHO" ============================ -->
-    <div class="faixa-soho" aria-hidden="true">
-      <span class="faixa-soho__palavra">SOHO</span>
-    </div>
 
     <!-- ============================ O EMPREENDIMENTO ============================ -->
     <section id="empreendimento" class="empreendimento">
@@ -245,14 +231,13 @@
           </picture>
         </figure>
       </div>
-      <span class="empreendimento__rephen" aria-hidden="true">SMART</span>
     </section>
 
     <!-- ============================ POR QUE INVESTIR ============================ -->
     <section id="por-que-investir" class="por-que">
       <div class="container">
         <header class="por-que__abertura">
-          <h2 class="por-que__titulo">Por que <b>investir</b> no <b>SoHo Smart</b>?</h2>
+          <h2 class="por-que__titulo">Por que <b>investir</b><br>no <b>SoHo Smart</b>?</h2>
           <p class="por-que__subtitulo">Uma <b>localização estratégica</b>, um público com <b>potencial de demanda por locação</b> e soluções pensadas para tornar o <b>investimento imobiliário</b> mais prático.</p>
         </header>
 
@@ -304,7 +289,6 @@
           </ol>
         </div>
       </div>
-      <span class="por-que__rephen" aria-hidden="true">SMART</span>
     </section>
 
     <!-- ============================ TEASER (fundo branco) ============================
@@ -322,7 +306,8 @@
     </section>
 
     <!-- ============================ FAJ INVEST & HOUSI ============================ -->
-    <section id="faj-invest-housi" class="housi" aria-labelledby="housi-titulo">
+    <!-- Seção oculta a pedido do cliente (2026-12-09). Para reexibir, apague o atributo hidden. -->
+    <section id="faj-invest-housi" class="housi" aria-labelledby="housi-titulo" hidden>
       <div class="container">
 
         <header class="housi__cabecalho">
@@ -403,7 +388,6 @@
          consent) + botão "Ver no Google Maps". Palavra "SMART" gigante
          em Rephen cortada pela borda superior. -->
     <section id="localizacao" class="localizacao" aria-labelledby="localizacao-titulo">
-      <span class="localizacao__rephen" aria-hidden="true">SMART</span>
 
       <div class="container localizacao__interior">
         <header class="localizacao__cabecalho">
@@ -425,8 +409,11 @@
                  alt="Mapa da região do SoHo Smart, na Rua Mogi Guaçu, Jardim Santa Helena, Catanduva-SP. Pontos próximos: FAMECA a 1 min, farmácia a 2 min, Supermercado Iquegami a 3 min, Av. Eng. Nelson Machado a 4 min, Centro a 5 min e Rod. Washington Luis a 9 min."
                  loading="lazy" width="1920" height="1080">
           </button>
-          <p class="localizacao__mapa-faltando" data-dev-apenas>
-            [FALTA: <code>assets/img/mapa-localizacao.png</code> — imagem do mapa não encontrada. Coloque o arquivo na pasta e rode <code>npm run imagens</code>.]
+          <p class="localizacao__mapa-faltando">
+            <span class="localizacao__mapa-faltando-cliente">Mapa ilustrativo da região em finalização. Veja a localização interativa abaixo.</span>
+            <span class="localizacao__mapa-faltando-dev" data-dev-apenas>
+              [FALTA: <code>assets/img/mapa-localizacao.png</code> — imagem do mapa não encontrada. Coloque o arquivo na pasta e rode <code>npm run imagens</code>.]
+            </span>
           </p>
         </figure>
 
@@ -459,436 +446,506 @@
       </div>
     </section>
 
-    <!-- ============================ LAZER E FACILITIES (única faixa escura) ============================ -->
-    <section id="lazer" class="secao lazer secao--escuro">
-      <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">03</div>
-          <h2 class="secao__titulo">Lazer e Facilities</h2>
-          <p class="secao__subtitulo">14 experiências entre o térreo e o rooftop. Lazer completo para quem vive e para quem investe.</p>
+    <!-- ============================ LAZER E FACILITIES ============================
+         Fundo grafite (#1B1B1C), título centralizado + linha fina, faixa
+         horizontal com 14 itens (ícone + nome) e setas Prev/Next, e grade
+         de fotos populada por js/modulos/lazer.js a partir de
+         config.LAZER_FOTOS. Cada foto abre no lightbox; itens com foto
+         correspondente também. -->
+    <!-- Seção oculta a pedido do cliente (2026-12-09). Para reexibir, apague o hidden aqui e nos 3 links "Lazer" (menu, menu mobile, rodapé). -->
+    <section id="lazer" class="secao lazer" hidden>
+      <div class="container lazer__interior">
+        <header class="lazer__cabecalho">
+          <h2 class="lazer__titulo">Lazer e Facilities</h2>
+          <span class="lazer__linha" aria-hidden="true"></span>
         </header>
 
-        <div class="lazer__wrapper">
-          <ul class="lazer__lista">
-            <li class="lazer__item">Lobby</li>
-            <li class="lazer__item">Sala de jogos</li>
-            <li class="lazer__item">Portaria</li>
-            <li class="lazer__item">Delivery</li>
-            <li class="lazer__item">Salão de festas</li>
-            <li class="lazer__item">Área de lazer</li>
-            <li class="lazer__item">Piscina</li>
-            <li class="lazer__item">Elevadores</li>
-            <li class="lazer__item">Academia</li>
-            <li class="lazer__item">Área gourmet</li>
-            <li class="lazer__item">Coworking</li>
-            <li class="lazer__item">Espaço beleza</li>
-            <li class="lazer__item">Lavanderia</li>
-            <li class="lazer__item">Market</li>
+        <div class="lazer__faixa" data-galeria-faixa>
+          <ul class="lazer__lista" data-galeria-faixa-viewport
+              aria-label="14 itens de lazer — role para o lado para ver todos">
+            <li class="lazer__item" data-lazer-item="Piscina">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 15c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M2 19c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M7 12V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7"/>
+              </svg>
+              <span>Piscina</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Market">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9h18l-2 11H5L3 9zM3 9l2-4h14l2 4M9 13v3M15 13v3"/>
+              </svg>
+              <span>Market</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Delivery">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 17V9h11v8H2zM13 11h5l4 4v2h-9"/>
+                <circle cx="6.5" cy="19" r="1.75"/>
+                <circle cx="17.5" cy="19" r="1.75"/>
+              </svg>
+              <span>Delivery</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Espaço beleza">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="6" r="3"/>
+                <circle cx="6" cy="18" r="3"/>
+                <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>
+              </svg>
+              <span>Espaço beleza</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Coworking">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="1.5"/>
+                <path d="M2 20h20"/>
+              </svg>
+              <span>Coworking</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Salão de festas">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15l-1.8-4.2L5.5 9l4.7-1.3zM5 16l.9 2.5L8 19l-2.1.9L5 22l-.9-2.1L2 19l2.1-.5zM19 15l.75 1.9L21.5 17l-1.75.6L19 19.5l-.75-1.9L16.5 17l1.75-.1z"/>
+              </svg>
+              <span>Salão de festas</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Elevadores">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="1.5"/>
+                <path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>
+              </svg>
+              <span>Elevadores</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Lobby">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M2 18v-4a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4M4 18v2M20 18v2"/>
+              </svg>
+              <span>Lobby</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Sala de jogos">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8" cy="8" r="1.1" fill="currentColor"/>
+                <circle cx="16" cy="8" r="1.1" fill="currentColor"/>
+                <circle cx="8" cy="16" r="1.1" fill="currentColor"/>
+                <circle cx="16" cy="16" r="1.1" fill="currentColor"/>
+                <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+              </svg>
+              <span>Sala de jogos</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Portaria">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="12" r="4"/>
+                <path d="M12 12h10M18 12v4M22 12v2"/>
+              </svg>
+              <span>Portaria</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Área de lazer">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L4 14h5v6h6v-6h5L12 2z"/>
+              </svg>
+              <span>Área de lazer</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Academia">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9v6M8 7v10M10 12h4M16 7v10M20 9v6"/>
+              </svg>
+              <span>Academia</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Área gourmet">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 3v6a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V3M8 12v9M17 3c-1.5 0-3 1-3 3v5c0 1 .5 2 1.5 2H17V3zM17 13v8"/>
+              </svg>
+              <span>Área gourmet</span>
+            </li>
+            <li class="lazer__item" data-lazer-item="Lavanderia">
+              <svg class="lazer__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <circle cx="12" cy="14" r="4"/>
+                <circle cx="8" cy="6" r="0.6" fill="currentColor"/>
+                <circle cx="11" cy="6" r="0.6" fill="currentColor"/>
+              </svg>
+              <span>Lavanderia</span>
+            </li>
           </ul>
-        </div>
-      </div>
 
-      <div class="galeria-faixa" data-galeria-faixa>
-        <p class="galeria-faixa__titulo container">Perspectivas</p>
-        <div class="galeria-faixa__viewport" data-galeria-faixa-viewport
-             aria-label="Perspectivas do SoHo Smart — arraste para o lado para ver mais">
-          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
-                  data-src="assets/img/piscina-op3.jpg" data-legenda="Piscina">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/piscina-op3.webp 640w,
-                              assets/img/webp/1280/piscina-op3.webp 1280w,
-                              assets/img/webp/1920/piscina-op3.webp 1920w"
-                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
-              <img src="assets/img/piscina-op3.jpg" alt="Perspectiva da piscina do SoHo Smart" loading="lazy" width="2560" height="1434">
-            </picture>
-            <span class="galeria-faixa__legenda">Piscina</span>
-          </button>
-          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
-                  data-src="assets/img/acesso-01-humanizado.jpg" data-legenda="Entrada residencial">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/acesso-01-humanizado.webp 640w,
-                              assets/img/webp/1280/acesso-01-humanizado.webp 1280w,
-                              assets/img/webp/1920/acesso-01-humanizado.webp 1920w"
-                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
-              <img src="assets/img/acesso-01-humanizado.jpg" alt="Entrada residencial do SoHo Smart" loading="lazy" width="2560" height="1434">
-            </picture>
-            <span class="galeria-faixa__legenda">Entrada residencial</span>
-          </button>
-          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
-                  data-src="assets/img/acesso-comercial-01.jpg" data-legenda="Acesso comercial">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/acesso-comercial-01.webp 640w,
-                              assets/img/webp/1280/acesso-comercial-01.webp 1280w,
-                              assets/img/webp/1920/acesso-comercial-01.webp 1920w"
-                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
-              <img src="assets/img/acesso-comercial-01.jpg" alt="Acesso comercial do SoHo Smart" loading="lazy" width="2560" height="1434">
-            </picture>
-            <span class="galeria-faixa__legenda">Acesso comercial</span>
-          </button>
-          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
-                  data-src="assets/img/fachada-01-v2-sem-pessoas.jpg" data-legenda="Fachada ao pôr do sol">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/fachada-01-v2-sem-pessoas.webp 640w,
-                              assets/img/webp/1280/fachada-01-v2-sem-pessoas.webp 1280w,
-                              assets/img/webp/1920/fachada-01-v2-sem-pessoas.webp 1920w"
-                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
-              <img src="assets/img/fachada-01-v2-sem-pessoas.jpg" alt="Fachada principal do SoHo Smart ao pôr do sol" loading="lazy" width="2560" height="1434">
-            </picture>
-            <span class="galeria-faixa__legenda">Fachada ao pôr do sol</span>
-          </button>
-          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
-                  data-src="assets/img/fachada-02-v2-sem-carros.jpg" data-legenda="Torre em contexto">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/fachada-02-v2-sem-carros.webp 640w,
-                              assets/img/webp/1280/fachada-02-v2-sem-carros.webp 1280w,
-                              assets/img/webp/1920/fachada-02-v2-sem-carros.webp 1920w"
-                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
-              <img src="assets/img/fachada-02-v2-sem-carros.jpg" alt="Torre do SoHo Smart em contexto" loading="lazy" width="2560" height="1434">
-            </picture>
-            <span class="galeria-faixa__legenda">Torre em contexto</span>
-          </button>
-          <button type="button" class="galeria-faixa__item" data-galeria-item data-galeria-grupo="perspectivas"
-                  data-src="assets/img/acesso-02-sem-pessoas.jpg" data-legenda="Entrada com paisagismo">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/acesso-02-sem-pessoas.webp 640w,
-                              assets/img/webp/1280/acesso-02-sem-pessoas.webp 1280w,
-                              assets/img/webp/1920/acesso-02-sem-pessoas.webp 1920w"
-                      sizes="(min-width: 1024px) 54vw, (min-width: 640px) 62vw, 85vw">
-              <img src="assets/img/acesso-02-sem-pessoas.jpg" alt="Entrada residencial com paisagismo" loading="lazy" width="2560" height="1434">
-            </picture>
-            <span class="galeria-faixa__legenda">Entrada com paisagismo</span>
-          </button>
-        </div>
-        <div class="galeria-faixa__controles container">
-          <button type="button" class="galeria-faixa__botao" data-galeria-faixa-prev aria-label="Perspectiva anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <button type="button" class="lazer__seta lazer__seta--prev"
+                  data-galeria-faixa-prev aria-label="Itens anteriores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M15 6l-6 6 6 6"/>
             </svg>
-            <span>Anterior</span>
           </button>
-          <button type="button" class="galeria-faixa__botao galeria-faixa__botao--proximo" data-galeria-faixa-next aria-label="Próxima perspectiva">
-            <span>Próxima</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <button type="button" class="lazer__seta lazer__seta--next"
+                  data-galeria-faixa-next aria-label="Próximos itens">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M9 6l6 6-6 6"/>
             </svg>
           </button>
         </div>
+
+        <!-- Grade populada por js/modulos/lazer.js (config.LAZER_FOTOS) -->
+        <div class="lazer__grade" data-lazer-grade role="list" aria-label="Fotos do lazer"></div>
       </div>
     </section>
 
-    <!-- ============================ PLANTAS ============================ -->
+    <!-- ============================ GALERIA ============================
+         Título "Galeria de fotos" + imagem principal + faixa de miniaturas, sem
+         legendas sobre as fotos. Fotos, ordem e legendas vêm de
+         config.GALERIA_FOTOS; js/modulos/galeria-fotos.js preenche as
+         camadas da principal e as miniaturas. Clicar na principal abre
+         o lightbox (galeria.js). -->
+    <section id="galeria" class="galeria" aria-labelledby="galeria-titulo">
+      <div class="container galeria-fotos" data-galeria-fotos>
+        <h2 id="galeria-titulo" class="galeria-fotos__titulo">Galeria de fotos</h2>
+
+        <div class="galeria-fotos__quadro" data-galeria-quadro>
+          <button type="button" class="galeria-fotos__abrir" data-galeria-abrir aria-label="Ampliar foto em tela cheia">
+            <picture class="galeria-fotos__camada" data-galeria-camada>
+              <source type="image/webp">
+              <img alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            </picture>
+            <picture class="galeria-fotos__camada" data-galeria-camada>
+              <source type="image/webp">
+              <img alt="" width="1920" height="1080" loading="lazy" decoding="async">
+            </picture>
+          </button>
+
+          <div class="galeria-fotos__setas">
+            <button type="button" class="galeria-fotos__seta" data-galeria-anterior aria-label="Foto anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M20 12H4M10 6l-6 6 6 6"/>
+              </svg>
+            </button>
+            <button type="button" class="galeria-fotos__seta" data-galeria-proxima aria-label="Próxima foto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M4 12h16M14 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <ul class="galeria-fotos__miniaturas" data-galeria-miniaturas role="list" aria-label="Miniaturas da galeria"></ul>
+
+        <p class="visualmente-oculto" data-galeria-anuncio aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============================ PLANTAS ============================
+         Layout do print aprovado: coluna de texto à esquerda (logo SoHo,
+         "Planta Baixa", descrição, FAJ Invest, metragem destaque + lista
+         das 3 metragens) e a planta ilustrativa (PNG) à direita. -->
     <section id="plantas" class="secao plantas">
-      <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">04</div>
-          <h2 class="secao__titulo">Plantas</h2>
-        </header>
+      <div class="container plantas__grade">
 
-        <div class="plantas__grade">
+        <div class="plantas__coluna">
+          <img class="plantas__logo plantas__logo--soho"
+               src="assets/logos/soho-smart-branco-horizontal.png"
+               alt="SoHo Smart" width="1022" height="132">
 
-          <div class="plantas__abas" role="tablist" aria-label="Plantas disponíveis">
-            <button type="button" class="aba" role="tab"
-                    id="aba-01" aria-controls="painel-01"
-                    aria-selected="true" tabindex="0"
-                    data-planta-aba="01">
-              <span class="aba__metragem">27,49 m²</span>
-              <span class="aba__label">Opção 01</span>
-            </button>
-            <button type="button" class="aba" role="tab"
-                    id="aba-02" aria-controls="painel-02"
-                    aria-selected="false" tabindex="-1"
-                    data-planta-aba="02">
-              <span class="aba__metragem">26,82 m²</span>
-              <span class="aba__label">Opção 02</span>
-            </button>
-            <button type="button" class="aba" role="tab"
-                    id="aba-03" aria-controls="painel-03"
-                    aria-selected="false" tabindex="-1"
-                    data-planta-aba="03">
-              <span class="aba__metragem">26,82 m²</span>
-              <span class="aba__label">Opção 03</span>
-            </button>
+          <h2 class="plantas__titulo">Planta Baixa</h2>
+          <p class="plantas__subtitulo">Apartamento <b>compacto</b></p>
+
+          <img class="plantas__logo plantas__logo--faj"
+               src="assets/logos/faj-invest-preto.png"
+               alt="FAJ Invest" width="880" height="197">
+
+          <hr class="plantas__linha" aria-hidden="true">
+
+          <div class="plantas__destaque">
+            <p class="plantas__a-partir-de"><b>A partir de</b></p>
+            <p class="plantas__metragem">25,54m²</p>
           </div>
 
-          <div class="plantas__palco">
-            <div class="plantas__painel" id="painel-01" role="tabpanel"
-                 aria-labelledby="aba-01" data-planta-painel="01">
-              <figure class="plantas__card">
-                <img class="plantas__imagem"
-                     src="assets/img/planta-placeholder.svg"
-                     alt="Planta ilustrativa do studio de 27,49 m²"
-                     loading="lazy" width="1000" height="800">
-              </figure>
-              <div class="plantas__dados">
-                <dl class="plantas__ficha">
-                  <div><dt>Tipologia</dt><dd>Studio residencial</dd></div>
-                  <div><dt>Metragem</dt><dd>27,49 m²</dd></div>
-                  <div><dt>Ambientes</dt><dd>Quarto/sala, cozinha integrada, banheiro, sacada</dd></div>
-                </dl>
-                <button type="button" class="btn btn--secundario btn--seta plantas__cta"
-                        data-galeria-item data-galeria-grupo="plantas"
-                        data-src="assets/img/planta-placeholder.svg"
-                        data-legenda="Planta 27,49 m² · Opção 01">
-                  <span>Ampliar planta</span>
-                  <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
+          <p class="plantas__descricao">
+            <b>Dormitório</b> integrado com <b>sala</b> e <b>cozinha</b>,
+            <b>área de serviço</b> na sacada e <b>banheiro</b>.
+          </p>
 
-            <div class="plantas__painel" id="painel-02" role="tabpanel"
-                 aria-labelledby="aba-02" data-planta-painel="02" hidden>
-              <figure class="plantas__card">
-                <img class="plantas__imagem"
-                     src="assets/img/planta-placeholder.svg"
-                     alt="Planta ilustrativa do studio de 26,82 m² — opção 02"
-                     loading="lazy" width="1000" height="800">
-              </figure>
-              <div class="plantas__dados">
-                <dl class="plantas__ficha">
-                  <div><dt>Tipologia</dt><dd>Studio residencial</dd></div>
-                  <div><dt>Metragem</dt><dd>26,82 m²</dd></div>
-                  <div><dt>Ambientes</dt><dd>Quarto/sala, cozinha integrada, banheiro, sacada</dd></div>
-                </dl>
-                <button type="button" class="btn btn--secundario btn--seta plantas__cta"
-                        data-galeria-item data-galeria-grupo="plantas"
-                        data-src="assets/img/planta-placeholder.svg"
-                        data-legenda="Planta 26,82 m² · Opção 02">
-                  <span>Ampliar planta</span>
-                  <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="plantas__painel" id="painel-03" role="tabpanel"
-                 aria-labelledby="aba-03" data-planta-painel="03" hidden>
-              <figure class="plantas__card">
-                <img class="plantas__imagem"
-                     src="assets/img/planta-placeholder.svg"
-                     alt="Planta ilustrativa do studio de 26,82 m² — opção 03"
-                     loading="lazy" width="1000" height="800">
-              </figure>
-              <div class="plantas__dados">
-                <dl class="plantas__ficha">
-                  <div><dt>Tipologia</dt><dd>Studio residencial</dd></div>
-                  <div><dt>Metragem</dt><dd>26,82 m²</dd></div>
-                  <div><dt>Ambientes</dt><dd>Quarto/sala, cozinha integrada, banheiro, sacada</dd></div>
-                </dl>
-                <button type="button" class="btn btn--secundario btn--seta plantas__cta"
-                        data-galeria-item data-galeria-grupo="plantas"
-                        data-src="assets/img/planta-placeholder.svg"
-                        data-legenda="Planta 26,82 m² · Opção 03">
-                  <span>Ampliar planta</span>
-                  <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path d="M5 12h14M13 5l7 7-7 7"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
+          <div class="plantas__metragens">
+            <p class="plantas__metragens-rotulo"><b>Metragens studios</b></p>
+            <ul class="plantas__metragens-lista">
+              <li>25,54m²</li>
+              <li>25,71m²</li>
+              <li>26,03m²</li>
+            </ul>
           </div>
-
         </div>
 
-        <p class="plantas__nota" data-dev-apenas>[FALTA: identificação definitiva de cada planta — "Opção 01/02/03" são rótulos provisórios; as duas plantas de 26,82 m² precisam de nome ou posição no andar para serem diferenciadas.]</p>
+        <figure class="plantas__midia">
+          <p class="plantas__aviso">*Imagens meramente ilustrativas.</p>
+          <button type="button" class="plantas__imagem-botao"
+                  data-galeria-item data-galeria-grupo="planta"
+                  data-src="assets/img/planta-soho-smart.png"
+                  data-legenda="Planta baixa do SoHo Smart — studio compacto"
+                  aria-label="Ampliar planta">
+            <picture>
+              <source type="image/webp"
+                      srcset="assets/img/webp/640/planta-soho-smart.webp 640w,
+                              assets/img/webp/1280/planta-soho-smart.webp 1280w,
+                              assets/img/webp/1920/planta-soho-smart.webp 1920w"
+                      sizes="(min-width: 900px) 50vw, 100vw">
+              <img class="plantas__imagem"
+                   src="assets/img/planta-soho-smart.png"
+                   alt="Planta baixa do studio compacto do SoHo Smart: dormitório integrado com sala e cozinha, área de serviço na sacada e banheiro"
+                   loading="lazy" width="3020" height="3220">
+            </picture>
+          </button>
+        </figure>
+
       </div>
     </section>
 
-    <!-- ============================ ACABAMENTOS ============================ -->
-    <section id="acabamentos" class="secao acabamentos">
-      <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">05</div>
-          <h2 class="secao__titulo">Studio &middot; Acabamentos</h2>
-        </header>
+    <!-- ============================ ACABAMENTOS ============================
+         Composição full-bleed conforme página 10 do book de vendas:
+         foto do casal na sacada à noite ao fundo, FAJ Invest no topo
+         esquerdo, logo SoHo Smart + título "Studios Acabamentos" +
+         descrição no canto inferior esquerdo, e 5 cards pill-shaped à
+         direita (Dormitório, Sala, Banho, Cozinha, Sacada). -->
+    <section id="acabamentos" class="secao acabamentos" aria-labelledby="acabamentos-titulo">
+      <picture class="acabamentos__foto">
+        <source type="image/webp"
+                srcset="assets/img/webp/640/sacada-casal-noite.webp 640w,
+                        assets/img/webp/1280/sacada-casal-noite.webp 1280w,
+                        assets/img/webp/1920/sacada-casal-noite.webp 1920w"
+                sizes="100vw">
+        <img src="assets/img/sacada-casal-noite.png"
+             alt="" aria-hidden="true"
+             loading="lazy" width="1920" height="1080">
+      </picture>
 
-        <div class="acabamentos__composicao">
-          <img class="acabamentos__pontos" src="assets/padrao-pontos.svg" alt="" aria-hidden="true">
-          <div class="acabamentos__bloco recorte recorte--b" aria-hidden="true"></div>
-          <blockquote class="acabamentos__citacao">
-            <p>“O apartamento será entregue com piso e rodapé instalados, revestimento na área do box do banheiro. Metais e louças. Bancada na cozinha e lavatório no banheiro.”</p>
-            <footer class="acabamentos__nota">Conforme memorial descritivo do cliente.</footer>
-          </blockquote>
+      <div class="container acabamentos__grid">
+
+        <div class="acabamentos__texto">
+          <img class="acabamentos__faj-logo"
+               src="assets/logos/faj-invest-branco.png"
+               alt="FAJ Invest" width="880" height="197">
+
+          <div class="acabamentos__final">
+            <p class="acabamentos__marca">
+              <img src="assets/logos/soho-smart-branco-horizontal.png"
+                   alt="SoHo Smart" width="1022" height="132">
+            </p>
+            <h2 class="acabamentos__titulo" id="acabamentos-titulo">
+              Studios<br>Acabamentos
+            </h2>
+            <p class="acabamentos__descricao">
+              O <b>studio</b> será entregue com <b>piso e rodapé instalados</b>,
+              revestimentos em <b>porcelanato na área do box do banheiro</b>
+              e nas paredes hidráulicas. É prevista <b>infraestrutura seca</b>
+              para instalação de equipamentos como ar-condicionado, ponto de
+              TV, telefone/internet e interfone. Haverá <b>exaustão mecânica</b>
+              no banheiro e a <b>medição de água e energia</b> dos studios
+              será <b>individualizada</b>.
+            </p>
+          </div>
         </div>
+
+        <ul class="acabamentos__cards">
+          <li class="acabamentos__card">
+            <span class="acabamentos__card-icone" aria-hidden="true">
+              <img src="assets/icones/cama.png" alt="" width="512" height="512">
+            </span>
+            <div class="acabamentos__card-conteudo">
+              <h3 class="acabamentos__card-titulo">Dormitório</h3>
+              <p class="acabamentos__card-texto">Piso e rodapé laminado</p>
+            </div>
+          </li>
+
+          <li class="acabamentos__card">
+            <span class="acabamentos__card-icone" aria-hidden="true">
+              <img src="assets/icones/sofa.png" alt="" width="512" height="512">
+            </span>
+            <div class="acabamentos__card-conteudo">
+              <h3 class="acabamentos__card-titulo">Sala</h3>
+              <p class="acabamentos__card-texto">Piso e rodapé laminado</p>
+            </div>
+          </li>
+
+          <li class="acabamentos__card">
+            <span class="acabamentos__card-icone" aria-hidden="true">
+              <img src="assets/icones/banho.png" alt="" width="512" height="512">
+            </span>
+            <div class="acabamentos__card-conteudo">
+              <h3 class="acabamentos__card-titulo">Banho</h3>
+              <p class="acabamentos__card-texto">Piso e rodapé em porcelanato, área do box em porcelanato do piso ao forro</p>
+            </div>
+          </li>
+
+          <li class="acabamentos__card">
+            <span class="acabamentos__card-icone" aria-hidden="true">
+              <img src="assets/icones/luva-de-forno.png" alt="" width="512" height="512">
+            </span>
+            <div class="acabamentos__card-conteudo">
+              <h3 class="acabamentos__card-titulo">Cozinha</h3>
+              <p class="acabamentos__card-texto">Piso e rodapé em porcelanato, porcelanato até meia altura na parede hidráulica</p>
+            </div>
+          </li>
+
+          <li class="acabamentos__card">
+            <span class="acabamentos__card-icone" aria-hidden="true">
+              <img src="assets/icones/sacada.png" alt="" width="512" height="512">
+            </span>
+            <div class="acabamentos__card-conteudo">
+              <h3 class="acabamentos__card-titulo">Sacada</h3>
+              <p class="acabamentos__card-texto">Piso e rodapé em porcelanato</p>
+            </div>
+          </li>
+        </ul>
+
       </div>
+
     </section>
 
-    <!-- ============================ FICHA TÉCNICA ============================ -->
+    <!-- ============================ FICHA TÉCNICA ============================
+         Grade de 2 colunas no modelo do print aprovado: cada célula com
+         rótulo numerado pequeno ("01 · ÁREA DO TERRENO") e valor grande
+         (Space Grotesk Light) seguido do complemento. As células saem
+         de conteudo.FICHA_TECNICA (js/conteudo.js) via js/modulos/
+         ficha-tecnica.js — itens com valor vazio não aparecem e a
+         numeração se auto-ajusta. Se o nº visível for ímpar, o último
+         ocupa as 2 colunas automaticamente. Fundo preto, texto branco. -->
     <section id="ficha-tecnica" class="secao ficha-tecnica">
-      <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">06</div>
-          <h2 class="secao__titulo">Ficha Técnica</h2>
-        </header>
-
-        <dl class="ficha">
-
-          <div class="ficha__linha">
-            <dt class="ficha__rotulo">Área do terreno</dt>
-            <dd class="ficha__valor">3.928,50 m²</dd>
-          </div>
-
-          <!-- Linhas pendentes: ao preencher o valor, remova o atributo data-pendente -->
-          <div class="ficha__linha" data-pendente>
-            <dt class="ficha__rotulo">Área Construída Total</dt>
-            <dd class="ficha__valor"></dd>
-          </div>
-          <div class="ficha__linha" data-pendente>
-            <dt class="ficha__rotulo">Área Privativa Total</dt>
-            <dd class="ficha__valor"></dd>
-          </div>
-          <div class="ficha__linha" data-pendente>
-            <dt class="ficha__rotulo">Área Comum Construída</dt>
-            <dd class="ficha__valor"></dd>
-          </div>
-
-          <div class="ficha__linha">
-            <dt class="ficha__rotulo">Tipologia</dt>
-            <dd class="ficha__valor">Studios Residenciais</dd>
-          </div>
-
-          <div class="ficha__linha ficha__linha--destaque">
-            <dt class="ficha__rotulo">Número Total de Unidades</dt>
-            <dd class="ficha__valor ficha__valor--destaque">418 unidades</dd>
-          </div>
-
-          <div class="ficha__linha">
-            <dt class="ficha__rotulo">Quantidade de Elevadores</dt>
-            <dd class="ficha__valor">3 elevadores na torre + 1 elevador exclusivo para as áreas comerciais (Subsolo 1 ao Térreo)</dd>
-          </div>
-
-          <div class="ficha__linha">
-            <dt class="ficha__rotulo">Quantidade de Torres</dt>
-            <dd class="ficha__valor">1 torre</dd>
-          </div>
-
-          <div class="ficha__linha">
-            <dt class="ficha__rotulo">Quantidade de Unidades por andar</dt>
-            <dd class="ficha__valor">22 unidades por andar</dd>
-          </div>
-
-          <div class="ficha__linha">
-            <dt class="ficha__rotulo">Quantidade de Pavimentos</dt>
-            <dd class="ficha__valor">
-              <span>3 subsolos</span>
-              <span>Térreo</span>
-              <span class="ficha__item--destaque">19 Pavimentos tipo</span>
-              <span>Rooftop</span>
-            </dd>
-          </div>
-
-        </dl>
+      <div class="container ficha-tecnica__grade">
+        <div class="ficha-tecnica__conteudo">
+          <h2 class="ficha-tecnica__titulo">Os números<br><em>do projeto.</em></h2>
+          <dl class="ficha" data-ficha></dl>
+          <img class="ficha-tecnica__logo"
+               src="assets/logos/soho-smart-branco-horizontal.png"
+               alt="SoHo Smart" width="1022" height="132" loading="lazy" decoding="async">
+        </div>
+        <figure class="ficha-tecnica__figura">
+          <picture>
+            <source type="image/webp" srcset="assets/img/webp/640/predio.webp 640w, assets/img/webp/1280/predio.webp 1280w, assets/img/webp/1920/predio.webp 1920w" sizes="(min-width: 1024px) 45vw, 100vw">
+            <img src="assets/img/predio.png" alt="Ilustração do prédio do SoHo Smart" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
     </section>
 
-    <!-- ============================ PRÉ-VENDA ============================ -->
-    <section id="pre-venda" class="secao pre-venda">
-      <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">07</div>
-          <h2 class="secao__titulo pre-venda__titulo">Faça seu cadastro e saia na frente!</h2>
-          <p class="secao__subtitulo pre-venda__sub">Quem se antecipa, escolhe melhor.</p>
-        </header>
+    <!-- ============================ PRÉ-VENDA (CADASTRO) ============================ -->
+    <!-- Formato da seção de contato do SoHo Business. Envio, validação e
+         redirecionamento para obrigado/ em js/modulos/formulario.js. -->
+    <section id="pre-venda" class="cadastro" aria-labelledby="cadastro-titulo">
+      <div class="container cadastro__grade">
 
-        <div class="pre-venda__grade">
+        <figure class="cadastro__midia">
+          <!-- PROVISÓRIO: foto da fachada em recorte 4:5. Trocar por
+               assets/img/torre-recorte.png (PNG com fundo transparente) quando chegar. -->
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/img/webp/640/fachada-02-v2-sem-carros.webp 640w,
+                            assets/img/webp/1280/fachada-02-v2-sem-carros.webp 1280w,
+                            assets/img/webp/1920/fachada-02-v2-sem-carros.webp 1920w"
+                    sizes="(min-width: 861px) 40vw, 100vw">
+            <img class="cadastro__imagem"
+                 src="assets/img/fachada-02-v2-sem-carros.jpg"
+                 alt="Fachada do SoHo Smart"
+                 loading="lazy" decoding="async" width="2560" height="1434">
+          </picture>
+        </figure>
 
-          <div class="pre-venda__intro">
-            <figure class="pre-venda__midia">
-              <picture>
-                <source type="image/webp"
-                        srcset="assets/img/webp/640/acesso-01-humanizado.webp 640w,
-                                assets/img/webp/1280/acesso-01-humanizado.webp 1280w,
-                                assets/img/webp/1920/acesso-01-humanizado.webp 1920w"
-                        sizes="(min-width: 900px) 50vw, 100vw">
-                <img class="pre-venda__imagem"
-                     src="assets/img/acesso-01-humanizado.jpg"
-                     alt="Entrada residencial do SoHo Smart em Catanduva"
-                     loading="lazy" width="2560" height="1434">
-              </picture>
-            </figure>
-          </div>
+        <div class="cadastro__conteudo">
+          <h2 id="cadastro-titulo" class="cadastro__titulo">Faça seu cadastro e <em>saia na frente!</em></h2>
+          <p class="cadastro__subtitulo">Quem se antecipa, escolhe melhor.</p>
+          <p class="cadastro__apoio">Material completo com plantas, especificações, projeto arquitetônico e valores sob consulta.</p>
 
-          <form class="pre-venda__form" data-pre-venda novalidate aria-label="Cadastro de pré-venda">
+          <form class="cadastro__form" data-pre-venda novalidate aria-labelledby="cadastro-titulo">
 
-            <!-- Honeypot contra bots (invisível para humanos) -->
+            <!-- Campo isca contra bots (invisível para humanos) -->
             <div class="honeypot" aria-hidden="true">
               <label for="website">Site (não preencher)</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="campo">
-              <label class="campo__rotulo" for="nome">Nome</label>
-              <input class="campo__entrada" id="nome" name="nome"
-                     type="text" required autocomplete="name"
-                     aria-describedby="erro-nome">
-              <p class="campo__erro" id="erro-nome" data-erro-nome hidden></p>
+            <div class="cadastro__linha">
+              <div class="cadastro__campo">
+                <label class="visualmente-oculto" for="nome">Nome*</label>
+                <input class="cadastro__entrada" id="nome" name="nome" type="text"
+                       placeholder="Nome*" required autocomplete="given-name"
+                       aria-describedby="erro-nome">
+                <p class="cadastro__erro" id="erro-nome" data-erro-nome hidden></p>
+              </div>
+              <div class="cadastro__campo">
+                <label class="visualmente-oculto" for="sobrenome">Sobrenome*</label>
+                <input class="cadastro__entrada" id="sobrenome" name="sobrenome" type="text"
+                       placeholder="Sobrenome*" required autocomplete="family-name"
+                       aria-describedby="erro-sobrenome">
+                <p class="cadastro__erro" id="erro-sobrenome" data-erro-sobrenome hidden></p>
+              </div>
             </div>
 
-            <div class="campo">
-              <label class="campo__rotulo" for="whatsapp">WhatsApp</label>
-              <input class="campo__entrada" id="whatsapp" name="whatsapp"
-                     type="tel" required inputmode="numeric"
-                     autocomplete="tel-national"
-                     placeholder="(00) 00000-0000"
-                     aria-describedby="erro-whatsapp">
-              <p class="campo__erro" id="erro-whatsapp" data-erro-whatsapp hidden></p>
+            <div class="cadastro__campo">
+              <label class="visualmente-oculto" for="telefone">Telefone*</label>
+              <input class="cadastro__entrada" id="telefone" name="telefone" type="tel"
+                     placeholder="Telefone*" required inputmode="numeric" autocomplete="tel-national"
+                     aria-describedby="erro-telefone">
+              <p class="cadastro__erro" id="erro-telefone" data-erro-telefone hidden></p>
             </div>
 
-            <div class="campo">
-              <label class="campo__rotulo" for="email">E-mail</label>
-              <input class="campo__entrada" id="email" name="email"
-                     type="email" required autocomplete="email"
-                     placeholder="voce@exemplo.com.br"
+            <div class="cadastro__campo">
+              <label class="visualmente-oculto" for="email">E-mail*</label>
+              <input class="cadastro__entrada" id="email" name="email" type="email"
+                     placeholder="E-mail*" required autocomplete="email"
                      aria-describedby="erro-email">
-              <p class="campo__erro" id="erro-email" data-erro-email hidden></p>
+              <p class="cadastro__erro" id="erro-email" data-erro-email hidden></p>
             </div>
 
-            <div class="campo">
-              <label class="campo__consentimento">
-                <input type="checkbox" name="consentimento" required
-                       aria-describedby="erro-consentimento">
-                <span>Autorizo a FAJ Empreendimentos a entrar em contato comigo sobre o SoHo Smart, conforme a Política de Privacidade.</span>
+            <div class="cadastro__aceite">
+              <label class="cadastro__aceite-rotulo">
+                <input type="checkbox" name="aceite" required aria-describedby="erro-aceite">
+                <span>Aceito receber informações sobre o empreendimento SoHo Smart e demais comunicações da FAJ Invest por e-mail, telefone e WhatsApp.*</span>
               </label>
-              <p class="campo__erro" id="erro-consentimento" data-erro-consentimento hidden></p>
+              <p class="cadastro__erro" id="erro-aceite" data-erro-aceite hidden></p>
             </div>
 
-            <button type="submit" class="btn btn--principal">Enviar cadastro</button>
+            <button type="submit" class="cadastro__botao">
+              <span data-botao-texto>Cadastre-se</span>
+              <span class="cadastro__botao-seta" aria-hidden="true">→</span>
+            </button>
 
-            <p class="pre-venda__mensagem" role="alert" data-mensagem-erro hidden></p>
+            <p class="cadastro__falha" role="alert" data-mensagem-erro hidden></p>
           </form>
-
         </div>
+
       </div>
     </section>
 
     <!-- ============================ EQUIPE ============================ -->
-    <section id="equipe" class="secao equipe">
-      <div class="container">
-        <header class="secao__cabecalho">
-          <div class="secao__numero">08</div>
-          <h2 class="secao__titulo">Equipe</h2>
-        </header>
+    <section id="equipe" class="equipe" aria-labelledby="equipe-titulo">
+      <div class="container equipe__grade">
+        <h2 id="equipe-titulo" class="visualmente-oculto">Equipe</h2>
 
-        <div class="equipe__grade">
+        <div class="equipe__creditos">
           <div class="equipe__bloco">
-            <p class="equipe__rotulo">Incorporação e Construção</p>
-            <img class="equipe__logo"
-                 src="assets/logos/faj-empreendimentos-preto.png"
+            <p class="equipe__rotulo">Realização</p>
+            <img class="equipe__logo equipe__logo--faj"
+                 src="assets/logos/faj-empreendimentos-branco.png"
                  alt="FAJ Empreendimentos"
-                 width="220" height="44">
+                 width="22373" height="2530" loading="lazy" decoding="async">
           </div>
           <div class="equipe__bloco">
-            <p class="equipe__rotulo">Projeto Arquitetônico, interiores e paisagismo</p>
-            <p class="equipe__valor">Lucas Fernandes</p>
+            <p class="equipe__rotulo">Linha</p>
+            <img class="equipe__logo equipe__logo--invest"
+                 src="assets/logos/faj-invest-branco.png"
+                 alt="FAJ Invest"
+                 width="880" height="197" loading="lazy" decoding="async">
           </div>
+          <div class="equipe__bloco">
+            <p class="equipe__rotulo">Projeto arquitetônico, interiores e paisagismo</p>
+            <img class="equipe__logo equipe__logo--lucas"
+                 src="assets/logos/lucas-fernandes-arquitetos-branco.png"
+                 alt="Lucas Fernandes Arquitetos"
+                 width="430" height="100" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="equipe__texto">
+          <p class="equipe__titulo">Construímos ativos que<br><em>atravessam o tempo.</em></p>
+          <p>A FAJ Invest atua no desenvolvimento de empreendimentos imobiliários com estratégia, consistência e visão de longo prazo.</p>
+          <p>O SoHo Smart é parte de um portfólio pensado para investidores que valorizam localização, qualidade construtiva e decisões sólidas.</p>
+          <a class="equipe__botao" href="https://fajinvest.com.br" target="_blank" rel="noopener"
+             data-faj-invest-link
+             aria-label="Conheça mais sobre a FAJ Invest (abre em nova aba)">
+            <span class="equipe__botao-texto">Conheça mais sobre a</span>
+            <img class="equipe__botao-logo" src="assets/logos/faj-invest-branco.png" alt=""
+                 width="880" height="197" loading="lazy" decoding="async">
+            <span class="equipe__botao-seta" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -896,37 +953,90 @@
   </main>
 
   <!-- ============================ RODAPÉ ============================ -->
-  <footer class="rodape">
+  <!-- Dados dinâmicos (WhatsApp, endereço, links legais, ano, registro de
+       incorporação) são preenchidos por js/modulos/rodape.js a partir de
+       js/config.js. -->
+  <footer class="rodape" data-rodape>
     <div class="container">
 
-      <div class="rodape__logos">
-        <img class="rodape__logo rodape__logo--soho"
-             src="assets/logos/soho-smart-branco.png" alt="SoHo Smart" width="120" height="28">
-        <img class="rodape__logo"
-             src="assets/logos/faj-invest-branco.png" alt="FAJ Invest" width="160" height="36">
-        <img class="rodape__logo"
-             src="assets/logos/faj-empreendimentos-branco.png" alt="FAJ Empreendimentos" width="200" height="36">
-      </div>
+      <div class="rodape__colunas">
+        <div class="rodape__coluna rodape__coluna--marca">
+          <img class="rodape__logo"
+               src="assets/logos/soho-smart-branco.png" alt="SoHo Smart"
+               width="120" height="28" loading="lazy" decoding="async">
+          <p class="rodape__descricao">Empreendimento residencial realizado pela FAJ Invest em Catanduva-SP.</p>
+        </div>
 
-      <div class="rodape__info">
-        <div class="rodape__legais">
-          <p>Imagens meramente ilustrativas.</p>
-          <p data-dev-apenas>Registro de incorporação: [FALTA: número do registro]</p>
-          <p>Creci: 042841-J</p>
+        <nav class="rodape__coluna" aria-labelledby="rodape-empreendimento">
+          <p id="rodape-empreendimento" class="rodape__rotulo">Empreendimento</p>
+          <ul class="rodape__lista" role="list">
+            <li><a class="rodape__link" href="#empreendimento">Sobre</a></li>
+            <li><a class="rodape__link" href="#por-que-investir">Por que investir</a></li>
+            <li><a class="rodape__link" href="#localizacao">Localização</a></li>
+            <li hidden><a class="rodape__link" href="#lazer">Lazer</a></li>
+            <li><a class="rodape__link" href="#galeria">Galeria</a></li>
+            <li><a class="rodape__link" href="#plantas">Plantas</a></li>
+            <li><a class="rodape__link" href="#ficha-tecnica">Ficha técnica</a></li>
+          </ul>
+        </nav>
+
+        <nav class="rodape__coluna" aria-labelledby="rodape-institucional">
+          <p id="rodape-institucional" class="rodape__rotulo">Institucional</p>
+          <ul class="rodape__lista" role="list">
+            <li data-rodape-url="URL_FAJ_INVEST" hidden>
+              <a class="rodape__link" target="_blank" rel="noopener">FAJ Invest<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+            </li>
+            <li data-rodape-url="URL_POLITICA_PRIVACIDADE" hidden>
+              <a class="rodape__link" target="_blank" rel="noopener">Política de privacidade<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+            </li>
+            <li data-rodape-url="URL_TERMOS_USO" hidden>
+              <a class="rodape__link" target="_blank" rel="noopener">Termos de uso<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="rodape__coluna">
+          <p class="rodape__rotulo">Contato</p>
+          <ul class="rodape__lista rodape__lista--contato" role="list">
+            <li data-rodape-whatsapp hidden>
+              <a class="rodape__link rodape__link--icone" target="_blank" rel="noopener">
+                <svg class="rodape__icone" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                     stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.4l-4.5 1.1z"/>
+                  <path d="M9 8.6c0-.4.3-.8.7-.8h.6c.2 0 .4.1.5.3l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.2.1.3.3.3.5v.6c0 .4-.4.7-.8.7A7 7 0 0 1 9 8.6z"/>
+                </svg>
+                <span data-rodape-whatsapp-numero></span>
+                <span class="visualmente-oculto"> (WhatsApp, abre em nova aba)</span>
+              </a>
+            </li>
+            <li data-rodape-endereco hidden>
+              <address class="rodape__endereco"></address>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div class="rodape__barra">
-        <p>© 2026 FAJ Empreendimentos. Todos os direitos reservados.</p>
-        <!-- FALTA: URL da política de privacidade — atualizar o href abaixo -->
-        <a class="rodape__link" href="#" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+      <div class="rodape__direitos">
+        <p>© <span data-rodape-ano>2026</span> FAJ Invest · Todos os direitos reservados</p>
+        <p>Perspectiva artística · Imagens ilustrativas</p>
+        <p class="rodape__registro">Creci 042841-J<span data-rodape-registro></span><span data-dev-apenas data-rodape-registro-falta> · [FALTA: registro de incorporação]</span></p>
       </div>
 
     </div>
-    <div class="rodape__fundo" aria-hidden="true">
-      <span class="rodape__manchete manchete">SoHo Smart</span>
+
+    <div class="rodape__marca" aria-hidden="true">
+      <img src="assets/logos/faj-invest-branco-rodape.png" alt="" width="2880" height="640"
+           loading="lazy" decoding="async">
     </div>
   </footer>
+
+  <!-- Botão "voltar ao topo" — aparece após rolar 1 tela (js/modulos/voltar-topo.js) -->
+  <button type="button" class="voltar-topo" data-voltar-topo aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+         stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </svg>
+  </button>
 
   <!-- ============================ AVISO DE COOKIES ============================ -->
   <div class="cookies" data-cookies role="region" aria-label="Aviso de cookies" hidden>

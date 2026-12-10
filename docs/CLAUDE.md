@@ -35,15 +35,16 @@ Página única, estática, pensada para captar cadastros de pré-venda. Hospedag
 
 ### Tipografia
 - **Space Grotesk** (`Light/Regular/Medium/SemiBold/Bold.woff`): fonte única do site. Light para mensagens de reforço (ex.: subtítulo do hero), Medium para títulos informativos, SemiBold para dados e números, Regular para corpo, **Bold para manchetes XL**.
-- Escala de display: `--fs-display-s/m/l` para títulos normais, `--fs-display-xl` (clamp 60→220px) para **manchetes de impacto** (hero, rodapé decorativo, nome do bairro na transição). Manchete XL usa `line-height: 0.95` e `letter-spacing: -0.03em` (tokens `--lh-manchete`, `--ls-manchete`).
+- Escala de display: `--fs-display-s/m/l` para títulos normais, `--fs-display-xl` (clamp 60→220px) para **manchetes de impacto** (hero, nome do bairro na transição). Manchete XL usa `line-height: 0.95` e `letter-spacing: -0.03em` (tokens `--lh-manchete`, `--ls-manchete`).
 - Texto corrido: **18px desktop / 17px mobile**, entrelinha 1.6, no máx. **70 caracteres por linha**.
 - Carregar com `@font-face` + `font-display: swap`. Formato disponível é `.woff` (não há `.woff2`).
 - **Rephen foi removida da build (decisão do cliente, 2026-11-27)** e **continua removida mesmo se briefs de redesign pedirem ela de volta** — qualquer título grande vira Space Grotesk Bold. O `.woff` original fica em `_originais/fonts/` apenas para arquivo. Para reintroduzir, exigir decisão explícita do cliente.
 
 ### Logos — nunca escrever "SoHo Smart" com fonte no lugar do logo
 - SoHo Smart: `preto` sobre fundo claro, `branco` sobre imagem/fundo escuro, `cinza` reservado para fundo muito claro de baixo contraste.
-- FAJ Empreendimentos: aparece no hero ("by FAJ Empreendimentos"), seção Equipe e rodapé.
-- FAJ Invest: no rodapé.
+- FAJ Empreendimentos: aparece no hero ("by FAJ Empreendimentos"), seção Equipe.
+- Lucas Fernandes Arquitetos (`lucas-fernandes-arquitetos-branco.png`): crédito de projeto na seção Equipe.
+- FAJ Invest: na seção Equipe (crédito "Linha" + dentro do botão) e no rodapé (logo gigante decorativo cortado na base + nos direitos).
 - Respeitar área de proteção do manual (relação `1x` / `3x`). Nunca distorcer, recolorir ou aplicar efeito.
 
 ### Recursos gráficos
@@ -68,21 +69,29 @@ Página única, estática, pensada para captar cadastros de pré-venda. Hospedag
 - Rolagem suave respeitando `prefers-reduced-motion`.
 - Imagens: `<picture>` com `<source type="image/webp">` + fallback JPEG nas 11 imagens grandes (hero, empreendimento, por que investir, transição, pré-venda, 6 da galeria-faixa). `loading="lazy"` em tudo exceto hero; hero com `fetchpriority="high"` e `<link rel="preload" imagesrcset imagesizes="100vw">` apontando WebP. Rodar `npm run imagens` (sharp) para gerar `assets/img/webp/{640,1280,1920}/`.
 - **Modo desenvolvimento**: `MODO_DESENVOLVIMENTO: true` em `js/config.js` ou `?dev=1` na URL aplica `.modo-dev` em `<html>`. CSS `html:not(.modo-dev) [data-dev-apenas] { display: none !important; }` esconde avisos de pendência em produção. Nenhum `[FALTA: ...]` vaza para o público.
-- Formulário só no frontend por enquanto: validação, captura de UTM + página de origem, endpoint via `js/config.js` (`FORM_ENDPOINT`). Vazio → simula envio. Honeypot contra spam.
-- `js/config.js` centraliza: `MODO_DESENVOLVIMENTO`, `FORM_ENDPOINT`, WhatsApp, coordenadas dos marcadores do mapa, GTM ID, Meta Pixel ID. **Analytics só carrega após "Aceitar" no banner de cookies.**
+- Formulário de cadastro: validação no cliente, captura de UTMs, POST JSON para `FORM_ENDPOINT` (webhook do grupo, `origem: "site-soho-smart"`, formato igual ao do SoHo Business — ver `INTEGRACAO.md`). Sucesso → `obrigado/` (página própria, noindex). Vazio → simula envio e redireciona. Honeypot contra spam.
+- `js/config.js` centraliza: `MODO_DESENVOLVIMENTO`, `FORM_ENDPOINT`, WhatsApp, coordenadas dos marcadores do mapa, GTM ID, Meta Pixel ID, TikTok Pixel ID, URLs legais, endereço e registro de incorporação. **Analytics só carrega após "Aceitar" no banner de cookies** (inclusive os pixels de "Lead" na página `obrigado/`).
 - SEO: `lang="pt-BR"`, único `h1`, hierarquia correta de títulos, Open Graph, favicon do logo, JSON-LD do empreendimento e da FAJ Empreendimentos.
 - Acessibilidade: navegação completa por teclado, foco visível, `aria-current` no menu, lightbox com foco preso e Esc.
 - Meta: Lighthouse 90+ nas 4 categorias no celular.
 
 ### 6.1 Direção visual editorial (redesign dez/2026)
-- **Manchetes XL** em Space Grotesk Bold `--fs-display-xl` (60→220px) em pontos de impacto: "SoHo Smart" decorativo no rodapé (stroke 1px branco 18% opacity), "SMART" opacity 0.045 atrás da seção empreendimento, "Catanduva" em `mix-blend-mode: difference` sobre foto na transição.
-- **Ritmo editorial**: seção empreendimento com grid `480px + 1fr` e margin-right negativo (imagem sangrando), "Por que investir" como lista 01-04 com foto sticky, "Plantas" com dados ao lado do card (grid `1.6fr + 1fr`), Pré-venda com imagem sangrando até a borda da viewport via `margin-left: calc((100vw - var(--container-max)) / -2 - var(--container-pad))`.
-- **Faixa escura**: `.secao--escuro` (background Black Hole) **só** na seção Lazer. Fora dela, rodapé é a única exceção de fundo escuro no site.
+- **Manchetes XL** em Space Grotesk Bold `--fs-display-xl` (60→220px) em pontos de impacto: "Catanduva" em `mix-blend-mode: difference` sobre foto na transição.
+- **Hero = banner pronto do cliente** (10/12/2026): `<picture class="hero__banner">` com arte desktop `hero-banner-desktop.jpg` 2880×1200 (≥1024px) e mobile `hero-banner-mobile.jpg` 1080×1920; logos e textos já vêm na arte, nada sobreposto em HTML. Imagem inteira sem recorte (altura segue a proporção), respiro preto de `--altura-cabecalho` acima. Originais em `_originais/banners/`. Para trocar a arte: substituir os 2 JPG em `assets/img/` e rodar `npm run imagens`.
+- **Ritmo editorial**: seção empreendimento com grid `480px + 1fr` e margin-right negativo (imagem sangrando), "Por que investir" como lista 01-04 com foto sticky, "Plantas" com dados ao lado do card (grid `1.6fr + 1fr`).
+- **Faixa escura**: `.secao--escuro` (background Black Hole) na seção Lazer. Galeria, Ficha Técnica e Equipe também têm fundo preto (pedidos do cliente, dez/2026), além do rodapé.
 - **Galeria horizontal**: `.galeria-faixa` com `scroll-snap-type: x mandatory`, itens 85vw (mobile) / 62vw (tablet) / 54vw (desktop), botões Prev/Next em `js/modulos/galeria.js` (`iniciarFaixaHorizontal`).
+- **Galeria de fotos** (seção `#galeria`): fundo Black Hole, imagem principal na coluna de conteúdo (16:9; 4:3 e largura total até 767px) com setas quadradas no canto inferior direito + faixa de miniaturas 4:3 (80px; 56px no mobile) com rolagem horizontal sem barra. Navegação circular por setas, miniaturas, ←/→ com foco na galeria e arraste no mobile; sem autoplay. Troca por crossfade de 300ms entre duas camadas `<picture>`. Clicar na principal abre o lightbox via `abrirLightbox()` exportado de `galeria.js`. Montada por `js/modulos/galeria-fotos.js` a partir de `config.GALERIA_FOTOS` (`arquivo`, `legenda`, `posicao` opcional). Título "Galeria de fotos" visível e centralizado; sem legendas sobre as fotos.
+- **Ficha Técnica em grade** (seção `#ficha-tecnica`): título "Os números / *do projeto.*" + grade + logo SoHo Smart horizontal na metade esquerda (≥1024px) e a ilustração `predio.png` (traço branco, vertical) na direita (coluna `1.15fr`) com `object-fit: contain`, ampliada (imagem em `position: absolute`, `inset: 14% 0 0` — mexa nesse 14% para aumentar/diminuir), avança até a borda direita da tela (margin-right negativo) e encosta no fim da seção (margin-bottom negativo); abaixo de 1024px a imagem desce para baixo da ficha (máx. 26rem). Fundo preto, ficha em 2 cols, 1 no mobile; linhas 1px em branco 12% via `gap: 1px` + background no `<dl>`. Cada célula: rótulo numerado pequeno (`01 · ÁREA DO TERRENO`, caixa alta, cinza) + valor grande em Space Grotesk Light + complemento ao lado + nota opcional. Dados em `js/conteudo.js` → `FICHA_TECNICA`; renderização em `js/modulos/ficha-tecnica.js`. Itens com `valor: ""` somem e a numeração se reajusta; se o nº visível for ímpar, o último automaticamente vira `grid-column: 1 / -1`. `semNumero` oculta o `NN ·`; `largoFull` força 2 cols. Numeração é decorativa (`aria-hidden`); HTML é `<dl><div><dt><dd></div></dl>` (padrão HTML5 válido). **Sem animação de contagem.**
+- **Equipe** (seção `#equipe`): fundo Black Hole, padding ~200px em 1920 (96px até 1023px). 2 colunas ≥1024px (`40% 50%`, `justify-content: space-between`; a direita ficou 50% e não 35% porque o título de 56px não cabia em 2 linhas): créditos à esquerda (rótulo 12px caixa alta 0.2em em `--c-neutral-grey` + logo FAJ Empreendimentos branco ~340px / FAJ Invest branco ~220px / logo Lucas Fernandes Arquitetos branco ~220px) e à direita título "Construímos ativos que / *atravessam o tempo.*" (Regular + Light itálico sintético, 36→56px, lh 1.05), 2 parágrafos 75% branco (máx. 70ch) e botão retangular (borda 1px branco 40% → 100% no hover, seta desloca 4px) com "CONHEÇA MAIS SOBRE A" + logo FAJ Invest (`alt=""`) + →, link em `config.URL_FAJ_INVEST` aplicado por `js/modulos/equipe.js`, nova aba, `aria-label` próprio. `h2` "Equipe" visualmente oculto. Textos aguardam aprovação em `PENDENCIAS.md`.
+- **Cadastro** (seção `#pre-venda`, classes `.cadastro__*`): formato da seção de contato do SoHo Business. Fundo `--c-wild-sand`, borda superior 1px, padding 140px topo / 0 base (96px até 860px). Grade `0.78fr 1.22fr`: imagem da torre à esquerda encostada na base (provisória: foto `fachada-02-v2-sem-carros` 4:5 `object-fit: cover`; definitiva `assets/img/torre-recorte.png` pendente) + título "Faça seu cadastro e *saia na frente!*" (itálico Light cinza), subtítulo, apoio e form. Campos com placeholder + `<label>` visualmente oculto, só linha inferior 1px (2px no foco), Nome+Sobrenome lado a lado (1 por linha ≤480px), 16px no celular. Botão preto "Cadastre-se →" (hover transparente, seta 6px; "Enviando…" desabilitado 60%). Erros 13px em `--c-erro` (#c0392b, único token de cor funcional, só para erros). Até 860px: 1 coluna, form primeiro, imagem depois. Página `obrigado/` (`css/obrigado.css`, `js/obrigado.js`): fundo preto + fachada sob camada 82→93%, conteúdo central 580px com entrada suave.
+- **Rodapé** (`footer.rodape`): fundo Black Hole, `overflow: clip`, linha 1px branco 12% no topo das colunas separando da seção Equipe (também preta). 4 colunas ≥1024px (`30% 1fr 1fr 1.3fr`), 2 no tablet, 1 no celular (40px entre blocos): Marca (logo SoHo Smart branco 96px + descrição 15px 85% branco) · Empreendimento (âncoras do menu) · Institucional (FAJ Invest / Política de privacidade / Termos de uso — URLs em `config`, vazio = some) · Contato (WhatsApp com ícone traço fino a partir de `config.WHATSAPP`, endereço de `config.ENDERECO_PLANTAO` em lista de linhas). Rótulos 11px caixa alta 0.25em `--c-neutral-grey`; links Medium 15px com sublinhado 1px que surge da esquerda (`::after` scaleX). Barra de direitos: linha 1px branco 12%, textos 11px caixa alta 0.2em cinza — ano automático, "Creci 042841-J" + registro de incorporação de `config.REGISTRO_INCORPORACAO` (vazio = só Creci; `[FALTA: ...]` com `data-dev-apenas`). Fecha com o logo FAJ Invest em 100% da largura, só ~60% da altura visível (`.rodape__marca` com altura calculada pela proporção do PNG), `aria-hidden`. Tudo preenchido por `js/modulos/rodape.js`.
+- **Voltar ao topo** (`.voltar-topo`, `js/modulos/voltar-topo.js`): círculo fixo 52px (44px no celular) no canto inferior direito, aparece após 1 tela de rolagem, rolagem suave (instantânea com reduced motion). Sobe automaticamente via `--voltar-topo-bottom` para não cobrir o WhatsApp flutuante nem o aviso de cookies.
 - **Animações discretas** (`js/modulos/animacoes.js`), todas respeitando `prefers-reduced-motion: reduce`:
   - Reveal por `clip-path: inset(0 100% 0 0)` em `[data-revelar]` (IntersectionObserver threshold 0.2, 900ms).
   - Contagem numérica em `[data-contar]` (1400ms easing cubic, `Intl.NumberFormat pt-BR`).
   - Parallax leve 12% em `[data-parallax]` só ≥1024px (rAF throttled).
+- **Mapas da Localização** (PNG + Google Maps/placeholder) com cantos de 16px (`--radius-mapa`); no celular ficam dentro da margem do container (não sangram mais até a borda).
 - **Recortes assimétricos**: formas arredondadas em recortes de imagem/destaques, com moderação.
 - **Padrão de pontos**: `assets/padrao-pontos.svg`, baixa opacidade, nunca atrás de texto que precise ser lido.
 
@@ -101,8 +110,8 @@ site_soho_smart/
 │   ├── js/
 │   │   ├── main.js
 │   │   ├── config.js             # MODO_DESENVOLVIMENTO + endpoints
-│   │   ├── conteudo.js
-│   │   └── modulos/              # cabecalho, menu, localizacao, plantas, galeria, formulario, cookies, animacoes, teaser, housi, whatsapp
+│   │   ├── conteudo.js           # dados editoriais (FICHA_TECNICA etc.)
+│   │   └── modulos/              # cabecalho, menu, localizacao, lazer, galeria-fotos, ficha-tecnica, galeria, equipe, rodape, voltar-topo, formulario, cookies, animacoes, teaser, housi, whatsapp
 │   ├── assets/
 │   │   ├── fonts/                # Cópias organizadas dos .woff
 │   │   ├── img/                  # Renders comprimidos + webp/ (640/1280/1920)
@@ -143,6 +152,8 @@ site_soho_smart/
   - 5 ✓ Importação de 14 renders novos (94→8.2MB) + reveal/parallax/contagem
   - 6 ✓ Pré-venda com imagem sangrando + Equipe display-s + Rodapé com manchete decorativa + WebP responsivo + Picture em todas as imagens grandes
   - 7 ✓ README/PENDENCIAS/CLAUDE.md + publicação GitHub Pages
+- **Seção "FAJ Invest & Housi" (`#faj-invest-housi`) está OCULTA** com `hidden` (pedido do cliente, 2026-12-09). Para voltar, apagar o atributo no `index.html`.
+- **Seção "Lazer e Facilities" (`#lazer`) está OCULTA** com `hidden` (pedido do cliente, 2026-12-09), junto com os 3 links "Lazer" (menu, menu mobile, rodapé). Para voltar, apagar os 4 `hidden`.
 - A página precisa ficar **preparada para uma página separada da Housi depois** (o menu ganha mais um item; nada de implementar agora).
 - **Próximas sessões**: ler `PENDENCIAS.md` primeiro para ver o que mudou e o que ainda falta. Para ligar o site de verdade (publicação), seguir o checklist do `README.md` seção 5.
 

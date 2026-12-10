@@ -17,6 +17,7 @@
   --c-rosa-housi:   #EE269C;   /* SÓ seção FAJ Invest & Housi */
 
   /* Derivados (apenas alfa das cores oficiais) */
+  --c-erro:          #c0392b;   /* só mensagens de erro do formulário (brief do cadastro) */
   --c-line:          rgba(130, 130, 130, 0.28);
   --c-line-escura:   rgba(255, 255, 255, 0.18);
   --c-line-forte:    rgba(5, 5, 5, 0.12);
@@ -102,6 +103,7 @@
   --radius-campo:  4px;
   --radius-card:   4px;
   --radius-imagem: 2px;   /* imagens com cantos retos + sombra */
+  --radius-mapa:   16px;  /* mapas da Localização (PNG + Google Maps) */
 
   /* Recortes assimétricos (legado; usar com moderação fora do layout) */
   --recorte-a: 160px 24px 160px 24px;
@@ -127,6 +129,7 @@
   /* ---------- Camadas (z-index) ---------- */
   --z-rephen-fundo: 1;   /* palavras gigantes atrás do conteúdo */
   --z-fixo:    50;
+  --altura-cabecalho: 76px;   /* cabeçalho fixo: 16 + 44 (botão/menu) + 16 */
   --z-cookies: 90;
   --z-menu:    95;
   --z-modal:   100;

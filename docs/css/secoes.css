@@ -6,13 +6,13 @@
 /* ---------- O empreendimento ---------- */
 /* Conforme o layout aprovado: fundo branco, texto à esquerda (coluna
    ~680px), foto da entrada humanizada à direita com sombra suave.
-   Palavra "SMART" em Rephen cinza claro sai pela borda direita no
-   fim da seção. O título "SoHo Smart" é visualmente oculto (SEO). */
+   Sem palavra decorativa ("SMART" removido a pedido do cliente). O título "SoHo Smart" é visualmente oculto (SEO). */
 .empreendimento {
   position: relative;
   overflow: clip;
   background: var(--c-white);
-  padding-block: var(--secao-pad-y);
+  /* Padding vertical mais compacto para reduzir a altura da seção */
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
 .empreendimento__grade {
   position: relative;
@@ -42,26 +42,9 @@
 .empreendimento__imagem {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: var(--radius-imagem);
   box-shadow: var(--sombra-imagem);
-}
-
-/* "SMART" em Rephen cinza claro, cortado pela borda direita no fim
-   da seção (base levemente abaixo do nível da próxima seção preta). */
-.empreendimento__rephen {
-  display: block;
-  font-family: var(--font-decorativa);
-  color: var(--c-light-grey);
-  font-size: clamp(8rem, 22vw, 26rem);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  text-align: right;
-  margin-right: calc(var(--container-pad) * -1);
-  margin-top: var(--sp-48);
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
 }
 
 @media (min-width: 900px) {
@@ -71,36 +54,26 @@
     gap: clamp(3rem, 6vw, 7rem);
   }
   .empreendimento__texto {
-    padding-top: clamp(1rem, 4vw, 4rem);
+    padding-top: clamp(0.5rem, 2vw, 2rem);
   }
   .empreendimento__imagem { aspect-ratio: 4 / 3; }
-  /* SMART decorativo continua sangrando pela direita */
-  .empreendimento__rephen {
-    margin-right: calc(var(--container-pad) * -1);
-  }
-}
-@media (min-width: 1280px) {
-  .empreendimento__rephen {
-    margin-right: calc((100vw - var(--container-max)) / -2 - var(--container-pad));
-  }
 }
 
 /* ---------- Por que investir ----------
    Conforme o layout aprovado: fundo preto, título 75px Light+SemiBold,
    subtítulo Light com destaques, foto vertical da piscina sticky à
    esquerda e lista 01-04 à direita separada por linhas finas brancas.
-   Fecha com "SMART" branco gigante cortado pela borda inferior. */
+   (O "SMART" gigante que fechava a seção foi removido a pedido do cliente.) */
 .por-que {
   background: var(--c-black-hole);
   color: var(--c-white);
-  padding-block: var(--secao-pad-y);
+  padding-block: var(--secao-pad-y) clamp(3rem, 6vw, 6rem);   /* base menor: a Localização (também preta) vem logo depois */
   overflow: clip;
   position: relative;
 }
 .por-que__abertura {
   display: grid;
   gap: var(--sp-24);
-  max-width: 48ch;
   margin-bottom: clamp(3rem, 6vw, 6rem);
 }
 .por-que__titulo {
@@ -111,6 +84,7 @@
   letter-spacing: var(--ls-tight);
   color: var(--c-white);
   margin: 0;
+  white-space: nowrap;                 /* sempre 2 linhas: "Por que investir" / "no SoHo Smart?" */
 }
 .por-que__titulo b,
 .por-que__titulo strong { font-weight: var(--fw-semibold); }
@@ -142,7 +116,7 @@
 .por-que__foto img {
   width: 100%;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
   object-position: 50% 30%;
   display: block;
 }
@@ -246,22 +220,6 @@
   }
 }
 
-/* "SMART" branco gigante fechando a seção, cortado pela borda inferior */
-.por-que__rephen {
-  display: block;
-  font-family: var(--font-decorativa);
-  color: var(--c-white);
-  font-size: clamp(8rem, 22vw, 28rem);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  text-align: center;
-  margin-top: clamp(3rem, 5vw, 6rem);
-  margin-bottom: calc(var(--secao-pad-y) * -1);
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
 /* ---------- Teaser ----------
    Entre "Por que investir" (preto) e "FAJ Invest & Housi" (branco).
    Fundo branco; se não houver TEASER_VIDEO em js/config.js, a seção
@@ -291,7 +249,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .teaser__play {
   position: relative;
@@ -428,7 +386,7 @@
 .housi__imagem {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: var(--radius-imagem);
   box-shadow: var(--sombra-imagem);
 }
@@ -489,7 +447,7 @@
 .transicao__foto img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center 55%;
 }
 .transicao::after {
@@ -528,26 +486,6 @@
   overflow: clip;
   position: relative;
   padding-block: var(--secao-pad-y) clamp(4rem, 8vw, 8rem);
-}
-
-/* "SMART" em Rephen branco, cortado pela borda superior da seção.
-   Container tem overflow: clip e position: relative para cortar. */
-.localizacao__rephen {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -55%);
-  display: block;
-  font-family: var(--font-decorativa);
-  color: var(--c-white);
-  font-size: clamp(8rem, 22vw, 28rem);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  text-align: center;
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-  z-index: 0;
 }
 
 .localizacao__interior {
@@ -602,6 +540,7 @@
   color: inherit;
 }
 .localizacao__mapa-botao:focus-visible {
+  border-radius: var(--radius-mapa);
   outline: 2px solid var(--c-white);
   outline-offset: 4px;
 }
@@ -609,21 +548,37 @@
   display: block;
   width: 100%;
   height: auto;
+  border-radius: var(--radius-mapa);
   box-shadow: var(--sombra-imagem);
 }
 
-/* Em modo-dev, se o PNG não existir, mostra uma caixa cinza
-   avisando onde colocar o arquivo. Em produção, o JS (localizacao.js)
-   esconde o <figure> todo via hidden. */
+/* Se o PNG do mapa ainda não existir, o JS (localizacao.js) troca o
+   botão com a imagem por uma caixa discreta avisando o estado. O
+   texto principal é neutro e aparece em produção; a dica técnica
+   (data-dev-apenas) só aparece com ?dev=1 ou MODO_DESENVOLVIMENTO. */
 .localizacao__mapa-faltando {
   display: none;
   margin: 0;
-  padding: clamp(2rem, 4vw, 4rem);
-  background: #1a1a1a;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--c-white);
   font-size: var(--fs-caption);
   text-align: center;
   border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  line-height: 1.5;
+}
+.localizacao__mapa-faltando-cliente {
+  display: block;
+  opacity: 0.8;
+}
+.localizacao__mapa-faltando-dev {
+  display: block;
+  margin-top: var(--sp-12);
+  padding-top: var(--sp-12);
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  font-size: var(--fs-pequeno);
+  opacity: 0.7;
 }
 .localizacao__mapa-faltando code {
   font-family: ui-monospace, Menlo, Consolas, monospace;
@@ -634,11 +589,9 @@
 .localizacao__mapa--faltando .localizacao__mapa-botao { display: none; }
 .localizacao__mapa--faltando .localizacao__mapa-faltando { display: block; }
 
-/* No celular, a imagem sangra até a borda da tela para ganhar leitura. */
+/* No celular, sem sombra. (Antes sangrava até a borda da tela; com os
+   cantos arredondados passou a respeitar a margem do container.) */
 @media (max-width: 767px) {
-  .localizacao__mapa {
-    margin-inline: calc(var(--container-pad) * -1);
-  }
   .localizacao__mapa-img { box-shadow: none; }
 }
 
@@ -681,13 +634,11 @@
   width: 100%;
   height: 480px;
   background: #1a1a1a;
+  border-radius: var(--radius-mapa);
   overflow: hidden;
 }
 @media (max-width: 767px) {
-  .localizacao__google {
-    height: 360px;
-    margin-inline: calc(var(--container-pad) * -1);
-  }
+  .localizacao__google { height: 360px; }
 }
 .localizacao__google-iframe {
   display: block;
@@ -746,536 +697,960 @@
   }
 }
 
-/* ---------- Lazer e Facilities (faixa escura) ---------- */
+/* ---------- Lazer e Facilities ----------
+   Fundo grafite (#1B1B1C) — diferencia da Localização (preta) que vem
+   antes. Título centralizado em Space Grotesk SemiBold + linha fina em
+   `#E0E0DE`, faixa com 14 itens (ícone + nome) rolável (setas no
+   desktop, dedo no mobile) e grade de fotos abaixo. */
 .lazer {
-  padding-bottom: 0; /* a faixa de galeria assume o fim da seção */
+  background: var(--c-light-black);
+  color: var(--c-white);
+  padding-block: clamp(4rem, 8vw, 7.5rem);  /* ~120px desktop, ~64px mobile */
 }
-.lazer__wrapper {
-  margin-bottom: var(--sp-96);
+.lazer__interior {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
-/* Lista de 14 itens em colunas, linhas finas em branco. */
+
+/* ----- Cabeçalho ----- */
+.lazer__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 1.5vw, 1.75rem);
+  margin-bottom: clamp(2rem, 3vw, 2.5rem);  /* ~40px */
+}
+.lazer__titulo {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-semibold);
+  font-size: clamp(2.125rem, 2.5vw + 1rem, 3.5rem);  /* 34 → 56 */
+  line-height: 1.05;
+  letter-spacing: var(--ls-manchete);
+  color: var(--c-white);
+  text-align: center;
+  margin: 0;
+}
+.lazer__linha {
+  display: block;
+  width: clamp(140px, 18vw, 290px);
+  height: 3px;
+  background: var(--c-light-grey);  /* #E0E0DE */
+  border-radius: 999px;
+}
+
+/* ----- Faixa de itens (ícone + nome + setas) ----- */
+.lazer__faixa {
+  position: relative;
+  margin-bottom: clamp(2rem, 4vw, 3rem);    /* ~48px */
+}
 .lazer__lista {
   list-style: none;
-  padding: 0;
   margin: 0;
-  columns: 1;
-  column-gap: var(--sp-48);
-}
-@media (min-width: 640px) { .lazer__lista { columns: 2; } }
-@media (min-width: 1024px) { .lazer__lista { columns: 3; } }
-
-.lazer__item {
-  padding: var(--sp-16) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-medium);
-  color: var(--c-white);
-  letter-spacing: var(--ls-tight);
-  break-inside: avoid;
-}
-.lazer__item:first-child { border-top: 0; }
-
-/* Faixa horizontal com scroll-snap — brief pedia uma imagem grande por
-   snap, com setas Prev/Next visíveis. Mantém o lightbox existente: cada
-   item carrega data-galeria-item e abre em tela cheia ao clicar. */
-.galeria-faixa {
-  background: var(--c-black-hole);
-  padding-block: var(--sp-96) var(--sp-128);
-}
-.galeria-faixa__titulo {
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: var(--sp-24);
-}
-.galeria-faixa__viewport {
+  padding: 0;
   display: flex;
-  gap: var(--sp-16);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding-inline: var(--container-pad);
   padding-block: var(--sp-16);
+  padding-inline: var(--sp-8);
 }
-.galeria-faixa__viewport::-webkit-scrollbar { display: none; }
-.galeria-faixa__item {
-  position: relative;
-  flex: 0 0 85vw;
-  min-width: 0;
+.lazer__lista::-webkit-scrollbar { display: none; }
+
+.lazer__item {
+  flex: 0 0 auto;
   scroll-snap-align: start;
-  aspect-ratio: 16 / 10;
-  background: var(--c-light-black);
-  border: 0;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  cursor: pointer;
-  padding: 0;
-  transition: transform var(--t-media);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+  font-family: var(--font-texto);
+  font-size: clamp(0.9375rem, 0.4vw + 0.8rem, 1.125rem);  /* 15 → 18 */
+  font-weight: var(--fw-semibold);
+  color: var(--c-white);
+  white-space: nowrap;
 }
-.galeria-faixa__item img {
+.lazer__icone {
+  width: clamp(18px, 1.5vw, 22px);
+  height: clamp(18px, 1.5vw, 22px);
+  color: var(--c-white);
+  flex-shrink: 0;
+}
+
+/* Item clicável (vem com foto correspondente em config.LAZER_FOTOS) */
+.lazer__item--clicavel {
+  padding: 0;                   /* o <button> é quem ganha área clicável */
+}
+.lazer__item-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  padding: var(--sp-8) var(--sp-12);
+  margin: calc(var(--sp-8) * -1) calc(var(--sp-12) * -1);
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-botao);
+  transition: background var(--t-rapida);
+}
+.lazer__item-botao:hover,
+.lazer__item-botao:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+/* Setas Prev/Next (só desktop) */
+.lazer__seta {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-light-black);
+  color: var(--c-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  transition: background var(--t-rapida), border-color var(--t-rapida);
+}
+.lazer__seta svg { width: 20px; height: 20px; }
+.lazer__seta:hover,
+.lazer__seta:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--c-white);
+  outline: none;
+}
+.lazer__seta[disabled] {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.lazer__seta--prev { left: calc(var(--sp-16) * -1); }
+.lazer__seta--next { right: calc(var(--sp-16) * -1); }
+
+@media (min-width: 768px) {
+  .lazer__seta { display: inline-flex; }
+}
+
+/* ----- Grade de fotos ----- */
+.lazer__grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* mobile padrão */
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .lazer__grade { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1024px) {
+  /* --lazer-cols vem do JS (lazer.js) conforme a quantidade de fotos. */
+  .lazer__grade { grid-template-columns: repeat(var(--lazer-cols, 4), 1fr); }
+}
+
+.lazer__foto {
+  position: relative;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: var(--c-black-hole);
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: zoom-in;
+  aspect-ratio: 3 / 2;
+}
+.lazer__foto picture { display: block; width: 100%; height: 100%; }
+.lazer__foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--t-lenta);
+  transition: transform var(--t-lenta), filter var(--t-media);
 }
-.galeria-faixa__item:hover img,
-.galeria-faixa__item:focus-visible img { transform: scale(1.02); }
-.galeria-faixa__legenda {
+.lazer__foto:hover img,
+.lazer__foto:focus-visible img {
+  transform: scale(1.03);
+  filter: brightness(0.9);
+}
+.lazer__foto:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: 3px;
+}
+.lazer__foto-legenda {
   position: absolute;
-  left: var(--sp-24);
-  bottom: var(--sp-24);
-  padding: var(--sp-8) var(--sp-16);
+  left: var(--sp-16);
+  bottom: var(--sp-16);
+  padding: var(--sp-8) var(--sp-12);
   background: rgba(5, 5, 5, 0.55);
   backdrop-filter: blur(8px);
   color: var(--c-white);
-  font-size: var(--fs-caption);
+  font-size: var(--fs-pequeno);
   font-weight: var(--fw-medium);
   border-radius: 999px;
-}
-@media (min-width: 640px) {
-  .galeria-faixa__item { flex-basis: 62vw; }
-}
-@media (min-width: 1024px) {
-  .galeria-faixa__viewport { gap: var(--sp-24); }
-  .galeria-faixa__item { flex-basis: 54vw; max-width: 900px; }
+  max-width: calc(100% - var(--sp-32));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.galeria-faixa__controles {
-  display: flex;
-  gap: var(--sp-16);
-  justify-content: flex-end;
-  margin-top: var(--sp-32);
-}
-.galeria-faixa__botao {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-8);
-  padding: var(--sp-12) var(--sp-24);
-  background: transparent;
-  color: var(--c-white);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background var(--t-rapida), border-color var(--t-rapida);
-}
-.galeria-faixa__botao:hover,
-.galeria-faixa__botao:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--c-white);
-}
-.galeria-faixa__botao svg { width: 18px; height: 18px; }
-.galeria-faixa__botao[disabled] {
-  opacity: 0.35;
-  cursor: not-allowed;
+@media (prefers-reduced-motion: reduce) {
+  .lazer__foto img,
+  .lazer__item-botao,
+  .lazer__seta,
+  .lazer__lista { transition: none; scroll-behavior: auto; }
+  .lazer__foto:hover img,
+  .lazer__foto:focus-visible img { transform: none; filter: none; }
 }
 
-/* ---------- Plantas (abas + imagem grande) ---------- */
+/* ---------- Plantas (layout do print aprovado) ----------
+   Fundo branco; grid 2 colunas no desktop (texto à esquerda, planta
+   grande à direita). Mobile: empilhado (texto acima, planta abaixo). */
+.plantas {
+  background: var(--c-white);
+}
 .plantas__grade {
   display: grid;
-  gap: var(--sp-48);
   grid-template-columns: 1fr;
-  align-items: start;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
 }
 @media (min-width: 900px) {
   .plantas__grade {
-    grid-template-columns: minmax(220px, 1fr) 2.2fr;
-    gap: var(--sp-64);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 6vw, 6rem);
   }
 }
 
-.plantas__abas {
+/* ----- Coluna de texto (esquerda) -----
+   Espaçamento compacto entre blocos e letter-spacing apertado para
+   deixar as palavras mais "grudadas" (tracking negativo em tudo). */
+.plantas__coluna {
   display: flex;
-  flex-direction: row;
-  gap: 0;
-  border-top: var(--linha-forte);
-  border-bottom: var(--linha-forte);
-}
-@media (min-width: 900px) {
-  .plantas__abas {
-    flex-direction: column;
-    border-top: var(--linha-forte);
-    border-bottom: var(--linha-forte);
-  }
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.5rem, 0.7vw, 0.75rem);     /* 8 → 12px entre blocos */
+  color: var(--c-black-hole);
+  max-width: 44ch;
+  letter-spacing: -0.02em;                /* tracking leve na coluna toda */
 }
 
-.aba {
-  flex: 1 1 0;
-  background: none;
-  border: 0;
-  padding: var(--sp-24) var(--sp-16);
-  text-align: center;
-  display: grid;
-  gap: var(--sp-4);
-  cursor: pointer;
+/* Logo SoHo Smart em preto. O PNG disponível é branco; filter:
+   brightness(0) converte para preto mantendo transparência. */
+.plantas__logo--soho {
+  display: block;
+  width: auto;
+  height: clamp(22px, 1.8vw, 32px);
+  filter: brightness(0);
+}
+.plantas__logo--faj {
+  display: block;
+  width: auto;
+  height: clamp(18px, 1.5vw, 26px);
+  margin-top: var(--sp-4);                /* 4px, só pra respirar da descrição acima */
+}
+
+.plantas__titulo {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
+  font-size: clamp(2.25rem, 3.5vw + 0.5rem, 5rem);  /* 36 → 80 */
+  line-height: 0.9;
+  letter-spacing: -0.05em;                /* mais apertado que --ls-manchete */
   color: var(--c-black-hole);
-  transition: background var(--t-rapida), color var(--t-rapida);
-  border-left: var(--linha-fina);
+  margin: 0;
+  white-space: nowrap;
 }
-.aba:first-child { border-left: 0; }
-.aba:hover { background: rgba(5, 5, 5, 0.04); }
-.aba[aria-selected="true"] {
+.plantas__subtitulo {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
+  font-size: clamp(1.125rem, 0.8vw + 0.75rem, 1.5rem);  /* 18 → 24 */
+  color: var(--c-black-hole);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.plantas__subtitulo b { font-weight: var(--fw-semibold); }
+
+.plantas__linha {
+  /* Mesma largura aproximada do título "Planta Baixa" — acompanha o
+     clamp do titulo: ~180px no mobile, ~400px no desktop. */
+  width: clamp(180px, 22vw, 400px);
+  height: 1px;
   background: var(--c-black-hole);
-  color: var(--c-white);
+  border: 0;
+  margin: var(--sp-8) 0;
 }
-.aba__metragem {
+
+.plantas__destaque {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.plantas__a-partir-de {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-caption);
+  color: var(--c-black-hole);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.plantas__a-partir-de b { font-weight: var(--fw-semibold); }
+
+.plantas__metragem {
   font-family: var(--font-texto);
   font-weight: var(--fw-semibold);
-  font-size: clamp(1.25rem, 2vw + 0.5rem, 2rem);
+  font-size: clamp(2.5rem, 4vw + 0.5rem, 4.5rem);   /* 40 → 72 */
   line-height: 1;
-  letter-spacing: var(--ls-tight);
-  color: inherit;
-}
-.aba__label {
-  font-size: var(--fs-pequeno);
-  color: inherit;
-  opacity: 0.7;
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-
-@media (min-width: 900px) {
-  .aba {
-    text-align: left;
-    padding: var(--sp-24) var(--sp-24);
-    border-left: 0;
-    border-top: var(--linha-fina);
-  }
-  .aba:first-child { border-top: 0; }
-  .aba__metragem { font-size: var(--fs-h3); }
-}
-
-.plantas__painel {
-  display: grid;
-  gap: var(--sp-32);
-  grid-template-columns: 1fr;
-  align-items: start;
-}
-@media (min-width: 1024px) {
-  .plantas__painel {
-    grid-template-columns: 1.6fr 1fr;
-    gap: var(--sp-48);
-  }
-}
-.plantas__card {
+  letter-spacing: -0.04em;
+  color: var(--c-black-hole);
   margin: 0;
-  background: var(--c-white);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-card);
-  padding: var(--sp-32);
+  font-variant-numeric: tabular-nums;
+}
+
+.plantas__descricao {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: var(--c-black-hole);
+  margin: 0;
+  max-width: 34ch;
+}
+.plantas__descricao b { font-weight: var(--fw-semibold); }
+
+.plantas__metragens {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: var(--sp-4);                        /* 4px */
+  margin: 0;
+}
+.plantas__metragens-rotulo {
+  font-family: var(--font-texto);
+  font-size: var(--fs-body);
+  color: var(--c-black-hole);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.plantas__metragens-rotulo b { font-weight: var(--fw-semibold); }
+
+.plantas__metragens-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: clamp(0.5rem, 1.2vw, 1rem);
+  flex-wrap: wrap;
+}
+.plantas__metragens-lista li {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body);
+  color: var(--c-black-hole);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Planta (direita) ----- */
+.plantas__midia {
+  position: relative;
+  margin: 0 auto;
+  display: block;
+  max-width: clamp(320px, 42vw, 560px);
+  width: 100%;
+}
+.plantas__aviso {
+  display: block;
+  text-align: right;
+  margin: 0 0 var(--sp-12);
+  font-size: var(--fs-pequeno);
+  color: var(--c-neutral-grey);
+  font-style: italic;
+}
+.plantas__imagem-botao {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  cursor: zoom-in;
+  color: inherit;
+}
+.plantas__imagem-botao:focus-visible {
+  outline: 2px solid var(--c-black-hole);
+  outline-offset: 4px;
 }
 .plantas__imagem {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  max-width: 560px;
-}
-.plantas__dados {
-  display: grid;
-  gap: var(--sp-32);
-  align-content: start;
-}
-.plantas__ficha {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  border-top: 1px solid var(--c-line-forte);
-}
-.plantas__ficha > div {
-  display: grid;
-  grid-template-columns: minmax(120px, 1fr) 2fr;
-  gap: var(--sp-16);
-  padding: var(--sp-16) 0;
-  border-bottom: var(--linha-fina);
-  align-items: baseline;
-}
-.plantas__ficha dt {
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
-  color: var(--c-neutral-grey);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-.plantas__ficha dd {
-  margin: 0;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-medium);
-  color: var(--c-black-hole);
-  line-height: 1.4;
-}
-.plantas__cta { justify-self: start; }
-
-.plantas__nota {
-  margin-top: var(--sp-48);
-  padding-top: var(--sp-24);
-  border-top: var(--linha-fina);
-  font-size: var(--fs-caption);
-  color: var(--c-neutral-grey);
-  letter-spacing: var(--ls-tight);
+  aspect-ratio: 3020 / 3220;
+  object-fit: contain;
 }
 
 /* ---------- Acabamentos ---------- */
 /* Sem imagem de interior disponível na pasta, a seção ganha presença
    combinando a citação em tipografia grande com o padrão de pontos
    como textura e uma forma arredondada do manual como ancoragem. */
+/* ---------- Acabamentos (página 10 do book) ----------
+   Full-bleed com foto do casal na sacada à noite. FAJ no topo-esq,
+   SoHo Smart + "Studios Acabamentos" + descrição no inferior-esq,
+   e 5 cards pill (ícone + título + texto) empilhados à direita. */
 .acabamentos {
-  background: var(--c-white);
-  border-top: var(--linha-fina);
-  border-bottom: var(--linha-fina);
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: var(--c-black-hole);
+  color: var(--c-white);
   overflow: hidden;
+  min-height: clamp(560px, 92vh, 980px);
+  display: flex;
+  flex-direction: column;
+  border: 0;
 }
-.acabamentos__composicao {
-  position: relative;
-  padding-block: var(--sp-32) var(--sp-64);
-}
-.acabamentos__pontos {
+
+.acabamentos__foto {
   position: absolute;
+  inset: 0;
   z-index: 0;
-  top: -10%;
-  right: -12%;
-  width: 60%;
-  height: 120%;
-  color: var(--c-neutral-grey);
-  opacity: 0.22;
-  pointer-events: none;
+  display: block;
 }
-.acabamentos__bloco {
+.acabamentos__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% center;            /* no mobile o recorte mantém o casal */
+  display: block;
+}
+
+/* Overlay escuro sutil para garantir legibilidade sobre a foto. */
+.acabamentos::before {
+  content: "";
   position: absolute;
-  z-index: 0;
-  bottom: -8%;
-  left: -6%;
-  width: 46%;
-  height: 72%;
-  background: var(--c-wild-sand);
-  border: 1px solid var(--c-line);
-  pointer-events: none;
-}
-.acabamentos__citacao {
-  position: relative;
+  inset: 0;
   z-index: 1;
-  margin: 0;
-  max-width: 60ch;
-  padding-left: var(--sp-32);
-  border-left: 2px solid var(--c-black-hole);
-}
-.acabamentos__citacao p {
-  font-family: var(--font-texto);
-  font-size: var(--fs-h2-texto);
-  font-weight: var(--fw-light);
-  line-height: 1.3;
-  letter-spacing: var(--ls-tight);
-  color: var(--c-black-hole);
-  max-width: none;
-}
-.acabamentos__nota {
-  margin-top: var(--sp-24);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-  color: var(--c-neutral-grey);
-  font-style: normal;
-}
-@media (min-width: 768px) {
-  .acabamentos__citacao { padding-left: var(--sp-48); }
-  .acabamentos__citacao p { font-size: var(--fs-display-s); }
+  background:
+    linear-gradient(to right,
+      rgba(5,5,5,0.55) 0%,
+      rgba(5,5,5,0.25) 35%,
+      rgba(5,5,5,0.15) 60%,
+      rgba(5,5,5,0.55) 100%),
+    linear-gradient(to bottom,
+      rgba(5,5,5,0.1) 0%,
+      rgba(5,5,5,0.55) 100%);
+  pointer-events: none;
 }
 
-/* ---------- Ficha técnica ----------
-   Grade de duas colunas no desktop para dar respiro, rótulos em
-   cinza escuro legível (não em caixa alta pequena) e valores em peso
-   médio. "418 unidades" e "19 Pavimentos tipo" aparecem em display
-   grande como pontos de ancoragem visual. */
-.ficha {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 var(--sp-64);
-  margin: 0;
-  border-top: 1px solid var(--c-line-forte);
-}
-@media (min-width: 900px) {
-  .ficha { grid-template-columns: 1fr 1fr; }
-}
-
-.ficha__linha {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-8);
-  padding: var(--sp-32) 0;
-  border-bottom: var(--linha-fina);
-}
-.ficha__linha[data-pendente] { display: none; }
-
-.ficha__rotulo {
-  font-family: var(--font-texto);
-  font-size: var(--fs-caption);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--c-light-black);
-  font-weight: var(--fw-medium);
-  line-height: 1.3;
-}
-.ficha__valor {
-  margin: 0;
-  font-size: var(--fs-h4);
-  color: var(--c-black-hole);
-  font-weight: var(--fw-medium);
-  display: grid;
-  gap: var(--sp-4);
-  max-width: none;
-  line-height: 1.35;
-  letter-spacing: var(--ls-tight);
-}
-.ficha__valor span { display: block; }
-
-/* Linha de destaque — "418 unidades" */
-.ficha__linha--destaque {
-  grid-column: 1 / -1;
-  padding: var(--sp-48) 0;
-}
-.ficha__valor--destaque {
-  font-family: var(--font-texto);
-  font-weight: var(--fw-semibold);
-  font-size: clamp(2rem, 4vw + 1rem, 3.75rem);
-  line-height: 1;
-  letter-spacing: var(--ls-tight);
-  color: var(--c-black-hole);
-}
-.ficha__linha--destaque .ficha__rotulo {
-  font-size: var(--fs-body);
-  color: var(--c-light-black);
-}
-
-/* Item em destaque dentro da lista de pavimentos — "19 Pavimentos tipo" */
-.ficha__item--destaque {
-  font-family: var(--font-texto);
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-display-s);
-  line-height: 1.1;
-  letter-spacing: var(--ls-tight);
-  color: var(--c-black-hole);
-  padding-block: var(--sp-8);
-}
-
-/* ---------- Pré-venda ---------- */
-/* Composição forte: imagem grande sangrando até a borda esquerda da
-   viewport no desktop + form num card branco limpo à direita. Título
-   fica no cabeçalho de seção (grande, atravessando a largura). */
-.pre-venda {
-  background: var(--c-wild-sand);
-  border-top: var(--linha-fina);
-  overflow: hidden;
-}
-.pre-venda__titulo {
-  font-family: var(--font-texto);
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-display-m);
-  line-height: var(--lh-titulo);
-  letter-spacing: var(--ls-tight);
-  color: var(--c-black-hole);
-  max-width: 18ch;
-}
-.pre-venda__sub {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-light);
-  color: var(--c-light-black);
-  max-width: 28ch;
-}
-.pre-venda__grade {
-  display: grid;
-  gap: var(--sp-48);
-  grid-template-columns: 1fr;
+/* ----- Grid de conteúdo ----- */
+.acabamentos__grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  flex: 1;
   align-items: stretch;
 }
 @media (min-width: 900px) {
-  .pre-venda__grade {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--sp-64);
+  .acabamentos__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: stretch;
+    padding-block: clamp(2.5rem, 4vw, 4rem);
   }
 }
-.pre-venda__intro { display: grid; align-items: stretch; }
-.pre-venda__midia {
-  margin: 0;
-  height: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-card);
+
+/* ----- Coluna esquerda: FAJ no topo + marca/título/descrição em baixo ----- */
+.acabamentos__texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
-.pre-venda__imagem {
-  width: 100%;
-  height: 100%;
-  min-height: 340px;
-  object-fit: cover;
-  object-position: center;
+.acabamentos__faj-logo {
   display: block;
+  width: auto;
+  height: clamp(28px, 2vw, 40px);
+  align-self: flex-start;        /* não deixa o flex-column stretch distorcer o logo */
 }
-/* Desktop: imagem sangra até a borda esquerda da viewport. */
-@media (min-width: 900px) {
-  .pre-venda__midia {
-    margin-left: calc(var(--container-pad) * -1);
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-  .pre-venda__imagem { min-height: 560px; }
+.acabamentos__final {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  max-width: 54ch;
 }
-@media (min-width: 1280px) {
-  .pre-venda__midia {
-    margin-left: calc((100vw - var(--container-max)) / -2 - var(--container-pad));
-  }
+.acabamentos__marca {
+  margin: 0 0 var(--sp-4);
+}
+.acabamentos__marca img {
+  display: block;
+  width: auto;
+  height: clamp(20px, 1.6vw, 28px);
+}
+.acabamentos__titulo {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
+  font-size: clamp(2.5rem, 4vw + 0.5rem, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--c-white);
+  margin: 0 0 var(--sp-12);
+}
+.acabamentos__descricao {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: clamp(0.95rem, 0.3vw + 0.9rem, 1.05rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--c-white);
+  opacity: 0.95;
+  max-width: 48ch;
+}
+.acabamentos__descricao b { font-weight: var(--fw-semibold); }
+
+/* ----- Coluna direita: pilha de cards (todos mesma largura e altura) ----- */
+.acabamentos__cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-auto-rows: 1fr;              /* força todos os cards à mesma altura */
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
+  align-self: stretch;
+  max-width: clamp(260px, 26vw, 400px);
+  margin-left: auto;                /* encosta na borda direita da coluna */
 }
 
-.pre-venda__form {
-  background: var(--c-white);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-card);
-  padding: var(--sp-32);
-  display: grid;
-  gap: var(--sp-16);
-  align-self: center;
+.acabamentos__card {
+  width: 100%;                       /* preenche a coluna pra todos iguais */
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(0.85rem, 1.3vw, 1.1rem) clamp(1.5rem, 2.2vw, 2rem);
+  background: rgba(5, 5, 5, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: clamp(16px, 1.6vw, 22px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--c-white);
+  overflow: hidden;
+  box-sizing: border-box;
 }
-@media (min-width: 640px) {
-  .pre-venda__form { padding: var(--sp-48); gap: var(--sp-24); }
+
+.acabamentos__card-icone {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 3vw, 52px);
+  height: clamp(38px, 3vw, 52px);
+  color: var(--c-white);
 }
-.pre-venda__form button[type="submit"] {
+.acabamentos__card-icone svg,
+.acabamentos__card-icone img {
   width: 100%;
-  margin-top: var(--sp-8);
-  min-height: 56px;
-  font-size: var(--fs-h4);
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
-.pre-venda__mensagem {
-  padding: var(--sp-16) var(--sp-24);
-  border: 1px solid var(--c-black-hole);
-  border-radius: var(--radius-campo);
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
-  color: var(--c-black-hole);
-  max-width: none;
+.acabamentos__card-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
-
-.pre-venda__sucesso {
-  display: grid;
-  gap: var(--sp-16);
-  padding: var(--sp-16) 0;
-}
-.pre-venda__sucesso-titulo {
+.acabamentos__card-titulo {
+  margin: 0;
   font-family: var(--font-texto);
   font-weight: var(--fw-semibold);
-  font-size: var(--fs-h2-texto);
-  line-height: var(--lh-titulo);
-  letter-spacing: var(--ls-tight);
+  font-size: clamp(1rem, 0.5vw + 0.85rem, 1.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--c-white);
+}
+.acabamentos__card-texto {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: clamp(0.82rem, 0.2vw + 0.78rem, 0.92rem);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--c-white);
+  opacity: 0.88;
+}
+
+/* Mobile: foto respira e cards viram scroll horizontal pra não empurrar */
+@media (max-width: 899px) {
+  .acabamentos__faj-logo { align-self: flex-start; }
+  .acabamentos__titulo { font-size: clamp(2.25rem, 7vw, 3rem); }
+}
+
+/* ---------- Ficha técnica (grade do print aprovado) ----------
+   Fundo preto, grade de 2 cols no desktop (1 no mobile). Cada célula
+   com rótulo numerado pequeno em caixa alta (cinza) e valor grande
+   (Space Grotesk Light, branco) + complemento ao lado. Linhas finas
+   em branco 12% separam células; conseguidas via gap+background.    */
+.ficha-tecnica {
+  background: var(--c-black-hole);
+  color: var(--c-white);
+}
+
+/* Ficha na metade esquerda, fachada desenhada na direita (≥1024px). */
+.ficha-tecnica__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.ficha-tecnica__conteudo {
+  min-width: 0;
+}
+.ficha-tecnica__titulo {
+  margin: 0 0 clamp(2rem, 3.5vw, 3.5rem);
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: clamp(2.5rem, 3vw + 1.25rem, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--c-white);
+}
+.ficha-tecnica__titulo em {
+  font-style: italic;
+  font-weight: var(--fw-light);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ficha-tecnica__logo {
+  display: block;
+  width: clamp(10rem, 14vw, 15rem);
+  height: auto;
+  margin-top: clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.ficha-tecnica__figura {
+  margin: 0 0 calc(var(--secao-pad-y) * -1);  /* prédio encosta no fim da seção */
+  min-width: 0;
+}
+.ficha-tecnica__figura picture {
+  display: block;
+}
+.ficha-tecnica__figura img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;                       /* imagem vertical: não estoura a altura no mobile */
+  height: auto;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .ficha-tecnica__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+  }
+  /* Prédio maior: avança até a borda direita da tela (sai do container),
+     com a base encostada no fim da seção. Topo alinhado ao do título. */
+  .ficha-tecnica__figura {
+    position: relative;               /* a imagem não define a altura da seção */
+    margin-right: calc(-1 * (var(--container-pad) + max(0px, (100vw - var(--container-max)) / 2)));
+  }
+  .ficha-tecnica__figura picture {
+    position: absolute;
+    inset: 14% 0 0;                   /* respiro no topo = prédio um pouco menor (base segue encostada) */
+  }
+  .ficha-tecnica__figura img {
+    height: 100%;
+  }
+  .ficha-tecnica__figura img {
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;       /* prédio vertical inteiro, sem recorte */
+  }
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.12);   /* vira as linhas entre células */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0;
+}
+
+.ficha__cel {
+  background: var(--c-black-hole);         /* por cima das "linhas" do dl */
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;                            /* permite quebra de linhas longas */
+}
+.ficha__cel--full {
+  grid-column: 1 / -1;
+}
+
+.ficha__rotulo {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: 0.75rem;                       /* ~12px */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-neutral-grey);
+  line-height: 1.2;
+}
+.ficha__numero {
+  color: var(--c-neutral-grey);
+}
+
+.ficha__valor {
+  margin: clamp(0.75rem, 1.2vw, 1.1rem) 0 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  color: var(--c-white);
+}
+.ficha__num {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-light);
+  font-size: clamp(2.25rem, 1.6vw + 1.4rem, 3.25rem);  /* ~36 → 52px: cabe na meia largura */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--c-white);
+}
+.ficha__complemento {
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: clamp(0.9375rem, 0.12vw + 0.9rem, 1rem); /* ~15 → 16px */
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.8);
+}
+.ficha__nota {
+  margin: clamp(0.5rem, 0.8vw, 0.875rem) 0 0;
+  font-family: var(--font-texto);
+  font-weight: var(--fw-regular);
+  font-size: 0.875rem;                      /* ~14px */
+  line-height: 1.4;
+  color: var(--c-neutral-grey);
+}
+
+/* Tipologia (semNumero): valor é TEXTO, não número — rebaixa a escala
+   pra caber bem na célula full-width sem exagerar a altura. */
+.ficha__cel--full .ficha__num {
+  font-size: clamp(1.75rem, 1.2vw + 1.2rem, 2.5rem);
+}
+
+@media (max-width: 767px) {
+  .ficha {
+    grid-template-columns: 1fr;
+  }
+  .ficha__num {
+    font-size: 2.75rem;                     /* mobile ~44px */
+  }
+  .ficha__complemento {
+    /* complemento pode descer pra linha de baixo quando texto for longo */
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- Pré-venda (cadastro) ---------- */
+/* Formato da seção de contato do SoHo Business: imagem da torre à esquerda
+   "nascendo" da borda inferior (padding-bottom 0) + textos e formulário à
+   direita (0,78 : 1,22). Até 860px: 1 coluna, textos/form primeiro e a
+   imagem depois, encostada na base. Cores do brief mapeadas para os tokens
+   mais próximos (#F5F7F6 → wild-sand, #0A0A0A → black-hole,
+   #8E8E8E → neutral-grey, #333 → light-black). */
+.cadastro {
+  background: var(--c-wild-sand);
   color: var(--c-black-hole);
+  border-top: 1px solid var(--c-line-forte);
+  padding: 6rem 0 0;                                  /* 96px no celular */
+  overflow: clip;
+}
+@media (min-width: 861px) {
+  .cadastro { padding-top: 8.75rem; }                 /* 140px */
+}
+.cadastro__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 6vw, 96px);
+}
+@media (min-width: 861px) {
+  .cadastro__grade { grid-template-columns: 0.78fr 1.22fr; }
+}
+
+/* Imagem: base encostada no fim da seção */
+.cadastro__midia {
+  order: 2;
+  margin: 0;
+  align-self: end;
+}
+@media (min-width: 861px) {
+  .cadastro__midia { order: 0; }
+}
+.cadastro__midia picture { display: block; }
+.cadastro__imagem {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 40% bottom;                        /* torre no centro do recorte */
+}
+@media (max-width: 860px) {
+  .cadastro__imagem { max-height: 70vh; }
+}
+
+.cadastro__conteudo {
+  padding-bottom: clamp(80px, 8vw, 120px);
+}
+@media (max-width: 860px) {
+  .cadastro__conteudo { padding-bottom: 0; }
+}
+
+.cadastro__titulo {
+  font-family: var(--font-texto);
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: var(--fw-regular);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--c-black-hole);
+  margin: 0;
+}
+.cadastro__titulo em {
+  font-style: italic;                                 /* inclinação sintética */
+  font-weight: var(--fw-light);
+  color: var(--c-neutral-grey);
+}
+.cadastro__subtitulo {
+  margin-top: 20px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: var(--fw-regular);
+  line-height: 1.4;
+}
+.cadastro__apoio {
+  margin-top: var(--sp-24);
+  max-width: 460px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--c-light-black);
+}
+
+/* Formulário */
+.cadastro__form {
+  display: grid;
+  gap: var(--sp-8);
+  margin-top: var(--sp-32);
+}
+.cadastro__linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-8) var(--sp-16);
+}
+@media (max-width: 480px) {
+  .cadastro__linha { grid-template-columns: 1fr; }
+}
+.cadastro__campo { display: grid; gap: var(--sp-4); }
+.cadastro__entrada {
+  width: 100%;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--c-black-hole);
+  border-radius: 0;
+  outline: none;
+  font-family: var(--font-texto);
+  font-size: 15px;
+  color: var(--c-black-hole);
+}
+@media (max-width: 860px) {
+  .cadastro__entrada { font-size: 16px; }             /* evita o zoom automático do iPhone */
+}
+.cadastro__entrada::placeholder { color: var(--c-light-black); opacity: 1; }
+.cadastro__entrada:focus,
+.cadastro__entrada:focus-visible {
+  outline: none;
+  border-bottom-width: 2px;
+  padding-bottom: 13px;                               /* compensa a linha mais grossa */
+}
+.cadastro__entrada[aria-invalid="true"] { border-bottom-color: var(--c-erro); }
+
+.cadastro__erro {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--c-erro);
   max-width: none;
 }
-.pre-venda__sucesso p {
-  font-size: var(--fs-body);
+
+.cadastro__aceite { margin-top: 12px; }               /* 8 + 12 = 20px do último campo */
+.cadastro__aceite-rotulo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-12);
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--c-light-black);
-  max-width: 36ch;
+  cursor: pointer;
+}
+.cadastro__aceite-rotulo input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0.15em 0 0;
+  accent-color: var(--c-black-hole);
+}
+.cadastro__aceite .cadastro__erro { margin-top: var(--sp-4); }
+
+.cadastro__botao {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-12);
+  margin-top: var(--sp-16);                           /* 8 + 16 = 24px do consentimento */
+  padding: 18px 28px;
+  background: var(--c-black-hole);
+  color: var(--c-wild-sand);
+  border: 1px solid var(--c-black-hole);
+  border-radius: 0;
+  font-family: var(--font-texto);
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.cadastro__botao-seta { display: inline-block; transition: transform 200ms ease; }
+.cadastro__botao:hover:not(:disabled),
+.cadastro__botao:focus-visible {
+  background: transparent;
+  color: var(--c-black-hole);
+}
+.cadastro__botao:hover:not(:disabled) .cadastro__botao-seta,
+.cadastro__botao:focus-visible .cadastro__botao-seta { transform: translateX(6px); }
+.cadastro__botao:focus-visible { outline: 2px solid var(--c-black-hole); outline-offset: 3px; }
+.cadastro__botao:disabled { opacity: 0.6; cursor: progress; }
+@media (max-width: 767px) {
+  .cadastro__botao { justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cadastro__botao,
+  .cadastro__botao-seta { transition: none; }
+}
+
+.cadastro__falha {
+  margin-top: var(--sp-8);
+  padding: 10px 12px;
+  border: 1px solid var(--c-erro);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-erro);
+  max-width: none;
 }
 
 /* Honeypot — fora da vista mas não bloqueado por display:none (bots ignoram) */
@@ -1288,132 +1663,270 @@
 }
 
 /* ---------- Equipe ---------- */
-/* Mais respiro entre os dois blocos e nomes maiores — display-s em
-   Space Grotesk Medium. Linha forte superior em cada bloco. */
+/* Fundo preto, 2 colunas: créditos (logos/nomes) à esquerda ~40% e texto
+   institucional da FAJ Invest + botão à direita (50%: com 35% o título de
+   56px não cabe em 2 linhas), alinhado pela borda
+   direita. Até 1023px vira 1 coluna (créditos → texto). O h2 "Equipe" é
+   visualmente oculto (só leitores de tela). */
 .equipe {
-  background: var(--c-white);
-  border-top: var(--linha-fina);
-  border-bottom: var(--linha-fina);
+  background: var(--c-black-hole);
+  color: var(--c-white);
+  padding-block: var(--sp-96);
 }
 .equipe__grade {
   display: grid;
-  gap: var(--sp-64);
   grid-template-columns: 1fr;
+  gap: var(--sp-64);
+  align-items: start;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
+  .equipe { padding-block: clamp(var(--sp-96), 10.5vw, 12.5rem); }  /* ~200px em 1920 */
   .equipe__grade {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-96);
+    grid-template-columns: 40% 50%;
+    justify-content: space-between;
   }
+}
+.equipe__creditos {
+  display: grid;
+  gap: 2.5rem;
 }
 .equipe__bloco {
   display: grid;
-  gap: var(--sp-32);
-  padding-top: var(--sp-48);
-  border-top: 1px solid var(--c-line-forte);
+  gap: var(--sp-16);
+  justify-items: start;
 }
 .equipe__rotulo {
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
+  font-size: 0.75rem;
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--c-neutral-grey);
-  font-weight: var(--fw-medium);
+  color: var(--c-neutral-grey); /* #828282 sobre preto ≈ 5,6:1 (AA) */
   max-width: none;
 }
-.equipe__valor {
-  font-family: var(--font-texto);
-  font-size: var(--fs-display-s);
-  font-weight: var(--fw-medium);
-  color: var(--c-black-hole);
-  letter-spacing: var(--ls-tight);
-  line-height: var(--lh-titulo);
-  max-width: none;
+.equipe__logo { height: auto; max-width: 100%; }
+.equipe__logo--faj    { width: min(80vw, clamp(15rem, 17.7vw, 21.25rem)); }  /* ~340px em 1920 */
+.equipe__logo--invest,
+.equipe__logo--lucas  { width: clamp(10rem, 11.5vw, 13.75rem); }              /* ~220px em 1920 */
+
+.equipe__texto p {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 70ch;
 }
-.equipe__logo {
-  height: 56px;
-  width: auto;
-  align-self: start;
+.equipe__texto p + p { margin-top: var(--sp-24); }
+.equipe__texto .equipe__titulo {
+  font-size: clamp(2.25rem, 1.65vw + 1.6rem, 3.5rem);                         /* 36 → 56px */
+  font-weight: var(--fw-regular);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--c-white);
+  margin-bottom: 2.5rem;
+}
+.equipe__texto .equipe__titulo + p { margin-top: 0; }
+.equipe__titulo em {
+  font-style: italic;            /* inclinação sintética — a família não tem itálico */
+  font-weight: var(--fw-light);
+}
+
+.equipe__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-12);
+  min-height: 3.5rem;
+  padding: var(--sp-12) 1.75rem;
+  margin-top: var(--sp-48);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 0;
+  color: var(--c-white);
+  text-decoration: none;
+  transition: border-color 200ms ease;
+}
+@media (max-width: 767px) {
+  .equipe__botao { display: flex; width: 100%; padding-inline: var(--sp-16); }
+}
+.equipe__botao-texto {
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.equipe__botao-logo { height: 1rem; width: auto; }
+.equipe__botao-seta {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+.equipe__botao:hover,
+.equipe__botao:focus-visible { border-color: var(--c-white); }
+.equipe__botao:hover .equipe__botao-seta,
+.equipe__botao:focus-visible .equipe__botao-seta { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .equipe__botao,
+  .equipe__botao-seta { transition: none; }
 }
 
 /* ---------- Rodapé ---------- */
+/* 4 colunas (Marca ~30% + 3 iguais) → barra de direitos → logo FAJ Invest
+   gigante em 100% da largura, cortado pela borda inferior (só ~60% da
+   altura aparece). Dados dinâmicos em js/modulos/rodape.js. */
 .rodape {
-  position: relative;
   background: var(--c-black-hole);
   color: var(--c-white);
-  padding-block: var(--sp-96) 0;
-  overflow: hidden;
+  overflow: clip;
 }
-.rodape__logos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-48);
-  padding-bottom: var(--sp-48);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  margin-bottom: var(--sp-48);
-}
-.rodape__logo { height: 36px; width: auto; }
-.rodape__logo--soho { height: 28px; }
+/* Linha fina no topo (largura do container) separando o rodapé da seção
+   Equipe, que também é preta. Mesmo estilo da linha da barra de direitos. */
 
-.rodape__info {
+.rodape__colunas {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 4.5rem;                       /* ~72px */
   display: grid;
-  gap: var(--sp-32);
-  margin-bottom: var(--sp-32);
+  grid-template-columns: 1fr;
+  gap: 2.5rem;                               /* 40px entre blocos no celular */
 }
-/* Textos legais em tamanho legível (brief: "em tamanho legível"). */
-.rodape__legais {
-  display: grid;
-  gap: var(--sp-12);
-  font-size: var(--fs-body);
-  line-height: var(--lh-corpo);
-  color: rgba(255, 255, 255, 0.78);
+@media (min-width: 768px) {
+  .rodape__colunas { grid-template-columns: 1fr 1fr; gap: var(--sp-48) var(--sp-32); }
 }
-.rodape__legais p { max-width: none; }
+@media (min-width: 1024px) {
+  .rodape__colunas { grid-template-columns: 30% 1fr 1fr 1.3fr; gap: var(--sp-32);  /* Contato um pouco mais larga: endereço em 2 linhas */ }
+}
 
-.rodape__barra {
+.rodape__logo { width: 6rem; height: auto; }   /* ~96px */
+.rodape__descricao {
+  margin-top: var(--sp-32);
+  max-width: 300px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.rodape__rotulo {
+  font-size: 0.6875rem;                      /* ~11px */
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-neutral-grey);              /* #828282 sobre preto ≈ 5,6:1 (AA) */
+}
+.rodape__lista {
   display: grid;
   gap: var(--sp-16);
-  padding-block: var(--sp-32);
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: var(--fs-caption);
-  color: rgba(255, 255, 255, 0.72);
+  margin: var(--sp-24) 0 0;
+  padding: 0;
+  list-style: none;
 }
-@media (min-width: 640px) {
-  .rodape__barra {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-}
+.rodape__lista li { font-size: 0.9375rem; line-height: 1.4; }
 .rodape__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-medium);
   color: var(--c-white);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: opacity var(--t-rapida);
+  text-decoration: none;
 }
-.rodape__link:hover,
-.rodape__link:focus-visible {
-  color: var(--c-white);
-  opacity: 0.75;
+/* Sublinhado fino que surge da esquerda, sem mudar a cor. */
+.rodape__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-rapida);
+}
+.rodape__link:hover::after,
+.rodape__link:focus-visible::after { transform: scaleX(1); }
+.rodape__icone { flex: none; }
+
+.rodape__endereco {
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-/* Manchete final "SoHo Smart" — elemento decorativo que fecha a
-   página. Preto-sobre-preto com stroke fino (outline) pra ancorar
-   o rodapé sem competir com o conteúdo legível. */
-.rodape__fundo {
-  position: relative;
-  padding-block: var(--sp-32) var(--sp-24);
-  margin-top: var(--sp-32);
-  overflow: hidden;
-  text-align: center;
+/* Barra de direitos */
+.rodape__direitos {
+  display: grid;
+  gap: var(--sp-8);
+  margin-top: 4.5rem;                        /* ~72px das colunas */
+  padding-top: 2.25rem;                      /* 36px da linha */
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.rodape__direitos p {
+  max-width: none;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  color: var(--c-neutral-grey);
+}
+@media (min-width: 768px) {
+  .rodape__direitos {
+    grid-template-columns: 1fr auto;
+    column-gap: var(--sp-32);
+  }
+  .rodape__registro { grid-column: 1; }
+}
+
+/* Logo FAJ Invest gigante: largura total, só ~60% da altura visível. */
+.rodape__marca {
+  margin-top: 2.5rem;                        /* ~40px da barra */
+  height: calc(100vw * 640 / 2880 * 0.6);     /* proporção do PNG × 60% */
+  overflow: clip;
   pointer-events: none;
 }
-.rodape__manchete {
-  display: inline-block;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
-  line-height: 0.9;
-  white-space: nowrap;
-  letter-spacing: var(--ls-manchete);
+.rodape__marca img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Voltar ao topo ---------- */
+/* Fixo no canto inferior direito; voltar-topo.js controla .is-visivel e
+   sobe o botão (--voltar-topo-bottom) quando há WhatsApp flutuante ou
+   aviso de cookies visível. */
+.voltar-topo {
+  position: fixed;
+  right: var(--sp-32);
+  bottom: var(--voltar-topo-bottom, var(--sp-32));
+  z-index: var(--z-fixo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: var(--c-black-hole);
+  color: var(--c-white);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 250ms ease, transform 250ms ease, visibility 0s linear 250ms, bottom 250ms ease;
+}
+.voltar-topo.is-visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 250ms ease, transform 250ms ease, visibility 0s, bottom 250ms ease;
+}
+.voltar-topo:hover,
+.voltar-topo:focus-visible { border-color: var(--c-white); }
+@media (max-width: 767px) {
+  .voltar-topo { width: 44px; height: 44px; right: var(--sp-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voltar-topo,
+  .voltar-topo.is-visivel { transition: none; }
 }
 
 /* ---------- Placeholders de seções futuras ---------- */
@@ -1432,4 +1945,166 @@
 }
 @media (max-width: 767px) {
   .secao--placeholder .secao__nota { grid-column: 1; }
+}
+
+/* ---------- Galeria (imagem principal + miniaturas) ----------
+   Montada por js/modulos/galeria-fotos.js a partir de
+   config.GALERIA_FOTOS. Sem título visível nem legendas. */
+.galeria {
+  background: var(--c-black-hole);
+  padding-block: clamp(3rem, 5vw, 5rem) var(--sp-24);
+}
+
+.galeria-fotos__titulo {
+  margin: 0 0 clamp(1.5rem, 2.5vw, 2.5rem);
+  padding-inline: var(--container-pad);    /* no mobile a galeria não tem margem lateral */
+  font-family: var(--font-texto);
+  font-weight: var(--fw-medium);
+  font-size: clamp(2.125rem, 2.5vw + 1rem, 3.5rem);  /* 34 → 56, igual a Lazer e Facilities */
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--c-white);
+}
+
+.galeria-fotos {
+  padding-inline: 0;                       /* mobile: largura total */
+}
+@media (min-width: 768px) {
+  .galeria-fotos { padding-inline: var(--sp-24); }
+}
+@media (min-width: 1024px) {
+  .galeria-fotos { padding-inline: var(--container-pad); }
+}
+
+.galeria-fotos__quadro {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--c-light-black);
+}
+@media (min-width: 768px) {
+  .galeria-fotos__quadro { aspect-ratio: 16 / 9; }
+}
+
+.galeria-fotos__abrir {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.galeria-fotos__abrir:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: -4px;
+}
+
+.galeria-fotos__camada {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.galeria-fotos__camada.is-ativa { opacity: 1; }
+.galeria-fotos__camada img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galeria-fotos__setas {
+  position: absolute;
+  right: var(--sp-16);
+  bottom: var(--sp-16);
+  display: flex;
+  gap: var(--sp-8);
+}
+@media (min-width: 768px) {
+  .galeria-fotos__setas { right: var(--sp-24); bottom: var(--sp-24); }
+}
+
+.galeria-fotos__seta {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: var(--c-white);
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+@media (min-width: 768px) {
+  .galeria-fotos__seta { width: 44px; height: 44px; }
+}
+.galeria-fotos__seta svg { width: 20px; height: 20px; }
+.galeria-fotos__seta:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--c-white);
+}
+.galeria-fotos__seta:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: 2px;
+}
+
+.galeria-fotos__miniaturas {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.galeria-fotos__miniaturas::-webkit-scrollbar { display: none; }
+
+.galeria-fotos__mini-item { flex: 0 0 auto; }
+
+.galeria-fotos__mini {
+  position: relative;
+  display: block;
+  height: 56px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: var(--c-light-black);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 200ms ease;
+}
+@media (min-width: 768px) {
+  .galeria-fotos__mini { height: 80px; }
+}
+.galeria-fotos__mini img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galeria-fotos__mini:hover,
+.galeria-fotos__mini[aria-current="true"] { opacity: 1; }
+.galeria-fotos__mini[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--c-white);
+}
+.galeria-fotos__mini:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: -4px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria-fotos__camada,
+  .galeria-fotos__seta,
+  .galeria-fotos__mini { transition: none; }
 }
