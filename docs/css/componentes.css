@@ -103,6 +103,48 @@
   font-size: var(--fs-caption);
   display: inline-flex;
 }
+/* Botão "Housi" — leva à página da parceria (housi/). Contorno branco
+   para não competir com o "Cadastre-se". Em telas estreitas (<480px)
+   não cabe ao lado do logo, do Cadastre-se e do menu: some do cabeçalho
+   e continua no menu mobile. Na própria página fica preenchido
+   (aria-current="page"). */
+.cabecalho__housi {
+  background: transparent;
+  color: var(--c-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  min-height: 42px;
+  padding-inline: var(--sp-16);
+  font-size: var(--fs-caption);
+  display: none;
+}
+@media (min-width: 480px) {
+  .cabecalho__housi { display: inline-flex; }
+}
+.cabecalho__housi:hover,
+.cabecalho__housi:focus-visible {
+  color: var(--c-white);
+  border-color: var(--c-white);
+}
+.cabecalho__housi[aria-current="page"] {
+  background: var(--c-white);
+  color: var(--c-black-hole);
+  border-color: var(--c-white);
+}
+
+/* Páginas internas (ex.: housi/): conteúdo começa abaixo do cabeçalho
+   fixo, que já nasce sólido (data-cabecalho-solido). */
+.pagina-interna { padding-top: var(--altura-cabecalho); }
+
+/* Botões do cabeçalho sempre em 1 linha; entre 1024 e 1279px o menu
+   fica mais justo para caber Housi + Cadastre-se. */
+.cabecalho__housi,
+.cabecalho__cta { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cabecalho__nav { gap: 0.75rem; }
+}
+.menu-mobile__link[aria-current="page"],
+.rodape__link[aria-current="page"] { opacity: 0.55; }
+
 .cabecalho__cta:hover,
 .cabecalho__cta:focus-visible { background: #303031; }
 

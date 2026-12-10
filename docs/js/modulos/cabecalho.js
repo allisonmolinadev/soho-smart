@@ -8,6 +8,10 @@ export function iniciarCabecalho() {
   const cabecalho = document.querySelector(".cabecalho");
   if (!cabecalho) return;
 
+  // Páginas internas (ex.: housi/): cabeçalho sempre sólido e sem
+  // marcação de seção ativa (os links apontam para a página inicial).
+  if (cabecalho.hasAttribute("data-cabecalho-solido")) return;
+
   alternarCabecalho(cabecalho);
   observarSecoesAtivas();
 }

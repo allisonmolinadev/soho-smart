@@ -26,7 +26,7 @@ export const config = {
   TIKTOK_PIXEL_ID: "",
 
   // Teaser do empreendimento — espaço reservado na página entre
-  // "Por que investir" e "FAJ Invest & Housi". Preencha com:
+  // "Por que investir" e "Localização". Preencha com:
   //   • caminho local  ex.: "assets/video/teaser.mp4"
   //   • URL do YouTube ex.: "https://www.youtube.com/embed/ID"
   //   • URL do Vimeo   ex.: "https://player.vimeo.com/video/ID"
@@ -35,10 +35,6 @@ export const config = {
   // o placeholder "teaser" para dar noção do espaço.
   TEASER_VIDEO: "",
   TEASER_CAPA:  "",   // caminho de imagem (jpg/webp). Vazio = fundo preto.
-
-  // Página separada da Housi (quando existir). Enquanto vazia, o botão
-  // "Entenda essa parceria" fica oculto no site publicado.
-  URL_PAGINA_HOUSI: "",
 
   // Site da FAJ Invest — botão "Conheça mais sobre a FAJ Invest" da seção Equipe
   // (abre em nova aba). Vazio → mantém o href do HTML.

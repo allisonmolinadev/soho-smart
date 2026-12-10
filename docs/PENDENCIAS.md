@@ -28,7 +28,7 @@ Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo 
 
 ## 🆕 Seções ocultas (2026-12-09)
 
-- [ ] Seção "FAJ Invest & Housi" escondida com `hidden` no `index.html` (conteúdo mantido). Confirmar se volta ou se pode ser removida de vez.
+- [x] Seção "FAJ Invest & Housi" virou a página `housi/` (10/12/2026).
 - [ ] Seção "Lazer e Facilities" escondida com `hidden`, e os links "Lazer" do menu, do menu mobile e do rodapé também. Confirmar se volta ou se pode ser removida de vez.
 
 ---
@@ -88,11 +88,11 @@ Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As
 
 - [ ] **Cabeçalho sticky após o hero** — o PDF não desenha o estado rolado. Minha decisão: fundo preto sólido (`--c-black-hole`), logo branco + menu Light branco + botão "↘ Cadastre-se" compacto. Aparece só depois que o hero sai de vista. **Confirmar?**
 - [ ] **Faixa de dados removida do topo** — o layout não mostra o cartão "418 unidades · 26,82 m² · 1 min FAMECA · Rooftop" sobreposto ao hero. Removi do fluxo logo após o hero. Dados migram pra Ficha Técnica, onde já têm destaques. **Confirmar que não quer o cartão?**
-- [ ] **"Housi" não entra no menu principal** agora. Decidir se vira item quando houver página separada.
+- [x] **"Housi"** virou botão no cabeçalho + item no menu mobile e no rodapé (10/12/2026).
 - [ ] **Seções fora do layout** (Lazer, Plantas, Acabamentos, Ficha, Pré-venda, Equipe, Rodapé): adaptadas por mim na MESMA linguagem do layout, alternando branco/preto. Aguarda seu OK ou layout dedicado.
 - [ ] **Teaser**: espaço reservado na seção entre Por que investir e Housi, controlado por `TEASER_VIDEO` em `js/config.js` (vazio = seção oculta em produção; aparece com "teaser" em `?dev=1`).
 - ✅ **Logo da Housi** — recebido em 2026-12-07, `assets/logos/housi.webp` (rosa Housi + "VIVA INTELIGENTE" em cinza).
-- [ ] **URL da página Housi** — `URL_PAGINA_HOUSI` em `js/config.js`. Enquanto vazia, botão "Entenda essa parceria" fica oculto em produção.
+- [x] **URL da página Housi** — `housi/` (o botão "Entenda essa parceria" e `URL_PAGINA_HOUSI` foram removidos).
 
 ---
 

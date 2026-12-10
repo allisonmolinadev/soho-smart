@@ -126,6 +126,8 @@
       </nav>
 
       <div class="cabecalho__acoes">
+        <!-- Página da parceria FAJ Invest & Housi (housi/index.html) -->
+        <a class="btn cabecalho__housi" href="housi/">Housi</a>
         <a class="btn cabecalho__cta" href="#pre-venda">
           <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
           Cadastre-se
@@ -162,6 +164,7 @@
       <a class="menu-mobile__link" href="#galeria">Galeria</a>
       <a class="menu-mobile__link" href="#plantas">Plantas</a>
       <a class="menu-mobile__link" href="#ficha-tecnica">Ficha Técnica</a>
+      <a class="menu-mobile__link" href="housi/">Housi</a>
     </nav>
     <div class="menu-mobile__rodape">
       <a class="btn btn--principal menu-mobile__cta" href="#pre-venda">
@@ -303,83 +306,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ============================ FAJ INVEST & HOUSI ============================ -->
-    <!-- Seção oculta a pedido do cliente (2026-12-09). Para reexibir, apague o atributo hidden. -->
-    <section id="faj-invest-housi" class="housi" aria-labelledby="housi-titulo" hidden>
-      <div class="container">
-
-        <header class="housi__cabecalho">
-          <img class="housi__logo housi__logo--faj"
-               src="assets/logos/faj-invest-preto.png"
-               alt="FAJ Invest" width="240" height="56">
-          <span class="housi__e" aria-hidden="true">&amp;</span>
-
-          <img class="housi__logo housi__logo--housi"
-               src="assets/logos/housi.webp"
-               alt="Housi — Viva Inteligente"
-               width="240" height="160">
-        </header>
-
-        <h2 class="housi__abertura" id="housi-titulo">
-          No <b>SoHo Smart</b>, cada parceiro faz o que sabe fazer melhor. A <b>FAJ Invest</b> escolhe a <b>localização</b>, projeta e constrói o <b>empreendimento</b>. A <b>Housi</b>, referência em <b>moradia inteligente</b> e <b>gestão de locações</b>, cuida da operação depois da entrega, <b>conectando investidores</b> e moradores por <b>meio de tecnologia e serviços</b>.
-        </h2>
-
-        <!-- Para quem investe: texto esquerda, foto direita -->
-        <article class="housi__bloco housi__bloco--investe">
-          <div class="housi__texto">
-            <h3 class="housi__titulo">Para <span class="housi__rosa">quem investe</span>:<br>do endereço certo<br>à <b>gestão completa</b>.</h3>
-            <p class="housi__corpo">A <b>FAJ Invest</b> entrega o studio. A partir daí, a <b>Housi</b> assume a <b>gestão profissional</b>: da divulgação e definição dos <b>valores de locação à administração de reservas</b>, contratos, pagamentos, limpeza e manutenção. O <b>investidor</b> aproveita as <b>oportunidades</b> do <b>mercado de locação</b> sem precisar cuidar pessoalmente de cada detalhe.</p>
-          </div>
-          <figure class="housi__midia">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/acesso-comercial-01.webp 640w,
-                              assets/img/webp/1280/acesso-comercial-01.webp 1280w,
-                              assets/img/webp/1920/acesso-comercial-01.webp 1920w"
-                      sizes="(min-width: 900px) 55vw, 100vw">
-              <img class="housi__imagem"
-                   src="assets/img/acesso-comercial-01.jpg"
-                   alt="Entrada do térreo do SoHo Smart à noite, com o lobby iluminado"
-                   loading="lazy" width="2560" height="1434">
-            </picture>
-          </figure>
-        </article>
-
-        <!-- Para quem mora: foto esquerda, texto direita (alinhado à direita no desktop) -->
-        <article class="housi__bloco housi__bloco--mora">
-          <div class="housi__texto">
-            <h3 class="housi__titulo">Para <span class="housi__rosa">quem mora</span>:<br>mais <b>liberdade</b>,<br>menos burocracia.</h3>
-            <p class="housi__corpo"><b>Studios prontos para morar</b>, com opções de estadias curtas ou longas, contratação digital e <b>serviços que facilitam o dia a dia</b>. Uma <b>moradia flexível</b>, ideal para <b>estudantes</b>, residentes e profissionais que <b>buscam praticidade</b>, conforto e liberdade para <b>viver no próprio ritmo</b>.</p>
-          </div>
-          <figure class="housi__midia">
-            <picture>
-              <source type="image/webp"
-                      srcset="assets/img/webp/640/acesso-comercial-02.webp 640w,
-                              assets/img/webp/1280/acesso-comercial-02.webp 1280w,
-                              assets/img/webp/1920/acesso-comercial-02.webp 1920w"
-                      sizes="(min-width: 900px) 55vw, 100vw">
-              <img class="housi__imagem"
-                   src="assets/img/acesso-comercial-02.jpg"
-                   alt="Galeria comercial coberta do SoHo Smart com pessoas e um café"
-                   loading="lazy" width="2560" height="1434">
-            </picture>
-          </figure>
-        </article>
-
-        <!-- Botão rosa centralizado. Ativado por js/modulos/housi.js
-             quando config.URL_PAGINA_HOUSI estiver preenchida. -->
-        <div class="housi__acoes">
-          <a class="btn btn--housi housi__cta" data-housi-cta href="#" hidden>
-            <svg class="btn__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M7 7l10 10M17 7v10H7"/></svg>
-            Entenda essa parceria
-          </a>
-        </div>
-
-      </div>
-      <span class="housi__rephen" aria-hidden="true">SMART</span>
-    </section>
-
 
     <!-- ============================ LOCALIZAÇÃO ============================
          Modelo SoHo Square: PNG do mapa no topo (clicável, abre no
@@ -974,6 +900,7 @@
             <li><a class="rodape__link" href="#galeria">Galeria</a></li>
             <li><a class="rodape__link" href="#plantas">Plantas</a></li>
             <li><a class="rodape__link" href="#ficha-tecnica">Ficha técnica</a></li>
+            <li><a class="rodape__link" href="housi/">Housi</a></li>
           </ul>
         </nav>
 

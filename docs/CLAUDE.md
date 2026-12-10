@@ -153,9 +153,8 @@ site_soho_smart/
   - 5 ✓ Importação de 14 renders novos (94→8.2MB) + reveal/parallax/contagem
   - 6 ✓ Pré-venda com imagem sangrando + Equipe display-s + Rodapé com manchete decorativa + WebP responsivo + Picture em todas as imagens grandes
   - 7 ✓ README/PENDENCIAS/CLAUDE.md + publicação GitHub Pages
-- **Seção "FAJ Invest & Housi" (`#faj-invest-housi`) está OCULTA** com `hidden` (pedido do cliente, 2026-12-09). Para voltar, apagar o atributo no `index.html`.
+- **Página da Housi** (`housi/index.html` → sohosmart.com.br/housi/, 10/12/2026): a antiga seção "FAJ Invest & Housi" saiu da home e virou página própria, com o mesmo cabeçalho/menu/rodapé da home copiados (links `../#secao`) — **ao mudar o menu na home, mudar também lá**. Entrada JS `js/pagina-housi.js` (só cabeçalho, menu, rodapé, cookies, WhatsApp, voltar ao topo); cabeçalho já nasce sólido (`data-cabecalho-solido`). Na home, botão "Housi" no cabeçalho (`.cabecalho__housi`, contorno branco; some abaixo de 480px e fica no menu mobile) + item no menu mobile e no rodapé.
 - **Seção "Lazer e Facilities" (`#lazer`) está OCULTA** com `hidden` (pedido do cliente, 2026-12-09), junto com os 3 links "Lazer" (menu, menu mobile, rodapé). Para voltar, apagar os 4 `hidden`.
-- A página precisa ficar **preparada para uma página separada da Housi depois** (o menu ganha mais um item; nada de implementar agora).
 - **Próximas sessões**: ler `PENDENCIAS.md` primeiro para ver o que mudou e o que ainda falta. Para ligar o site de verdade (publicação), seguir o checklist do `README.md` seção 5.
 
 ## 9. Convenções de código
