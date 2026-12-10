@@ -212,6 +212,16 @@
       </picture>
     </section>
 
+    <!-- ============================ FAIXA "VIVA LEVE, VIVA SMART" ============================
+         Divisão fina depois do hero. "Viva" fica fixo e a palavra ao lado
+         alterna entre "leve" e "smart" (js/modulos/faixa-viva.js). Sem JS ou
+         com "reduzir movimento", aparece a frase inteira, parada. -->
+    <div class="faixa-viva" data-faixa-viva>
+      <p class="faixa-viva__texto">
+        <span class="faixa-viva__estatico">viva leve, viva <b>smart</b></span>
+        <span class="faixa-viva__animado" aria-hidden="true">viva <span class="faixa-viva__troca"><span class="faixa-viva__palavra is-ativa">leve</span><span class="faixa-viva__palavra">smart</span></span></span>
+      </p>
+    </div>
     <!-- ============================ O EMPREENDIMENTO ============================ -->
     <!-- Duas metades: texto à esquerda (alinhado à coluna do site) e a foto
          inteira da torre na metade direita, de cima a baixo (≥1024px).

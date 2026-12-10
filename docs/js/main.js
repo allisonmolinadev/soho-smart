@@ -5,6 +5,7 @@
 import { config } from "./config.js";
 import { iniciarCabecalho } from "./modulos/cabecalho.js";
 import { iniciarMenu } from "./modulos/menu.js";
+import { iniciarFaixaViva } from "./modulos/faixa-viva.js";
 import { iniciarLocalizacao } from "./modulos/localizacao.js";
 import { iniciarLazer } from "./modulos/lazer.js";
 import { iniciarGaleriaFotos } from "./modulos/galeria-fotos.js";
@@ -31,6 +32,7 @@ if (config.MODO_DESENVOLVIMENTO || paramsDev) {
 
 iniciarCabecalho();
 iniciarMenu();
+iniciarFaixaViva();        // "Viva leve, viva smart" depois do hero
 iniciarLocalizacao();
 iniciarLazer();            // injeta a grade antes da galeria scanear
 iniciarGaleriaFotos();     // imagem principal + miniaturas da seção Galeria
