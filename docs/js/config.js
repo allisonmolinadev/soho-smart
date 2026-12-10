@@ -82,21 +82,6 @@ export const config = {
   // Adicionar uma foto = incluir uma linha. Até 8 fotos aparecem na
   // grade; todas ficam acessíveis pela navegação do lightbox.
   LAZER_FOTOS: [
-    {
-      arquivo: "piscina-op3.jpg",
-      item: "Piscina",
-      legenda: "Perspectiva ilustrada da piscina do SoHo Smart",
-    },
-    {
-      arquivo: "render-lobby.jpeg",
-      item: "Lobby",
-      legenda: "Perspectiva ilustrada do lobby do SoHo Smart",
-    },
-    {
-      arquivo: "render-area-coberta.jpeg",
-      item: "Área de lazer",
-      legenda: "Perspectiva ilustrada da área comum coberta do SoHo Smart",
-    },
   ],
 
   // Galeria (imagem principal + miniaturas). A ordem da lista é a ordem
@@ -110,13 +95,8 @@ export const config = {
     { arquivo: "fachada-02-v2-sem-carros.jpg", legenda: "Fachada — vista alternativa" },
     { arquivo: "fachada-01-v2-sem-pessoas.jpg", legenda: "Fachada principal — SoHo Smart" },
     { arquivo: "acesso-01-humanizado.jpg",      legenda: "Acesso principal humanizado" },
-    { arquivo: "render-lobby.jpeg",             legenda: "Lobby — perspectiva ilustrada" },
-    { arquivo: "render-contexto.jpeg",          legenda: "Contexto urbano do empreendimento" },
     { arquivo: "acesso-02-humanizado.jpg",      legenda: "Entrada próxima — acesso secundário" },
     { arquivo: "acesso-comercial-01.jpg",       legenda: "Acesso comercial do térreo" },
-    { arquivo: "render-entrada.jpeg",           legenda: "Entrada principal — vista interna" },
-    { arquivo: "render-area-coberta.jpeg",      legenda: "Área comum coberta — perspectiva ilustrada" },
-    { arquivo: "piscina-op3.jpg",               legenda: "Piscina — perspectiva ilustrada" },
-    { arquivo: "render-fachada.jpeg",           legenda: "Fachada ao entardecer" },
+    { arquivo: "piscina-op1.jpg",               legenda: "Piscina — perspectiva ilustrada" },
   ],
 };

@@ -213,23 +213,27 @@
     </section>
 
     <!-- ============================ O EMPREENDIMENTO ============================ -->
-    <section id="empreendimento" class="empreendimento empreendimento--recorte">
-      <div class="container empreendimento__grade">
+    <!-- Duas metades: texto à esquerda (alinhado à coluna do site) e a foto
+         inteira da torre na metade direita, de cima a baixo (≥1024px).
+         Até 1023px: texto e depois a foto em largura total (4:5). -->
+    <section id="empreendimento" class="empreendimento">
+      <div class="empreendimento__grade">
         <div class="empreendimento__texto">
           <h2 class="empreendimento__titulo">Conheça o<br><b>SoHo Smart</b></h2>
           <p>Depois de grandes <b>sucessos de vendas</b> em São José do Rio Preto, a <b>FAJ Invest chega a Catanduva com o SoHo Smart</b>, um empreendimento que traz o DNA urbano, contemporâneo e inteligente da linha SoHo.</p>
           <p>Ao lado da <b>FAMECA</b>, o projeto reúne <b>studios funcionais</b> com sacada e <b>cozinha integrada</b>, em uma <b>localização estratégica</b> para investir. Com <b>lazer completo</b> no térreo e rooftop com coworking, academia, espaço gourmet, espaço beleza e lavanderia compartilhada, o <b>SoHo Smart</b> apresenta um novo jeito de <b>morar e investir em Catanduva</b>.</p>
         </div>
-        <figure class="empreendimento__midia empreendimento__midia--recorte">
+        <figure class="empreendimento__midia">
           <picture>
             <source type="image/webp"
-                    srcset="assets/img/webp/640/fachada-01-v2-recorte.webp 640w,
-                            assets/img/webp/1280/fachada-01-v2-recorte.webp 731w"
-                    sizes="(min-width: 900px) 40vw, 100vw">
+                    srcset="assets/img/webp/640/fachada-02-v2.webp 640w,
+                            assets/img/webp/1280/fachada-02-v2.webp 1280w,
+                            assets/img/webp/1920/fachada-02-v2.webp 1920w"
+                    sizes="(min-width: 1024px) 50vw, 100vw">
             <img class="empreendimento__imagem"
-                 src="assets/img/fachada-01-v2-recorte.png"
-                 alt="Torre do SoHo Smart iluminada ao entardecer"
-                 loading="lazy" width="731" height="1222">
+                 src="assets/img/fachada-02-v2.jpg"
+                 alt="Perspectiva ilustrada da fachada do SoHo Smart"
+                 loading="lazy" decoding="async" width="2560" height="1440">
           </picture>
         </figure>
       </div>
@@ -778,22 +782,32 @@
     <!-- Formato da seção de contato do SoHo Business. Envio, validação e
          redirecionamento para obrigado/ em js/modulos/formulario.js. -->
     <section id="pre-venda" class="cadastro" aria-labelledby="cadastro-titulo">
-      <div class="container cadastro__grade">
+      <div class="cadastro__grade">
 
-        <figure class="cadastro__midia">
-          <!-- Torre recortada (PNG transparente, "Fachada 02" — original em _originais/). -->
-          <picture>
+<!-- Duas fotos da fachada em transição suave a cada 5s
+             (js/modulos/cadastro-fotos.js; parada com movimento reduzido). -->
+        <figure class="cadastro__midia" data-troca-fotos>
+          <picture class="cadastro__foto is-ativa">
             <source type="image/webp"
-                    srcset="assets/img/webp/640/torre-recorte.webp 640w,
-                            assets/img/webp/1280/torre-recorte.webp 850w"
+                    srcset="assets/img/webp/640/fachada-02-v2.webp 640w,
+                            assets/img/webp/1280/fachada-02-v2.webp 1280w,
+                            assets/img/webp/1920/fachada-02-v2.webp 1920w"
                     sizes="(min-width: 861px) 40vw, 100vw">
-            <img class="cadastro__imagem"
-                 src="assets/img/torre-recorte.png"
-                 alt="Torre do SoHo Smart iluminada ao entardecer"
-                 loading="lazy" decoding="async" width="850" height="1260">
+            <img class="cadastro__imagem" src="assets/img/fachada-02-v2.jpg"
+                 alt="Perspectiva ilustrada da fachada do SoHo Smart"
+                 loading="lazy" decoding="async" width="2560" height="1440">
+          </picture>
+          <picture class="cadastro__foto cadastro__foto--2">
+            <source type="image/webp"
+                    srcset="assets/img/webp/640/fachada-01-v2.webp 640w,
+                            assets/img/webp/1280/fachada-01-v2.webp 1280w,
+                            assets/img/webp/1920/fachada-01-v2.webp 1920w"
+                    sizes="(min-width: 861px) 40vw, 100vw">
+            <img class="cadastro__imagem" src="assets/img/fachada-01-v2.jpg"
+                 alt="" aria-hidden="true"
+                 loading="lazy" decoding="async" width="2560" height="1429">
           </picture>
         </figure>
-
         <div class="cadastro__conteudo">
           <h2 id="cadastro-titulo" class="cadastro__titulo">Faça seu cadastro e <em>saia na frente!</em></h2>
           <p class="cadastro__subtitulo">Quem se antecipa, escolhe melhor.</p>

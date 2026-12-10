@@ -3,65 +3,38 @@
    Estilos específicos de cada seção do site (sem afetar outras).
    ========================================================================= */
 
-/* ---------- O empreendimento ---------- */
-/* Conforme o layout aprovado: fundo branco, texto à esquerda (coluna
-   ~680px), foto da entrada humanizada à direita com sombra suave.
-   Sem palavra decorativa ("SMART" removido a pedido do cliente). O título "SoHo Smart" é visualmente oculto (SEO). */
+/* ---------- O empreendimento ("Conheça o SoHo Smart") ----------
+   Duas metades sem espaço entre elas. Esquerda: texto no fundo branco,
+   alinhado à coluna de conteúdo do site, centralizado na vertical,
+   largura máx. 580px. Direita (≥1024px): foto inteira da torre
+   (fachada-02-v2), 50% da tela, encostada na borda direita, do topo à
+   base da seção; object-fit cover, sem cantos, sombra ou degradê.
+   Altura: a do texto, mín. 800px em 1920 (41.667vw).
+   Até 1023px: texto e depois a foto em largura total, 4:5. */
 .empreendimento {
   position: relative;
   overflow: clip;
   background: var(--c-white);
-  /* Padding vertical mais compacto para reduzir a altura da seção */
-  padding-block: clamp(2rem, 4vw, 4rem);
+  container-type: inline-size;
 }
 .empreendimento__grade {
-  position: relative;
-  z-index: 1;
   display: grid;
-  gap: var(--sp-48);
-  align-items: start;
   grid-template-columns: 1fr;
 }
 .empreendimento__texto {
   display: grid;
+  grid-template-columns: minmax(0, 580px);
+  align-content: center;
   gap: var(--sp-24);
+  padding: clamp(3rem, 8vw, 4.5rem) var(--container-pad);
   font-size: var(--fs-emp-texto);
   font-weight: var(--fw-regular);
   line-height: 1.4;
   color: var(--c-black-hole);
 }
-.empreendimento__texto p { max-width: none; }
+.empreendimento__texto p { max-width: none; margin: 0; }
 
-/* Título da seção — mesmo estilo do "Por que investir" (Light + SemiBold),
-   em preto sobre o fundo branco. */
-/* Variante com a torre recortada (PNG transparente, vertical):
-   sem moldura, sombra nem recorte; a altura é limitada para a torre
-   não dominar a tela. Fica centralizada na coluna. */
-.empreendimento__midia--recorte .empreendimento__imagem {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: min(80vh, 44rem);
-  aspect-ratio: auto;
-  margin-inline: auto;
-  border-radius: 0;
-  box-shadow: none;
-  display: block;
-}
-
-/* Torre encostada na base da seção: sem padding inferior e a figura
-   alinhada ao fim da grade. O texto ganha o respiro inferior que a
-   seção perdeu (para não colar na base caso fique mais alto). */
-.empreendimento--recorte { padding-bottom: 0; }
-.empreendimento--recorte .empreendimento__grade { align-items: end; }
-.empreendimento--recorte .empreendimento__texto { align-self: start; }
-@media (min-width: 900px) {
-  .empreendimento--recorte .empreendimento__texto {
-    padding-bottom: clamp(2rem, 4vw, 4rem);
-  }
-}
-.empreendimento__midia--recorte picture { display: block; }
-
+/* Título — mesmo estilo do "Por que investir" (Light + SemiBold) */
 .empreendimento__titulo {
   font-family: var(--font-texto);
   font-weight: var(--fw-light);
@@ -76,30 +49,36 @@
 .empreendimento__texto strong { font-weight: var(--fw-semibold); }
 
 .empreendimento__midia {
-  margin: 0;
   position: relative;
-  z-index: 2;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+}
+.empreendimento__midia picture,
+.empreendimento__imagem {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .empreendimento__imagem {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  border-radius: var(--radius-imagem);
-  box-shadow: var(--sombra-imagem);
+  object-fit: cover;
+  object-position: 46% center;            /* torre inteira e centralizada */
 }
 
-@media (min-width: 900px) {
-  /* Texto ocupa coluna larga à esquerda; foto menor à direita. */
+@media (min-width: 1024px) {
   .empreendimento__grade {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: clamp(3rem, 6vw, 7rem);
+    grid-template-columns: 1fr 1fr;
+    min-height: 41.667cqw;               /* 800 em 1920 */
   }
   .empreendimento__texto {
-    padding-top: clamp(0.5rem, 2vw, 2rem);
+    align-self: center;
+    /* mesma margem esquerda das outras seções (coluna de conteúdo) */
+    padding: clamp(4rem, 6vw, 7rem) clamp(2rem, 4vw, 5rem) clamp(4rem, 6vw, 7rem)
+             max(var(--container-pad), (100cqw - var(--container-max)) / 2 + var(--container-pad));
   }
-  .empreendimento__imagem { aspect-ratio: 4 / 3; }
+  .empreendimento__midia { aspect-ratio: auto; }
 }
-
 /* ---------- Por que investir ----------
    Conforme o layout aprovado: fundo preto, título 75px Light+SemiBold,
    subtítulo Light com destaques, foto da piscina esticada na altura
@@ -504,6 +483,17 @@
 .parceria__paragrafo b { font-weight: var(--fw-semibold); }
 
 .parceria__foto { margin: 0; }
+/* "Voltar para a home": mesmo botão de "Conheça a Housi" (.housi-destaque__botao) */
+.parceria__voltar {
+  position: relative;
+  z-index: 1;
+  margin: 40px 0 0;
+  max-width: none;
+  text-align: center;
+}
+.parceria__voltar .housi-destaque__botao { margin-top: 0; }
+.housi-destaque__botao:hover .parceria__voltar-seta,
+.housi-destaque__botao:focus-visible .parceria__voltar-seta { transform: translate(-2px, -2px); }
 /* Foto clicável: abre ampliada no lightbox (galeria.js) */
 .parceria__ampliar {
   display: block;
@@ -675,7 +665,7 @@
   }
   .parceria__logos {
     gap: 0;
-    margin: calc(var(--u) * 90) 0 calc(var(--u) * 193);
+    margin: calc(var(--u) * 90) 0 0;
     transform: translateX(calc(var(--u) * 14.5));   /* no print a linha fica à direita do centro */
   }
   .parceria__logo { max-width: none; }
@@ -685,6 +675,12 @@
     width: max(2px, calc(var(--u) * 4));
     height: calc(var(--u) * 47);
     margin: 0 calc(var(--u) * 88) 0 calc(var(--u) * 70);
+  }
+  .parceria__voltar { margin: calc(var(--u) * 72) 0 calc(var(--u) * 193); }
+  .parceria__voltar .housi-destaque__botao {
+    font-size: clamp(1rem, 1.146vw, 1.375rem);         /* igual ao da home */
+    min-height: max(44px, 2.396vw);
+    padding-inline: max(14px, 0.938vw);
   }
   .parceria__pin {
     top: calc(var(--u) * 1284);
@@ -1616,16 +1612,10 @@
 @media (min-width: 900px) {
   .acabamentos__grid {
     display: grid;
-    /* Cards no centro horizontal da seção (pedido do cliente, 10/12/2026):
-       colunas laterais iguais, texto na esquerda, direita livre. */
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: clamp(2rem, 3vw, 4rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 5rem);
     align-items: stretch;
     padding-block: clamp(2.5rem, 4vw, 4rem);
-  }
-  .acabamentos__cards {
-    width: clamp(260px, 26vw, 400px);
-    margin-left: 0;
   }
 }
 
@@ -1695,7 +1685,6 @@
   width: 100%;                       /* preenche a coluna pra todos iguais */
   display: flex;
   align-items: center;
-  justify-content: center;          /* ícone + texto no meio do card */
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
   padding: clamp(0.85rem, 1.3vw, 1.1rem) clamp(1.5rem, 2.2vw, 2rem);
   background: rgba(5, 5, 5, 0.45);
@@ -1755,6 +1744,8 @@
 @media (max-width: 899px) {
   .acabamentos__faj-logo { align-self: flex-start; }
   .acabamentos__titulo { font-size: clamp(2.25rem, 7vw, 3rem); }
+  /* Celular: cards alinhados à esquerda, na mesma margem do texto */
+  .acabamentos__cards { margin-left: 0; width: 100%; }
 }
 
 /* ---------- Ficha técnica (grade do print aprovado) ----------
@@ -1924,62 +1915,73 @@
 }
 
 /* ---------- Pré-venda (cadastro) ---------- */
-/* Formato da seção de contato do SoHo Business: imagem da torre à esquerda
-   "nascendo" da borda inferior (padding-bottom 0) + textos e formulário à
-   direita (0,78 : 1,22). Até 860px: 1 coluna, textos/form primeiro e a
-   imagem depois, encostada na base. Cores do brief mapeadas para os tokens
-   mais próximos (#F5F7F6 → wild-sand, #0A0A0A → black-hole,
-   #8E8E8E → neutral-grey, #333 → light-black). */
+/* Mesmo formato da seção "Conheça o SoHo Smart", espelhado: duas metades
+   sem espaço. Esquerda (≥1024px): 2 fotos da fachada em transição a cada
+   5s, 50% da tela, encostadas na borda esquerda, do topo à base, cover,
+   sem cantos/sombra. Direita: textos e formulário, alinhados à coluna de
+   conteúdo do site (margem direita), centralizados na vertical.
+   Até 1023px: textos/form primeiro e as fotos depois, largura total 4:5.
+   Cores do brief mapeadas para os tokens mais próximos (#F5F7F6 →
+   wild-sand, #0A0A0A → black-hole, #8E8E8E → neutral-grey, #333 → light-black). */
 .cadastro {
   background: var(--c-wild-sand);
   color: var(--c-black-hole);
   border-top: 1px solid var(--c-line-forte);
-  padding: 6rem 0 0;                                  /* 96px no celular */
   overflow: clip;
-}
-@media (min-width: 861px) {
-  .cadastro { padding-top: 8.75rem; }                 /* 140px */
+  container-type: inline-size;
 }
 .cadastro__grade {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 96px);
 }
-@media (min-width: 861px) {
-  .cadastro__grade { grid-template-columns: 0.78fr 1.22fr; }
+.cadastro__conteudo {
+  padding: 6rem var(--container-pad) 3.5rem;          /* 96px no celular */
 }
 
-/* Imagem: base encostada no fim da seção */
 .cadastro__midia {
+  position: relative;
   order: 2;
   margin: 0;
-  align-self: end;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--c-light-black);
 }
-@media (min-width: 861px) {
-  .cadastro__midia { order: 0; }
+.cadastro__foto {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 1200ms ease;
 }
-.cadastro__midia picture { display: block; }
-/* Torre recortada (PNG transparente): aparece inteira, sem recorte,
-   com a base encostada no fim da seção. */
+.cadastro__foto.is-ativa { opacity: 1; }
 .cadastro__imagem {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% center;           /* fachada-02-v2: torre no centro */
 }
-@media (max-width: 860px) {
-  .cadastro__imagem {
-    width: auto;
-    max-width: 100%;
-    max-height: 70vh;
-    margin-inline: auto;
-  }
+.cadastro__foto--2 .cadastro__imagem { object-position: 60% center; }   /* fachada-01-v2: torre à direita do centro */
+@media (prefers-reduced-motion: reduce) {
+  .cadastro__foto { transition: none; }
 }
 
-.cadastro__conteudo {
-  padding-bottom: clamp(80px, 8vw, 120px);
-}
-@media (max-width: 860px) {
-  .cadastro__conteudo { padding-bottom: 0; }
+@media (min-width: 1024px) {
+  .cadastro__grade {
+    grid-template-columns: 1fr 1fr;
+    min-height: 41.667cqw;               /* 800 em 1920, igual ao "Conheça" */
+  }
+  .cadastro__midia {
+    order: 0;
+    aspect-ratio: auto;
+  }
+  .cadastro__conteudo {
+    align-self: center;
+    padding: clamp(4rem, 6vw, 7rem)
+             max(var(--container-pad), (100cqw - var(--container-max)) / 2 + var(--container-pad))
+             clamp(4rem, 6vw, 7rem)
+             clamp(2rem, 4vw, 5rem);
+  }
 }
 
 .cadastro__titulo {
@@ -2564,7 +2566,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 56px;
+  height: 64px;
   padding: 0;
   border: 0;
   background: var(--c-light-black);
@@ -2573,7 +2575,7 @@
   transition: opacity 200ms ease;
 }
 @media (min-width: 768px) {
-  .galeria-fotos__mini { height: 80px; }
+  .galeria-fotos__mini { height: auto; aspect-ratio: 16 / 10; }   /* altura acompanha a largura (~110px em 1920 com 6 fotos) */
 }
 .galeria-fotos__mini img {
   display: block;

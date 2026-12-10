@@ -11,6 +11,7 @@ import { iniciarGaleriaFotos } from "./modulos/galeria-fotos.js";
 import { iniciarFichaTecnica } from "./modulos/ficha-tecnica.js";
 import { iniciarGaleria } from "./modulos/galeria.js";
 import { iniciarFormulario } from "./modulos/formulario.js";
+import { iniciarCadastroFotos } from "./modulos/cadastro-fotos.js";
 import { iniciarCookies } from "./modulos/cookies.js";
 import { iniciarWhatsApp } from "./modulos/whatsapp.js";
 import { iniciarAnimacoes } from "./modulos/animacoes.js";
@@ -36,6 +37,7 @@ iniciarGaleriaFotos();     // imagem principal + miniaturas da seção Galeria
 iniciarFichaTecnica();     // injeta a grade da ficha técnica
 iniciarGaleria();
 iniciarFormulario();
+iniciarCadastroFotos();     // fotos da fachada em transição no cadastro
 iniciarCookies();
 iniciarWhatsApp();
 iniciarAnimacoes();

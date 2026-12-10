@@ -92,6 +92,10 @@ Os PDFs e imagens originais ficam na raiz de `docs/` **intactos**. Os arquivos e
 ### 3.1 Textos da página
 Todos os textos visíveis estão no `index.html`. Abra, procure a seção pelo nome, edite in-place. Comentários HTML separam cada seção com `<!-- ===== NOME ===== -->`.
 
+### Conheça o SoHo Smart (`#empreendimento`)
+
+Duas metades: texto à esquerda e foto inteira da torre na direita (50% da tela, do topo à base), em `assets/img/fachada-02-v2.jpg` + WebP. Para trocar a foto, mude o `src`/`srcset` em `index.html`; o enquadramento é o `object-position` de `.empreendimento__imagem` em `css/secoes.css`. No celular, texto primeiro e foto 4:5 em largura total.
+
 ### 3.1.1 Hero
 A hero segue a composição de `layout/Hero-Site-SoHo-Smart.png`. Os elementos são, de cima para baixo no bloco central: logos FAJ Empreendimentos + FAJ Invest, logo SoHo Smart, linha fina branca, "Studios Residenciais" com um círculo vazado à esquerda. Para trocar a foto da torre, substitua `assets/img/fachada-01-v2-sem-pessoas.jpg` e rode `npm run imagens`. Para trocar algum logo, os arquivos ficam em `assets/logos/`.
 
@@ -198,7 +202,7 @@ Estrutura e textos fixos em `index.html` (`<footer class="rodape">`); dados vari
 ### 3.9 Cadastro (pré-venda) e página obrigado/
 - Seção `#pre-venda` em `index.html` (âncora dos botões "Cadastre-se"): textos e campos fixos no HTML; envio em `js/modulos/formulario.js`.
 - Envio: `FORM_ENDPOINT` em `js/config.js` (webhook do grupo, origem `site-soho-smart`). Formato completo em `INTEGRACAO.md`. Sucesso → `obrigado/`.
-- Imagem da esquerda: `assets/img/torre-recorte.png` (torre recortada, PNG transparente 850×1260), inteira e encostada na base da seção. Para trocar, substitua o arquivo e rode `npm run imagens`.
+- Imagens da esquerda: 2 fotos da fachada (`assets/img/fachada-02-v2.jpg` e `fachada-01-v2.jpg`, dos renders novos "Fachada 02 v2" e "Fachada 01 v2") que se alternam com transição suave a cada 5s (`js/modulos/cadastro-fotos.js`; o intervalo é `INTERVALO`). Para trocar uma foto, mude o `src`/`srcset` do `<picture class="cadastro__foto">` em `index.html`; o enquadramento é o `object-position` em `css/secoes.css`.
 - Página `obrigado/index.html`: textos fixos; pixels de conversão ("Lead") em `js/obrigado.js`, só com cookies aceitos e IDs `META_PIXEL_ID` / `TIKTOK_PIXEL_ID` preenchidos.
 
 ### 3.10 Configurações técnicas
