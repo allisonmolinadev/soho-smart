@@ -5,18 +5,20 @@
    ========================================================================= */
 
 /* ---------- Cabeçalho ----------
-   Padrão: transparente sobre o hero preto, texto e logo brancos.
-   Ao rolar além do hero (adiciona .cabecalho--solido via js): fundo
-   preto sólido, mantendo texto/logo brancos, menu sempre acessível. */
+   Fundo preto sólido sempre, desde o topo, com texto e logo brancos.
+   (.cabecalho--solido, que o js ainda adiciona ao rolar, não muda mais nada.) */
 .cabecalho {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: var(--z-fixo);
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background var(--t-lenta), border-color var(--t-lenta);
+  background: var(--c-black-hole);        /* sempre preto, desde o topo (pedido do cliente, 10/12/2026) */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  /* altura igual ao espaço reservado no topo das páginas: sem fresta
+     de 1px entre o cabeçalho e o conteúdo (aparecia como risco branco) */
+  box-sizing: border-box;
+  min-height: var(--altura-cabecalho);
 }
 .cabecalho--solido {
   background: var(--c-black-hole);

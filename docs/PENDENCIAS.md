@@ -29,6 +29,13 @@ Lista viva de lacunas e decisões em aberto. Atualize sempre que encontrar algo 
 ## 🆕 Seções ocultas (2026-12-09)
 
 - [x] Seção "FAJ Invest & Housi" virou a página `housi/` (10/12/2026).
+- [x] Página `housi/` refeita no layout `Site-Housi.png` (10/12/2026). Todos os arquivos de imagem existiam (fotos "imagem housi 01/03.webp", colchete, pin, logos FAJ Invest preto e Housi "Viva inteligente").
+- [ ] **Terceira foto da página housi/** (`housi-conveniencia.jpg`, de `imagem housi 02.webp`): texto alternativo criado por nós — "Morador escolhendo produtos no mercadinho de conveniência do prédio". Confirmar.
+- [ ] **Texto do banner da página housi/ para aprovação**: "Um **ecossistema completo** que transforma imóveis em negócios e **moradia inteligente** em um **estilo de vida.**" (banner de 10/12/2026, foto do lobby `assets/img/housi-banner.jpg`).
+- [ ] **Cabeçalho da página housi/**: o brief do banner pedia cabeçalho transparente por cima da foto, mas o cabeçalho ficou preto sólido em todo o site (pedido de 10/12/2026); o banner começa logo abaixo dele. Confirmar.
+- [ ] **Textos da página housi/ para aprovação**: blocos "Para quem investe: do endereço certo à gestão completa." / "Para quem mora: mais liberdade, menos burocracia.", parágrafos e "Construído pela FAJ. Operado pela Housi.". Saiu da página a abertura "No SoHo Smart, cada parceiro faz o que sabe fazer melhor..." (continua na seção da home).
+- [ ] **Fotos da página housi/**: os arquivos têm 1118 px de largura; no desktop aparecem com 762 px (ok), mas em telas retina podem perder nitidez. Se houver versões maiores, substituir `assets/img/housi-investe.jpg` / `housi-mora.jpg`.
+- [ ] **Meta description da housi/**: usa as duas primeiras frases do bloco "Para quem investe" (a primeira sozinha, "A FAJ Invest entrega o studio.", ficaria curta demais).
 - [ ] Seção "Lazer e Facilities" escondida com `hidden`, e os links "Lazer" do menu, do menu mobile e do rodapé também. Confirmar se volta ou se pode ser removida de vez.
 
 ---
@@ -92,7 +99,9 @@ Brief de redesign (dez/2026) manda seguir o PDF `layout/Site SoHo Smart.pdf`. As
 - [ ] **Seções fora do layout** (Lazer, Plantas, Acabamentos, Ficha, Pré-venda, Equipe, Rodapé): adaptadas por mim na MESMA linguagem do layout, alternando branco/preto. Aguarda seu OK ou layout dedicado.
 - [ ] **Teaser**: espaço reservado na seção entre Por que investir e Housi, controlado por `TEASER_VIDEO` em `js/config.js` (vazio = seção oculta em produção; aparece com "teaser" em `?dev=1`).
 - ✅ **Logo da Housi** — recebido em 2026-12-07, `assets/logos/housi.webp` (rosa Housi + "VIVA INTELIGENTE" em cinza).
-- [x] **URL da página Housi** — `housi/` (o botão "Entenda essa parceria" e `URL_PAGINA_HOUSI` foram removidos).
+- [x] **URL da página Housi** — `housi/`.
+- [ ] **Botão da seção FAJ Invest & Housi (home)**: texto mudou de "Entenda essa parceria" para **"Conheça a Housi"** (layout de 10/12/2026). Destino hoje: `URL_PAGINA_HOUSI: "housi/"` (página da parceria no próprio site, mesma aba). **Confirmar destino final** (página interna ou site da Housi — URL externa abre em nova aba).
+- [ ] **Rosa da seção FAJ Invest & Housi**: título e botão usam o token `--c-rosa-housi` `#EE269C` (do brief); o pin e o colchete do layout (PNG) são `#FF2A99`. Confirmar se o texto/botão devem usar o mesmo `#FF2A99` das imagens.
 
 ---
 

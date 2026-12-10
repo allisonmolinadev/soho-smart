@@ -36,6 +36,11 @@ export const config = {
   TEASER_VIDEO: "",
   TEASER_CAPA:  "",   // caminho de imagem (jpg/webp). Vazio = fundo preto.
 
+  // Destino do botão "Conheça a Housi" (seção FAJ Invest & Housi da home).
+  // "housi/" = página da parceria neste site (mesma aba). URL externa
+  // (https://...) abre em nova aba. Vazio = botão oculto no site publicado.
+  URL_PAGINA_HOUSI: "housi/",
+
   // Site da FAJ Invest — botão "Conheça mais sobre a FAJ Invest" da seção Equipe
   // (abre em nova aba). Vazio → mantém o href do HTML.
   URL_FAJ_INVEST: "https://fajinvest.com.br",

@@ -15,6 +15,7 @@
   --c-wild-sand:    #F4F4F4;
   --c-white:        #FFFFFF;   /* fundo principal (claro) */
   --c-rosa-housi:   #EE269C;   /* SÓ seção FAJ Invest & Housi */
+  --c-rosa-housi-escuro: #D11C87;   /* hover do botão rosa da Housi */
 
   /* Derivados (apenas alfa das cores oficiais) */
   --c-erro:          #c0392b;   /* só mensagens de erro do formulário (brief do cadastro) */
@@ -45,9 +46,7 @@
      Referência de píxel do PDF está no comentário. */
   --fs-botao:        clamp(1rem,     0.6vw + 0.85rem, 1.6875rem);  /* 16→27  (botões) */
   --fs-item-texto:   clamp(1.0625rem, 0.5vw + 0.95rem, 1.6875rem); /* 17→27  (textos 01-04) */
-  --fs-emp-texto:    clamp(1.0625rem, 0.5vw + 0.95rem, 1.75rem);   /* 17→28  (O empreendimento) */
-  --fs-housi-texto:  clamp(1.1875rem, 0.8vw + 1rem, 2.1875rem);    /* 19→35  (Para quem investe/mora) */
-  --fs-housi-abre:   clamp(1.25rem,   1vw + 1rem, 2.5625rem);      /* 20→41  (abertura Housi) */
+  --fs-emp-texto:    clamp(1.0625rem, 0.3vw + 0.95rem, 1.375rem);  /* 17→22  (O empreendimento) — era 17→28 */
 
   /* Títulos de seção: ~75px no layout, Light + SemiBold */
   --fs-titulo-secao: clamp(2rem,     3vw + 1rem, 4.6875rem);       /* 32→75 */
@@ -99,7 +98,7 @@
   --container-pad: clamp(1rem, 3vw, 3rem);        /* até 48px de pad interno */
 
   /* ---------- Raios e recortes ---------- */
-  --radius-botao:  2px;   /* botão do layout: cantos quase retos */
+  --radius-botao:  8px;   /* todos os botões: cantos arredondados (pedido do cliente, 10/12/2026) */
   --radius-campo:  4px;
   --radius-card:   4px;
   --radius-imagem: 2px;   /* imagens com cantos retos + sombra */

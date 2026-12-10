@@ -206,6 +206,12 @@ Estrutura e textos fixos em `index.html` (`<footer class="rodape">`); dados vari
 
 ---
 
+### 3.11 FAJ Invest & Housi (home) e página housi/
+- **Seção na home** (`<section id="faj-invest-housi" class="housi-destaque">`, entre "Por que investir" e "Localização"): título, parágrafo e botão "Conheça a Housi" ficam no `index.html`. Imagens: `assets/img/housi-neon.jpg` (foto), `housi-pin.png` e `housi-colchete.png` (decorativos do layout). Posições no desktop em `css/secoes.css` (bloco `.housi-destaque`, medidas do print 1920×800 convertidas em `vw`).
+- **Destino do botão**: `URL_PAGINA_HOUSI` em `js/config.js` (hoje `"housi/"`). Vazio = botão oculto no site publicado; URL externa abre em nova aba.
+- **Banner da página housi/**: foto `assets/img/housi-banner.jpg` (WebP em `assets/img/webp/*/housi-banner.webp`), logo `assets/logos/housi-branco.png`, texto direto no HTML; estilos no bloco `.housi-banner` de `css/secoes.css`. Ícones dos blocos: `assets/icones/housi-tendencia.svg` e `housi-pessoas.svg`.
+- **Página housi/** (`housi/index.html`): reproduz o layout `Site-Housi.png` — título, blocos "Para quem investe" e "Para quem mora" (textos direto no HTML), fotos `assets/img/housi-investe.jpg` e `housi-mora.jpg`, frase de fechamento e logos FAJ Invest | Housi. Estilos no bloco `.parceria` de `css/secoes.css`. Cabeçalho e rodapé são cópias dos da home — ao mudar o menu, mude nas duas páginas.
+
 ## 4. Scripts de imagem
 
 ### 4.1 WebP responsivo — `npm run imagens`

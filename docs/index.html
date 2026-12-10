@@ -307,6 +307,38 @@
       </div>
     </section>
 
+    <!-- ============================ FAJ INVEST & HOUSI (destaque) ============================
+         Reproduz o layout "Seção-Housi.png" (1920×800). Desktop (≥1024px):
+         composição absoluta em vw (escala com a tela). Até 1023px: foto
+         em cima, texto embaixo. Pin e colchete são os arquivos do layout
+         (assets/img/housi-pin.png, housi-colchete.png), decorativos.
+         O botão usa config.URL_PAGINA_HOUSI (js/modulos/housi.js). -->
+    <section id="faj-invest-housi" class="housi-destaque" aria-labelledby="housi-destaque-titulo">
+      <figure class="housi-destaque__midia">
+        <img class="housi-destaque__pin" src="assets/img/housi-pin.png" alt="" aria-hidden="true"
+             width="651" height="810" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/webp/640/housi-neon.webp 640w,
+                          assets/img/webp/1280/housi-neon.webp 1024w"
+                  sizes="(min-width: 1024px) 41vw, 82vw">
+          <img class="housi-destaque__foto" src="assets/img/housi-neon.jpg"
+               alt="Fachada da Housi à noite, com o letreiro em neon Sua casa por assinatura"
+               width="1024" height="683" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+
+      <div class="housi-destaque__texto">
+        <span class="housi-destaque__colchete" aria-hidden="true"></span>
+        <h2 class="housi-destaque__titulo" id="housi-destaque-titulo">FAJ Invest &amp; <span class="housi-destaque__rosa">Housi</span></h2>
+        <p class="housi-destaque__paragrafo">No <b>SoHo Smart</b>, cada parceiro <b>faz o que sabe fazer melhor.</b> A FAJ Invest escolhe a <b>localização</b>, projeta e <b>constrói o empreendimento.</b> A <b class="housi-destaque__rosa">Housi</b>, referência em <b>moradia inteligente</b> e gestão de locações, cuida da operação <b>depois da entrega</b>, conectando investidores e moradores por <b>meio de tecnologia e serviços.</b></p>
+        <a class="housi-destaque__botao" href="housi/" data-housi-cta data-dev-apenas>
+          <svg class="housi-destaque__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 8v11H8"/></svg>
+          Conheça a Housi
+        </a>
+      </div>
+    </section>
+
     <!-- ============================ LOCALIZAÇÃO ============================
          Modelo SoHo Square: PNG do mapa no topo (clicável, abre no
          lightbox) + endereço com pino + mapa do Google (iframe com cookie
