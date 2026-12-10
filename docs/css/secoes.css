@@ -73,6 +73,7 @@
   }
   .empreendimento__texto {
     align-self: center;
+    font-size: clamp(1.0625rem, 0.7vw + 0.6rem, 1.25rem);   /* texto corrido menor só no desktop: 17 → 20 (era 22 em 1920) */
     /* mesma margem esquerda das outras seções (coluna de conteúdo) */
     padding: clamp(4rem, 6vw, 7rem) clamp(2rem, 4vw, 5rem) clamp(4rem, 6vw, 7rem)
              max(var(--container-pad), (100cqw - var(--container-max)) / 2 + var(--container-pad));
@@ -104,7 +105,9 @@
   letter-spacing: var(--ls-tight);
   color: var(--c-white);
   margin: 0;
-  white-space: nowrap;                 /* sempre 2 linhas: "Por que investir" / "no SoHo Smart?" */
+}
+@media (min-width: 768px) {
+  .por-que__titulo { white-space: nowrap; }   /* uma linha só; no celular quebra naturalmente */
 }
 .por-que__titulo b,
 .por-que__titulo strong { font-weight: var(--fw-semibold); }
@@ -843,8 +846,11 @@
     position: absolute;
     z-index: 2;
     top: 50%;
-    left: 9.74vw;                         /* 187 */
-    width: 40vw;
+    /* colchete na linha esquerda do conteúdo do cabeçalho (x 288 em 1920);
+       o texto fica 87px (4.531vw) depois dele, como no layout */
+    --hd-margem: max(var(--container-pad), (100% - var(--container-max)) / 2 + var(--container-pad));
+    left: calc(var(--hd-margem) + 4.531vw);
+    width: calc(48.4vw - var(--hd-margem) - 4.531vw);   /* termina antes do pin (x 968 em 1920) */
     margin: 0;
     padding: 0;
     transform: translateY(-50%);
@@ -853,7 +859,7 @@
   .housi-destaque__colchete {
     position: absolute;
     top: 50%;
-    left: -4.531vw;                       /* 100 − 187 */
+    left: -4.531vw;                       /* encosta na linha do cabeçalho */
     width: 5.729vw;                       /* 110 → altura 570 pela proporção */
     aspect-ratio: 158 / 819;
     margin: 0;
@@ -862,12 +868,12 @@
   }
 
   .housi-destaque__titulo {
-    font-size: clamp(2.75rem, 4.167vw, 5rem);          /* 80 em 1920 */
+    font-size: clamp(2.75rem, 3.333vw, 4rem);          /* 64 em 1920 (cabe antes do pin) */
     white-space: nowrap;
   }
   .housi-destaque__paragrafo {
-    font-size: clamp(1rem, 1.25vw, 1.5rem);            /* 24 em 1920 */
-    max-width: 36.46vw;                                /* 700 */
+    font-size: clamp(1rem, 1.042vw, 1.25rem);          /* 20 em 1920 (era 24) */
+    max-width: none;                                   /* largura do bloco de texto */
     margin-top: 2.083vw;                               /* 40 */
   }
   .housi-destaque__botao {
